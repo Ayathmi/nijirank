@@ -1,0 +1,15 @@
+{
+    "name": "Nijirank.Host",
+    "rootNamespace": "Nijirank.Host",
+    "references": [
+        "Nijirank.Foundation",
+        "Nijirank.Features",
+        "Nijirank.Tracking",
+        "Nijirank.UI",
+        "Nijirank.Tweening",
+        "UnityEngine.UI",
+        "Unity.InputSystem",
+        "UniTask"
+    ],
+    "autoReferenced": true
+}

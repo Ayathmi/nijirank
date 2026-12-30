@@ -13,7 +13,7 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: DefaultCompany
+  companyName: Ayathmi
   productName: nijirank
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
@@ -97,7 +97,7 @@ PlayerSettings:
   androidApplicationEntry: 2
   defaultIsNativeResolution: 1
   macRetinaSupport: 1
-  runInBackground: 0
+  runInBackground: 1
   callOnDisableOnAssetBundleUnload: 1
   muteOtherAudioSources: 0
   Prepare IOS For Recording: 0
@@ -111,7 +111,7 @@ PlayerSettings:
   bakeCollisionMeshes: 0
   forceSingleInstance: 0
   useFlipModelSwapchain: 1
-  resizableWindow: 0
+  resizableWindow: 1
   useMacAppStoreValidation: 0
   macAppStoreCategory: public.app-category.games
   gpuSkinning: 1
@@ -160,7 +160,11 @@ PlayerSettings:
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
   bundleVersion: 0.1.0
-  preloadedAssets: []
+  preloadedAssets:
+  - {fileID: 11400000, guid: 0526c414f7af18e40907e5de733c51fc, type: 2}
+  - {fileID: 11400000, guid: 8fe01ba348b94d74e8e955789a294890, type: 2}
+  - {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  - {fileID: 11400000, guid: 923a4a0699468e04dbd9d5600ed19f74, type: 2}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   xboxOneDisableKinectGpuReservation: 1
@@ -448,66 +452,6 @@ PlayerSettings:
       m_Kind: 2
       m_SubKind: 
     - m_Textures: []
-      m_Width: 192
-      m_Height: 192
-      m_Kind: 1
-      m_SubKind: 
-    - m_Textures: []
-      m_Width: 144
-      m_Height: 144
-      m_Kind: 1
-      m_SubKind: 
-    - m_Textures: []
-      m_Width: 96
-      m_Height: 96
-      m_Kind: 1
-      m_SubKind: 
-    - m_Textures: []
-      m_Width: 72
-      m_Height: 72
-      m_Kind: 1
-      m_SubKind: 
-    - m_Textures: []
-      m_Width: 48
-      m_Height: 48
-      m_Kind: 1
-      m_SubKind: 
-    - m_Textures: []
-      m_Width: 36
-      m_Height: 36
-      m_Kind: 1
-      m_SubKind: 
-    - m_Textures: []
-      m_Width: 192
-      m_Height: 192
-      m_Kind: 0
-      m_SubKind: 
-    - m_Textures: []
-      m_Width: 144
-      m_Height: 144
-      m_Kind: 0
-      m_SubKind: 
-    - m_Textures: []
-      m_Width: 96
-      m_Height: 96
-      m_Kind: 0
-      m_SubKind: 
-    - m_Textures: []
-      m_Width: 72
-      m_Height: 72
-      m_Kind: 0
-      m_SubKind: 
-    - m_Textures: []
-      m_Width: 48
-      m_Height: 48
-      m_Kind: 0
-      m_SubKind: 
-    - m_Textures: []
-      m_Width: 36
-      m_Height: 36
-      m_Kind: 0
-      m_SubKind: 
-    - m_Textures: []
       m_Width: 640
       m_Height: 360
       m_Kind: 3
@@ -583,6 +527,18 @@ PlayerSettings:
     m_APIs: 150000000b000000i
     m_UGKFlags: 0000000000000000i
     m_Automatic: 0
+  - m_BuildTarget: WindowsStandaloneSupport
+    m_APIs: 1500000002000000i
+    m_UGKFlags: 0000000000000000i
+    m_Automatic: 0
+  - m_BuildTarget: MacStandaloneSupport
+    m_APIs: 10000000i
+    m_UGKFlags: 00000000i
+    m_Automatic: 1
+  - m_BuildTarget: LinuxStandaloneSupport
+    m_APIs: 15000000i
+    m_UGKFlags: 00000000i
+    m_Automatic: 0
   m_DefaultShaderChunkSizeInMB: 16
   m_DefaultShaderChunkCount: 0
   openGLRequireES31: 0
@@ -614,7 +570,7 @@ PlayerSettings:
   enableInternalProfiler: 0
   logObjCUncaughtExceptions: 1
   enableCrashReportAPI: 0
-  cameraUsageDescription: 
+  cameraUsageDescription: Nijirank uses the camera for on-device face tracking to animate your avatar.
   locationUsageDescription: 
   microphoneUsageDescription: 
   bluetoothUsageDescription: 
@@ -879,16 +835,32 @@ PlayerSettings:
   webWasm2023: 1
   webEnableSubmoduleStrippingCompatibility: 0
   scriptingDefineSymbols:
-    Standalone: SENTIS_ANALYTICS_ENABLED;APP_UI_EDITOR_ONLY
+    Android: WWISE_ADDRESSABLES_23_1_OR_LATER;WWISE_ADDRESSABLES_24_1_OR_LATER;ADDRESSABLES_API_BREAK_AK_INIT_SETTINGS_REVAMP;WWISE_2024_OR_LATER;WWISE_2025_OR_LATER;WWISE_2026_OR_LATER
+    EmbeddedLinux: WWISE_ADDRESSABLES_23_1_OR_LATER;WWISE_ADDRESSABLES_24_1_OR_LATER;ADDRESSABLES_API_BREAK_AK_INIT_SETTINGS_REVAMP;WWISE_2024_OR_LATER;WWISE_2025_OR_LATER;WWISE_2026_OR_LATER
+    GameCoreScarlett: WWISE_ADDRESSABLES_23_1_OR_LATER;WWISE_ADDRESSABLES_24_1_OR_LATER;ADDRESSABLES_API_BREAK_AK_INIT_SETTINGS_REVAMP;WWISE_2024_OR_LATER;WWISE_2025_OR_LATER;WWISE_2026_OR_LATER
+    GameCoreXboxOne: WWISE_ADDRESSABLES_23_1_OR_LATER;WWISE_ADDRESSABLES_24_1_OR_LATER;ADDRESSABLES_API_BREAK_AK_INIT_SETTINGS_REVAMP;WWISE_2024_OR_LATER;WWISE_2025_OR_LATER;WWISE_2026_OR_LATER
+    LinuxHeadlessSimulation: WWISE_ADDRESSABLES_23_1_OR_LATER;WWISE_ADDRESSABLES_24_1_OR_LATER;ADDRESSABLES_API_BREAK_AK_INIT_SETTINGS_REVAMP;WWISE_2024_OR_LATER;WWISE_2025_OR_LATER;WWISE_2026_OR_LATER
+    Nintendo Switch: WWISE_ADDRESSABLES_23_1_OR_LATER;WWISE_ADDRESSABLES_24_1_OR_LATER;ADDRESSABLES_API_BREAK_AK_INIT_SETTINGS_REVAMP;WWISE_2024_OR_LATER;WWISE_2025_OR_LATER;WWISE_2026_OR_LATER
+    Nintendo Switch 2: WWISE_ADDRESSABLES_23_1_OR_LATER;WWISE_ADDRESSABLES_24_1_OR_LATER;ADDRESSABLES_API_BREAK_AK_INIT_SETTINGS_REVAMP;WWISE_2024_OR_LATER;WWISE_2025_OR_LATER;WWISE_2026_OR_LATER
+    PS4: WWISE_ADDRESSABLES_23_1_OR_LATER;WWISE_ADDRESSABLES_24_1_OR_LATER;ADDRESSABLES_API_BREAK_AK_INIT_SETTINGS_REVAMP;WWISE_2024_OR_LATER;WWISE_2025_OR_LATER;WWISE_2026_OR_LATER
+    PS5: WWISE_ADDRESSABLES_23_1_OR_LATER;WWISE_ADDRESSABLES_24_1_OR_LATER;ADDRESSABLES_API_BREAK_AK_INIT_SETTINGS_REVAMP;WWISE_2024_OR_LATER;WWISE_2025_OR_LATER;WWISE_2026_OR_LATER
+    QNX: WWISE_ADDRESSABLES_23_1_OR_LATER;WWISE_ADDRESSABLES_24_1_OR_LATER;ADDRESSABLES_API_BREAK_AK_INIT_SETTINGS_REVAMP;WWISE_2024_OR_LATER;WWISE_2025_OR_LATER;WWISE_2026_OR_LATER
+    Standalone: SENTIS_ANALYTICS_ENABLED;APP_UI_EDITOR_ONLY;WWISE_ADDRESSABLES_23_1_OR_LATER;WWISE_ADDRESSABLES_24_1_OR_LATER;ADDRESSABLES_API_BREAK_AK_INIT_SETTINGS_REVAMP;WWISE_2024_OR_LATER;WWISE_2025_OR_LATER;WWISE_2026_OR_LATER
+    VisionOS: WWISE_ADDRESSABLES_23_1_OR_LATER;WWISE_ADDRESSABLES_24_1_OR_LATER;ADDRESSABLES_API_BREAK_AK_INIT_SETTINGS_REVAMP;WWISE_2024_OR_LATER;WWISE_2025_OR_LATER;WWISE_2026_OR_LATER
+    WebGL: WWISE_ADDRESSABLES_23_1_OR_LATER;WWISE_ADDRESSABLES_24_1_OR_LATER;ADDRESSABLES_API_BREAK_AK_INIT_SETTINGS_REVAMP;WWISE_2024_OR_LATER;WWISE_2025_OR_LATER;WWISE_2026_OR_LATER
+    XboxOne: WWISE_ADDRESSABLES_23_1_OR_LATER;WWISE_ADDRESSABLES_24_1_OR_LATER;ADDRESSABLES_API_BREAK_AK_INIT_SETTINGS_REVAMP;WWISE_2024_OR_LATER;WWISE_2025_OR_LATER;WWISE_2026_OR_LATER
+    tvOS: WWISE_ADDRESSABLES_23_1_OR_LATER;WWISE_ADDRESSABLES_24_1_OR_LATER;ADDRESSABLES_API_BREAK_AK_INIT_SETTINGS_REVAMP;WWISE_2024_OR_LATER;WWISE_2025_OR_LATER;WWISE_2026_OR_LATER
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:
     Android: 1
+    Standalone: 1
   il2cppCompilerConfiguration: {}
   il2cppCodeGeneration: {}
   il2cppLTOMode: {}
   il2cppStacktraceInformation: {}
-  managedStrippingLevel: {}
+  managedStrippingLevel:
+    Standalone: 4
   incrementalIl2cppBuild: {}
   suppressCommonWarnings: 1
   allowUnsafeCode: 0
@@ -977,10 +949,11 @@ PlayerSettings:
   hmiLogStartupTiming: 0
   qnxGraphicConfPath: 
   apiCompatibilityLevel: 6
-  captureStartupLogs: {}
+  captureStartupLogs:
+    Standalone: 1
   activeInputHandler: 1
   windowsGamepadBackendHint: 0
-  enableDirectStorage: 0
+  enableDirectStorage: 1
   cloudProjectId: 
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []

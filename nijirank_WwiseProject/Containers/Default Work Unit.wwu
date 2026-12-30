@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{6A6E4ADA-F952-41D2-8140-764AB45921D7}" SchemaVersion="139">
+	<Containers>
+		<WorkUnit Name="Default Work Unit" ID="{6A6E4ADA-F952-41D2-8140-764AB45921D7}" PersistMode="Standalone">
+			<ChildrenList>
+				<Sound Name="Input_Music" ID="{FD4FFD3D-A7CC-4F6E-AD6C-B1434A224E3E}" ShortID="995635006">
+					<ReferenceList>
+						<Reference Name="Conversion" CompanyID="4095" PluginID="65535" PluginType="15">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D90E0F4D-E6E2-433E-A3D7-DF6372B01DD2}"/>
+						</Reference>
+						<Reference Name="OutputBus" CompanyID="4095" PluginID="65535" PluginType="15">
+							<ObjectRef Name="Music" ID="{D327D578-723D-4619-BEC0-75EFAAD68715}" WorkUnitID="{5E07E2EF-1AD8-4FBF-BF0A-2D032A88FBD9}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<SourcePlugin Name="Audio Input" ID="{6F25F457-C0B4-4050-B724-58F995CCB2B1}" ShortID="965408681" PluginName="Wwise Audio Input" CompanyID="0" PluginID="200">
+							<PropertyList>
+								<Property Name="AudioInputGain" Type="Real32" Value="0"/>
+							</PropertyList>
+							<Language>SFX</Language>
+						</SourcePlugin>
+					</ChildrenList>
+					<ActiveSourceList>
+						<ActiveSource Name="Audio Input" ID="{6F25F457-C0B4-4050-B724-58F995CCB2B1}" Platform="Linked"/>
+					</ActiveSourceList>
+				</Sound>
+				<Sound Name="Input_SFX" ID="{598A86D7-7785-404E-A2EA-DAB3F7869550}" ShortID="748945666">
+					<ReferenceList>
+						<Reference Name="Conversion" CompanyID="4095" PluginID="65535" PluginType="15">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{D90E0F4D-E6E2-433E-A3D7-DF6372B01DD2}"/>
+						</Reference>
+						<Reference Name="OutputBus" CompanyID="4095" PluginID="65535" PluginType="15">
+							<ObjectRef Name="SFX" ID="{9D619484-809C-438D-A7AE-61DDA28EE757}" WorkUnitID="{5E07E2EF-1AD8-4FBF-BF0A-2D032A88FBD9}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<SourcePlugin Name="Audio Input" ID="{575D393E-CEF9-466C-A9B1-A7EECC0C5B50}" ShortID="772615284" PluginName="Wwise Audio Input" CompanyID="0" PluginID="200">
+							<PropertyList>
+								<Property Name="AudioInputGain" Type="Real32" Value="0"/>
+							</PropertyList>
+							<Language>SFX</Language>
+						</SourcePlugin>
+					</ChildrenList>
+					<ActiveSourceList>
+						<ActiveSource Name="Audio Input" ID="{575D393E-CEF9-466C-A9B1-A7EECC0C5B50}" Platform="Linked"/>
+					</ActiveSourceList>
+				</Sound>
+			</ChildrenList>
+		</WorkUnit>
+	</Containers>
+</WwiseDocument>

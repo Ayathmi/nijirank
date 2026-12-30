@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">Nijirank</title>
+  <g id="nijirank-mark">
+    <path fill="#10a6bc" d="M12 34.02 42 16.7V86L12 103.32Z"/>
+    <path fill="#fff" d="M78 34.02 108 16.7V86L78 103.32Z"/>
+    <path fill="#53d8eb" d="M12 34.02 42 16.7 108 86 78 103.32Z"/>
+    <path fill="#53d8eb" d="M60 23.63 90 6.31 108 16.7 78 34.02Z"/>
+    <path fill="#53d8eb" d="M12 103.32 42 86 60 96.39 30 113.71Z"/>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+{
+    "name": "Nijirank.Rendering",
+    "rootNamespace": "Nijirank.Rendering",
+    "references": [
+        "UniTask",
+        "Nijirank.Tracking"
+    ],
+    "autoReferenced": false
+}

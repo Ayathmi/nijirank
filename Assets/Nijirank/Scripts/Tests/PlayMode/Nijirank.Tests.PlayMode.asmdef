@@ -1,0 +1,10 @@
+{
+    "name": "Nijirank.Tests.PlayMode",
+    "rootNamespace": "Nijirank.Tests.PlayMode",
+    "references": [
+        "Nijirank.Host", "Nijirank.Foundation", "Nijirank.Features",
+        "Nijirank.UI", "Nijirank.Tweening", "UniTask", "UnityEngine.UI"
+    ],
+    "autoReferenced": false,
+    "optionalUnityReferences": ["TestAssemblies"]
+}

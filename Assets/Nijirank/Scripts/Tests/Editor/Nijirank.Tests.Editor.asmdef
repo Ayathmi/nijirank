@@ -1,0 +1,24 @@
+{
+    "name": "Nijirank.Tests.Editor",
+    "rootNamespace": "Nijirank.Tests.Editor",
+    "references": [
+        "Nijirank.Build.Editor",
+        "HybridCLR.Editor",
+        "Nijirank.Foundation",
+        "Nijirank.UI",
+        "Nijirank.Host",
+        "Nijirank.Tracking",
+        "Nijirank.Rendering",
+        "Nijirank.Features",
+        "Nijirank.Tweening",
+        "UniTask",
+        "UnityEngine.UI"
+    ],
+    "autoReferenced": false,
+    "includePlatforms": [
+        "Editor"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

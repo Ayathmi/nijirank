@@ -1,0 +1,6 @@
+{
+    "name": "Nijirank.Tweening",
+    "rootNamespace": "Nijirank.Tweening",
+    "references": ["UniTask", "UnityEngine.UI"],
+    "autoReferenced": false
+}

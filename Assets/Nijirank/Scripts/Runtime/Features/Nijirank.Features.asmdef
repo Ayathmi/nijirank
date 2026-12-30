@@ -1,0 +1,16 @@
+{
+    "name": "Nijirank.Features",
+    "rootNamespace": "Nijirank.Features",
+    "references": [
+        "Nijirank.Foundation",
+        "Nijirank.UI",
+        "Nijirank.Tracking",
+        "Nijirank.Rendering",
+        "AK.Wwise.Unity.API",
+        "Unity.InputSystem",
+        "UnityEngine.UI",
+        "UniTask"
+    ],
+    "allowUnsafeCode": true,
+    "autoReferenced": false
+}

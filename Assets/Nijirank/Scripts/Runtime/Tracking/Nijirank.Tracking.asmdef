@@ -1,0 +1,9 @@
+{
+    "name": "Nijirank.Tracking",
+    "rootNamespace": "Nijirank.Tracking",
+    "allowUnsafeCode": true,
+    "references": [
+        "UniTask"
+    ],
+    "autoReferenced": false
+}

@@ -1,0 +1,6 @@
+{
+    "name": "Nijirank.Build.Editor",
+    "rootNamespace": "Nijirank.Editor.Build",
+    "references": ["HybridCLR.Editor"],
+    "includePlatforms": ["Editor"]
+}

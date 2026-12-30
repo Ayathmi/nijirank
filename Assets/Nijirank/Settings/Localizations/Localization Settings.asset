@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19400, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Localization Settings
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.LocalizationSettings
+  m_AvailableLocales:
+  - rid: 4156184305141547300
+  - rid: 4156184305141547301
+  - rid: 4156184305141547302
+  - rid: 4156184305141547303
+  m_ProjectLocaleCode: zh-CN
+  m_ResourceDatabase:
+    rid: 4156184305141547297
+  m_StartupSelectors:
+  - rid: 4156184305141547298
+  - rid: 4156184305141547299
+  m_PreferredLoading: 0
+  m_SmartStringsSettings: {fileID: 0}
+  m_PreloadBehavior: 1
+  m_PreloadTables: []
+  m_DeferInitialization: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 4156184305141547297
+      type: {class: ResourceDatabase, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_AssetProvider:
+          m_Providers:
+          - rid: 4156184305141547304
+          m_Selected:
+            rid: 4156184305141547304
+    - rid: 4156184305141547298
+      type: {class: CommandLineLocaleSelector, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_CommandLineArgument: -language=
+    - rid: 4156184305141547299
+      type: {class: SystemLocaleSelector, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data: 
+    - rid: 4156184305141547300
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: en-US
+        m_LocaleName: English (United States)
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 4156184305141547301
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: ja-JP
+        m_LocaleName: Japanese (Japan)
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 4156184305141547302
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: zh-CN
+        m_LocaleName: Chinese (Simplified)
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 4156184305141547303
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: zh-TW
+        m_LocaleName: Chinese (Traditional)
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 4156184305141547304
+      type: {class: ReferencedAssetProvider, ns: Unity.Localization.Providers, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_ByAddress: []
+        m_OwnedAddresses: []

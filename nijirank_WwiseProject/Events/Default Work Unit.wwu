@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{50DDE924-4E97-4365-AE8B-6C8CBA8E6544}" SchemaVersion="139">
+	<Events>
+		<WorkUnit Name="Default Work Unit" ID="{50DDE924-4E97-4365-AE8B-6C8CBA8E6544}" PersistMode="Standalone">
+			<ChildrenList>
+				<Event Name="Play_Input_Music" ID="{C923B927-A71D-4024-BEA4-3FB7248E52A0}">
+					<ChildrenList>
+						<Action Name="" ID="{4DCCBFEB-8FA9-4CE6-B34E-A77CBC17DF0A}" ShortID="482402238">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="1"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target" CompanyID="4095" PluginID="65535" PluginType="15">
+									<ObjectRef Name="Input_Music" ID="{FD4FFD3D-A7CC-4F6E-AD6C-B1434A224E3E}" WorkUnitID="{6A6E4ADA-F952-41D2-8140-764AB45921D7}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Input_SFX" ID="{050B8986-2864-483A-BFA3-F50792AE8A97}">
+					<ChildrenList>
+						<Action Name="" ID="{E94B01F3-11C3-40AF-A1BF-FD247BC41F07}" ShortID="446987829">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="1"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target" CompanyID="4095" PluginID="65535" PluginType="15">
+									<ObjectRef Name="Input_SFX" ID="{598A86D7-7785-404E-A2EA-DAB3F7869550}" WorkUnitID="{6A6E4ADA-F952-41D2-8140-764AB45921D7}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+			</ChildrenList>
+		</WorkUnit>
+	</Events>
+</WwiseDocument>

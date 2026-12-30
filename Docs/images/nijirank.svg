@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="420" viewBox="0 0 1440 420" role="img" aria-labelledby="title desc">
+  <title id="title">Nijirank · VTuber Tracking &amp; Streaming</title>
+  <desc id="desc">青白色的折带组成字母 N。右方，面捕网格与猫耳少女 Ayako 同时微笑、眨眼。</desc>
+  <defs>
+    <clipPath id="bounds"><rect width="1440" height="420" rx="18"/></clipPath>
+    <linearGradient id="canvas">
+      <stop stop-color="#111519"/><stop offset=".53" stop-color="#17252c"/><stop offset="1" stop-color="#141c28"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#366d81" stop-opacity=".84"/><stop offset=".56" stop-color="#285568" stop-opacity=".55"/><stop offset="1" stop-color="#203b4b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.5" fill="#8eb4c8"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop offset=".12" stop-color="white" stop-opacity="0"/><stop offset=".53" stop-color="white" stop-opacity=".32"/><stop offset="1" stop-color="white" stop-opacity=".21"/>
+    </linearGradient>
+    <mask id="field"><rect width="1440" height="420" fill="url(#fade)"/></mask>
+    <linearGradient id="scan" x1="0" y1="0" x2=".37" y2="1">
+      <stop stop-color="#6ff5dc"/><stop offset=".52" stop-color="#5adcfa"/><stop offset="1" stop-color="#8eb1ff"/>
+    </linearGradient>
+    <linearGradient id="visor" x2=".12" y2="1">
+      <stop stop-color="#216172"/><stop offset=".48" stop-color="#193a4a"/><stop offset="1" stop-color="#1b2941"/>
+    </linearGradient>
+    <path id="spark" d="M0-13C1.8-3 3-2 11 0 3 2 1.8 3 0 13-1.8 3-3 2-11 0-3-2-1.8-3 0-13Z"/>
+    <g id="track-point"><circle r="5.5" stroke="currentColor" stroke-width="2.6" fill="#13262f"/></g>
+  <g id="nijirank-mark">
+    <path fill="#10a6bc" d="M12 34.02 42 16.7V86L12 103.32Z"/>
+    <path fill="#fff" d="M78 34.02 108 16.7V86L78 103.32Z"/>
+    <path fill="#53d8eb" d="M12 34.02 42 16.7 108 86 78 103.32Z"/>
+    <path fill="#53d8eb" d="M60 23.63 90 6.31 108 16.7 78 34.02Z"/>
+    <path fill="#53d8eb" d="M12 103.32 42 86 60 96.39 30 113.71Z"/>
+  </g>
+    <!-- Silver bob, blue ribbons and the star clasp of Ayako's stage costume. -->
+    <linearGradient id="silver" x1=".32" y1="0" x2=".4" y2="1">
+      <stop stop-color="#e4dfed"/><stop offset=".33" stop-color="#fffaf7"/>
+      <stop offset=".74" stop-color="#efeaf0"/><stop offset="1" stop-color="#b1b4da"/>
+    </linearGradient>
+    <linearGradient id="bob" x2=".27" y2="1">
+      <stop stop-color="#eae6f0"/><stop offset=".54" stop-color="#c4c6e0"/><stop offset="1" stop-color="#7c85ae"/>
+    </linearGradient>
+    <linearGradient id="satin" x2=".4" y2="1">
+      <stop stop-color="#d5f3ff"/><stop offset=".45" stop-color="#8fcafe"/><stop offset=".87" stop-color="#7495ee"/><stop offset="1" stop-color="#5163b5"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x2=".27" y2="1">
+      <stop stop-color="#292847"/><stop offset=".6" stop-color="#344675"/><stop offset="1" stop-color="#91bcff"/>
+    </linearGradient>
+    <linearGradient id="iris" x1="0" y1="0" x2=".13" y2="1">
+      <stop stop-color="#281c4a"/><stop offset=".4" stop-color="#4059b2"/><stop offset=".78" stop-color="#72c8ff"/><stop offset="1" stop-color="#cbfcff"/>
+    </linearGradient>
+    <radialGradient id="blush">
+      <stop stop-color="#ff9496" stop-opacity=".58"/><stop offset="1" stop-color="#ffb295" stop-opacity="0"/>
+    </radialGradient>
+    <g id="ear">
+      <path d="M80 130Q52 108 56 28Q57 21 65 25L153 70Z" fill="#383451" stroke="#191f38" stroke-width="4"/>
+      <path d="M64 39Q64 99 86 119L117 85Q91 56 64 39" fill="#eea5b7"/>
+      <path d="M67 52Q77 68 87 77L75 73 85 89 71 86Z" fill="#ffcec4"/>
+      <path d="M96 122Q76 122 64 107L79 108 65 93 89 96 81 78 104 90 102 74 126 90Z" fill="#faf1ed" stroke="#5b506e" stroke-width="1.6"/>
+      <path d="M66 30 119 54 106 55 118 68 102 61 96 64Z" fill="#696482"/>
+    </g>
+    <g id="back-lock">
+      <path d="M106 96C49 149 63 211 25 261Q42 256 58 241Q40 279 71 300Q65 283 74 272C70 303 110 318 124 314L115 302Q144 321 168 305L143 116Z" fill="url(#bob)" stroke="#292a4d" stroke-width="3"/>
+      <path d="M63 207Q51 252 33 267M63 251Q58 291 85 303" fill="none" stroke="#939fce" stroke-width="1.7"/>
+      <path d="M82 205Q72 282 109 303Q90 295 82 283Q87 299 101 307Q65 294 72 239Z" fill="#9da3cf"/>
+      <path d="M135 275Q127 293 148 308L133 304 143 310Q118 305 116 286Z" fill="#737caa"/>
+    </g>
+    <g id="bow-tail" stroke="#1a233e" stroke-width="3">
+      <path d="M90 137Q69 211 44 239L43 308 56 290 70 296C66 249 80 189 90 137Z" fill="url(#ribbon)"/>
+      <path d="M83 138C58 164 32 211 20 267L36 254 48 264Q42 221 83 138Z" fill="#343660"/>
+      <path d="M89 139C65 129 32 132 14 143Q7 149 22 172L55 163Z" fill="#34395e"/>
+      <path d="M24 151Q46 144 73 143L29 162Z" fill="#161f36" stroke="none"/>
+      <path d="M57 142 83 136 44 136 27 142Z" fill="#7885b1" stroke="none"/>
+      <path d="M50 226 62 205 59 245 52 259Z" fill="#8bb7ff" stroke="none"/>
+      <path d="M53 203 46 235" stroke="#ecc993" stroke-width="2"/>
+      <use xlink:href="#spark" x="46" y="235" fill="#ffdb94" stroke="#78598a" stroke-width="1.6"/>
+    </g>
+    <g id="lock" stroke-linejoin="round">
+      <path d="M104 122C69 172 92 222 67 258L78 251Q74 291 115 304L102 284Q118 299 152 297C117 281 103 242 125 179Z" fill="url(#silver)" stroke="#454165" stroke-width="2.6"/>
+      <path d="M80 242Q84 262 94 270Q85 243 88 219Q96 273 119 286L109 275Q118 280 130 283L150 297Q116 297 102 284L115 304Q87 293 81 269Z" fill="#b4b6d4"/>
+      <path d="M122 141C105 176 100 238 135 258Q121 257 111 246Q119 273 139 280C94 270 78 212 101 150Z" fill="url(#silver)" stroke="#665775" stroke-width="2"/>
+      <path d="M95 181Q84 239 117 263Q103 249 102 210Z" fill="white"/>
+      <path d="M91 219Q89 278 126 290M93 182Q78 221 78 233" fill="none" stroke="#9394bd" stroke-width="1.5"/>
+    </g>
+    <g id="flower">
+      <path d="M0-3C-11-15-4-19 0-24 8-18 11-13 2-3 11-15 18-9 23-6 20 4 12 6 3 1 17 6 14 16 12 21 2 20-2 13 0 4-4 17-10 18-17 17-18 9-14 3-4 1-16 5-23-1-22-9-16-13-8-12 0-3Z" fill="#ffaecd" stroke="#75466f" stroke-width="1.9"/>
+      <use xlink:href="#spark" fill="#fff4e5"/><circle r="3.2" fill="#fffdf9"/>
+    </g>
+    <g id="neck-bow" stroke="#394078" stroke-width="3">
+      <path d="M200 350 157 351 119 416 142 413 152 438Z" fill="#293356"/>
+      <path d="M182 347Q143 377 133 404L146 400 166 427 199 361Z" fill="url(#satin)"/>
+      <path d="M199 347C179 328 148 321 126 328Q118 337 130 355L141 379Q152 392 191 356Z" fill="url(#satin)"/>
+      <path d="M130 338Q158 329 191 350Q166 342 147 347Z" fill="#e4f5ff" stroke="none"/>
+      <path d="M143 377Q161 352 194 350L178 358Q161 375 143 377Z" fill="#546fc4" stroke="none"/>
+    </g>
+  </defs>
+  <g clip-path="url(#bounds)">
+    <rect width="1440" height="420" fill="url(#canvas)"/>
+    <circle cx="1174" cy="205" r="393" fill="url(#halo)"/>
+    <rect width="1440" height="420" fill="url(#dots)" mask="url(#field)"/>
+    <g fill="none" stroke="#80c6e8" stroke-width="1.5">
+      <circle cx="1174" cy="222" r="184" opacity=".31"/>
+      <circle cx="1174" cy="222" r="202" opacity=".25" stroke-dasharray="2 9"/>
+    </g>
+    <g>
+      <use xlink:href="#spark" x="985" y="76" fill="#83e9e8"/>
+      <use xlink:href="#spark" transform="translate(1001 95) scale(.42)" fill="#fff"/>
+      <use xlink:href="#spark" transform="translate(1371 116) scale(1.07)" fill="#b4edff"/>
+      <use xlink:href="#spark" transform="translate(1388 92) scale(.49)" fill="#7ccfea"/>
+      <use xlink:href="#spark" transform="translate(1362 317) scale(.78)" fill="#ffe195"/>
+      <use xlink:href="#spark" transform="translate(976 328) scale(.63)" fill="#86ccfb"/>
+    </g>
+
+    <!-- The mark uses the same three planes and two folds as nijirank-mark.svg. -->
+    <g transform="translate(74 101) scale(1.18)">
+      <use xlink:href="#nijirank-mark"/>
+    </g>
+    <!-- Lettering is outlined so that the wordmark keeps its spacing on every platform. -->
+    <g fill="#f3f8fa" aria-label="Nijirank" transform="translate(235 129) scale(.982 1)">
+      <path d="M0 87V0H18L55 56V0H73V87H55L18 31V87Z"/>
+      <circle cx="94" cy="8" r="9.7"/>
+      <path d="M85 23H103V87H85Z"/>
+      <circle cx="124" cy="8" r="9.7"/>
+      <path d="M115 23H133V88Q133 112 109 112H102V98H107Q115 98 115 89Z"/>
+      <circle cx="154" cy="8" r="9.7"/>
+      <path d="M145 23H163V87H145Z"/>
+      <path d="M175 23H192V34Q197 19 211 22V39Q193 36 193 54V87H175Z"/>
+      <path fill-rule="evenodd" d="M219 41Q222 21 248 21Q275 21 275 46V87H258V78Q252 89 237 89Q215 89 215 69Q215 51 239 49L257 47V44Q257 34 247 34Q237 34 236 42ZM257 58 244 60Q233 61 233 68Q233 76 242 76Q257 76 257 63Z"/>
+      <path d="M286 87V23H303V33Q309 21 324 21Q346 21 346 46V87H328V51Q328 36 317 36Q304 36 304 52V87Z"/>
+      <path d="M357 0H375V48L396 23H417L394 49 419 87H398L381 62 375 69V87H357Z"/>
+    </g>
+    <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+      <text x="88" y="302" font-size="34" font-weight="500" letter-spacing="1.1" fill="#adc3cc">VTuber Tracking &amp; Streaming</text>
+    </g>
+
+    <!-- The measured expression follows the same blink and smile as the puppet. -->
+    <g transform="translate(803 210)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-103-72V-96Q-103-109-90-109H-69M69-109H90Q103-109 103-96V-72M103 72V96Q103 109 90 109H69M-69 109H-90Q-103 109-103 96V72" stroke="url(#scan)" stroke-width="4" fill="none"/>
+      <g stroke="url(#scan)" stroke-width="2.45">
+        <path d="M0-88 33-82 59-64 74-35 71 2 63 35 47 60 22 81 0 90-22 81-47 60-63 35-71 2-74-35-59-64-33-82Z" fill="url(#visor)"/>
+      </g>
+      <g stroke="#70dfe9" stroke-width="1.2" opacity=".56" fill="none">
+        <path d="M-74-35-34-51 0-55 34-51 74-35M-59-64-34-51-33-82 0-55 33-82 34-51 59-64M-33-82 0-88V-55M-74-35-54-26-34-51-15-28 0-55 15-28 34-51 54-26 74-35"/>
+        <path d="M-71 2-54-26-34-32-15-28 0-22 15-28 34-32 54-26 71 2M-34-51V-32M34-51V-32M-71 2-50 14-27 14-16 8 0-22 16 8 27 14H50L71 2M0-55V-22M0-22V18L-16 8M0 18 16 8"/>
+        <path d="M-71 2-27 14-24 34-50 14-63 35-24 34-47 60-17 56-22 81-3 69 0 90 3 69 22 81 17 56 47 60 24 34 63 35 50 14 24 34 27 14 71 2M-16 8-24 34 0 18 24 34 16 8M-24 34-17 56 0 68 17 56 24 34M-47 60-50 14M47 60 50 14"/>
+      </g>
+      <g fill="none" stroke="#98fcf0" stroke-width="3.4">
+        <path d="M-54-26Q-38-37-19-28M19-30Q37-42 54-30"/>
+        <path d="M-54-4Q-38-21-19-8Q-33 11-54-4Z" fill="#1b3748" stroke-width="2.7"/>
+        <ellipse cx="-36" cy="-6" rx="6" ry="8" fill="#9df8ff" stroke="none"/>
+        <path d="M20-4Q37-16 53-3M-7 16 0 20 7 16"/>
+        <path d="M-19 34Q0 40 19 34Q16 52 0 52Q-16 52-19 34Z" fill="#172c45" stroke="#a0e0ff"/>
+      </g>
+      <g fill="#aefcf8">
+        <circle cy="-88" r="3.7"/><circle cx="-59" cy="-64" r="3.3"/><circle cx="59" cy="-64" r="3.3"/>
+        <circle cy="-55" r="3.1"/><circle cx="-34" cy="-51" r="2.8"/><circle cx="34" cy="-51" r="2.8"/>
+        <circle cx="-74" cy="-35" r="3.2"/><circle cx="74" cy="-35" r="3.2"/>
+        <circle cx="-54" cy="-26" r="2.8"/><circle cx="54" cy="-26" r="2.8"/>
+        <circle cx="-71" cy="2" r="3.8"/><circle cx="71" cy="2" r="3.8"/>
+        <circle cy="-22" r="3.2"/><circle cy="20" r="3.5"/>
+        <circle cx="-50" cy="14" r="3.2"/><circle cx="50" cy="14" r="3.2"/>
+      </g>
+      <g fill="#badbff">
+        <circle cx="-63" cy="35" r="3.3"/><circle cx="63" cy="35" r="3.3"/>
+        <circle cx="-47" cy="60" r="3.4"/><circle cx="47" cy="60" r="3.4"/>
+        <circle cx="-22" cy="81" r="2.8"/><circle cx="22" cy="81" r="2.8"/>
+        <circle cy="90" r="3.9"/><circle cy="68" r="2.8"/>
+      </g>
+    </g>
+    <g stroke-width="3.1" fill="none">
+      <path d="M906 164C955 164 941 128 990 128" stroke="#67e5d4"/>
+      <path d="M906 210H990" stroke="#58d7ed"/>
+      <path d="M906 256C955 256 941 292 990 292" stroke="#8db4ff"/>
+    </g>
+    <g color="#67e5d4"><use xlink:href="#track-point" x="906" y="164"/><use xlink:href="#track-point" x="990" y="128"/></g>
+    <g color="#58d7ed"><use xlink:href="#track-point" x="906" y="210"/><use xlink:href="#track-point" x="990" y="210"/></g>
+    <g color="#8db4ff"><use xlink:href="#track-point" x="906" y="256"/><use xlink:href="#track-point" x="990" y="292"/></g>
+
+    <g transform="translate(976 8)" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Stage costume -->
+      <g stroke-width="3" stroke="#302c53">
+        <path d="M171 279 167 321C128 329 87 321 74 367L57 424H343L326 367C313 321 272 329 233 321L229 279Z" fill="#ffe1d5"/>
+        <path d="M170 282H230L231 304Q212 310 171 312Z" fill="#f49a97" stroke="none"/>
+        <path d="M92 335Q116 356 128 359H272Q284 356 308 335L302 377 331 426H69L98 377Z" fill="#34375e"/>
+        <path d="M141 364 194 352 257 363 274 424H126Z" fill="url(#silver)"/>
+        <path d="M160 309Q200 331 240 309L243 324 201 346 157 324Z" fill="#29284b"/>
+        <path d="M150 339Q103 314 102 308Q86 307 88 329 74 329 78 346 66 356 80 364 68 377 91 384L118 395Q112 369 150 339ZM250 339Q297 314 298 308Q314 307 312 329 326 329 322 346 334 356 320 364 332 377 309 384L282 395Q288 369 250 339Z" fill="url(#silver)"/>
+        <path d="M88 323 113 353 85 340 106 370 78 360 116 392 126 353ZM312 323 287 353 315 340 294 370 322 360 284 392 274 353Z" fill="#acb2de" stroke="none"/>
+        <path d="M68 364 83 370 97 382 105 417H13L42 381Q47 374 55 376Q52 366 68 364ZM332 364 317 370 303 382 295 417H387L358 381Q353 374 345 376Q348 366 332 364Z" fill="url(#satin)"/>
+        <path d="M39 418 73 392 60 417M361 418 327 392 340 417" fill="#6687d2" stroke="none"/>
+        <path d="M50 384 82 390 89 413M350 384 318 390 311 413" stroke="#edf4ff" fill="none" stroke-width="8"/>
+      </g>
+      <use xlink:href="#neck-bow"/>
+      <use xlink:href="#neck-bow" transform="translate(400) scale(-1 1)"/>
+      <ellipse cx="200" cy="351" rx="17" ry="22" fill="#ffda91" stroke="#342e5e" stroke-width="3"/>
+      <path d="M200 333 212 348 205 365 194 365 188 348Z" fill="url(#iris)" stroke="#38446b" stroke-width="2.8"/>
+      <path d="M196 340 201 336 205 347 195 351Z" fill="#f4f9ff"/>
+      <path d="M200 374V390" stroke="#c28c54" stroke-width="3"/>
+      <use xlink:href="#spark" x="200" y="391" fill="#ffe398" stroke="#956851" stroke-width="1.6"/>
+
+      <g transform="rotate(-5 200 252)">
+        <use xlink:href="#ear"/>
+        <use xlink:href="#ear" transform="translate(400) scale(-1 1)"/>
+        <path d="M85 129C90 5 310 5 315 129L331 239Q321 301 220 305H180Q79 301 69 239Z" fill="url(#bob)" stroke="#303359" stroke-width="3"/>
+        <use xlink:href="#back-lock"/>
+        <use xlink:href="#back-lock" transform="translate(400) scale(-1 1)"/>
+        <use xlink:href="#bow-tail"/>
+        <use xlink:href="#bow-tail" transform="translate(400) scale(-1 1)"/>
+
+        <!-- Face -->
+        <path d="M97 181C95 245 121 268 174 291Q201 305 214 299C286 269 312 249 306 171L282 107 118 101Z" fill="#fff1e4" stroke="#603b56" stroke-width="3"/>
+        <path d="M108 209Q108 145 145 122L239 110 291 170 285 212 251 173 261 197 229 175 239 201 211 189 218 199Q184 191 164 167L160 190 137 163Z" fill="#ffc7c0"/>
+        <path d="M124 179Q148 166 168 178M228 177Q247 163 267 172" fill="none" stroke="#926370" stroke-width="3.5"/>
+        <ellipse cx="144" cy="239" rx="40" ry="19" fill="url(#blush)"/>
+        <ellipse cx="261" cy="236" rx="40" ry="19" fill="url(#blush)"/>
+        <path d="m134 233-4 7m12-7-4 7m13-7-4 7m105-9-4 7m12-7-4 7m12-7-4 7" stroke="#f69d9e" stroke-width="2" opacity=".85"/>
+        <path d="M119 204Q148 178 179 204Q175 227 151 229Q128 227 119 204Z" fill="#fff"/>
+        <ellipse cx="150" cy="209" rx="19.5" ry="20" fill="url(#iris)" stroke="#433979" stroke-width="2.4"/>
+        <ellipse cx="150" cy="207" rx="8" ry="13" fill="#202552"/>
+        <path d="M133 212Q147 234 168 212Q161 227 150 227Q138 228 133 212Z" fill="#84ecf7"/>
+        <path d="M124 215Q114 204 111 196L121 198 116 188 130 194Q159 180 180 203Q151 184 126 205Z" fill="#2b203e"/>
+        <path d="M122 204Q151 179 178 203" stroke="#2c223f" stroke-width="4.5" fill="none"/>
+        <path d="M127 223 136 226M171 222 165 225" stroke="#815272" stroke-width="1.7"/>
+        <circle cx="160" cy="200" r="5.4" fill="white"/><circle cx="140" cy="215" r="2.8" fill="#fff"/>
+        <use xlink:href="#spark" transform="translate(156 220) scale(.38)" fill="#fff"/>
+        <path d="M225 214Q254 188 281 209L285 214Q257 200 225 218Z" fill="#322442"/>
+        <path d="M229 212Q252 194 277 207L285 200M271 205 278 196" stroke="#322442" stroke-width="4.3" fill="none"/>
+        <path d="M198 232 201 234" stroke="#ed9d90" stroke-width="2.9"/>
+        <path d="M183 252Q201 257 221 250Q218 273 203 273Q188 274 183 252Z" fill="#8f425e" stroke="#753851" stroke-width="2.7"/>
+        <path d="M191 265Q200 257 216 263Q204 279 191 265Z" fill="#ff919b"/>
+        <path d="M183 252Q200 257 220 250Q199 264 183 252Z" fill="#fffdfa"/>
+
+        <use xlink:href="#lock"/>
+        <use xlink:href="#lock" transform="translate(400) scale(-1 1)"/>
+        <!-- Fringe, headband and ribbons -->
+        <path d="M83 182C79 99 119 47 197 46C263 40 324 87 318 188L303 174Q308 206 286 239Q296 184 265 149Q268 166 280 182Q249 170 233 138Q236 169 248 190Q229 183 216 164L224 192Q180 174 164 140L164 186Q146 175 142 149L118 211 119 164Q100 207 107 226Q88 201 98 158Z" fill="url(#silver)" stroke="#474364" stroke-width="2.6"/>
+        <path d="M96 167Q122 75 171 68Q127 102 121 167L118 151 105 187 105 157 89 191Z" fill="#d7d7e9"/>
+        <path d="M219 65Q294 95 302 170L277 141 286 164Q260 138 255 107Q254 140 272 174Q247 152 243 117L242 136Q239 102 219 65" fill="#d1d2e5"/>
+        <path d="M166 84C144 114 152 160 162 178L158 131Q174 156 194 165C172 139 163 106 166 84M190 71Q173 140 216 184L208 157Q229 178 241 183Q218 159 215 134L212 151Q190 117 190 71" fill="#e0dae5"/>
+        <path d="M166 79Q148 124 184 166M184 68Q178 133 219 169M206 71Q232 92 234 149M227 78Q270 112 267 153M139 105Q122 139 120 180" fill="none" stroke="#928aa7" stroke-width="1.8"/>
+        <path d="M130 108 140 112 149 95 150 106 162 92 166 95 176 86 174 113 160 107 152 117 139 117 127 129ZM193 89Q206 97 215 89L224 107 211 103 208 111 195 108ZM241 93 253 106 254 100 275 119 281 137 265 124 263 132Z" fill="#fff" opacity=".92"/>
+        <path d="M85 142Q67 118 88 111Q78 87 102 85Q98 59 122 64Q124 39 150 48Q161 22 183 39Q200 11 219 39Q240 23 251 49Q276 38 279 65Q303 59 300 86Q322 88 312 111Q331 118 316 143C290 34 121 31 85 142Z" fill="#fffcff" stroke="#383c64" stroke-width="3"/>
+        <path d="M83 123 94 116 85 96 105 98 106 73 122 80 134 51 147 66 168 38 177 56 201 31 215 58 234 39 248 68 267 53 272 80 293 71 290 100 311 99 303 118 315 129 309 133Q270 57 200 59Q130 58 87 139Z" fill="#d9dcf6"/>
+        <path d="M85 140C124 25 280 25 314 140" fill="none" stroke="#293156" stroke-width="10"/>
+        <path d="M85 140C124 25 280 25 314 140" fill="none" stroke="#88b0e9" stroke-width="2.4"/>
+        <path d="m105 146 35-12m-36 29 24-7m-25 17 20-6" stroke="#3d446a" stroke-width="4"/>
+        <path d="m105 146 35-12" stroke="#74cdf6" stroke-width="5.2"/>
+        <circle cx="139" cy="134" r="5" fill="#b8f5ff" stroke="#5076b4" stroke-width="2.3"/>
+        <path d="M246 137 270 125 290 149" fill="none" stroke="#5b87d8" stroke-width="4"/>
+        <use xlink:href="#flower" transform="translate(290 157) rotate(-11) scale(.91)"/>
+        <use xlink:href="#spark" transform="translate(267 145) scale(.87)" stroke="#446aab" stroke-width="2" fill="#8df5ff"/>
+        <use xlink:href="#spark" transform="translate(277 94) scale(.52)" fill="#ffdc96" stroke="#785883" stroke-width="1.6"/>
+        <g stroke="#282c50" stroke-width="3" fill="#536699">
+          <circle cx="84" cy="140" r="9"/><circle cx="315" cy="140" r="9"/>
+        </g>
+        <circle cx="82" cy="137" r="3" fill="#a5dbff"/><circle cx="313" cy="137" r="3" fill="#a5dbff"/>
+      </g>
+    </g>
+  </g>
+</svg>

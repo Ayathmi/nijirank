@@ -1,0 +1,12 @@
+<linker>
+  <!-- The data source and renderer can be supplied by external adapters.
+       Retain only their contracts while the bootstrap has no concrete binding. -->
+  <assembly fullname="Nijirank.Tracking">
+    <type fullname="Nijirank.Tracking.IFaceSource" preserve="all" />
+    <type fullname="Nijirank.Tracking.FaceFrame" preserve="all" />
+    <type fullname="Nijirank.Tracking.FaceChannel" preserve="all" />
+  </assembly>
+  <assembly fullname="Nijirank.Rendering">
+    <type fullname="Nijirank.Rendering.IAvatarRenderer" preserve="all" />
+  </assembly>
+</linker>

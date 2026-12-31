@@ -34,7 +34,7 @@ Windows 和 macOS 使用系统文件选择器，Linux 使用应用内文件导�
 | 平台 | OBS 来源 | 设置 |
 | --- | --- | --- |
 | Windows x64 | 游戏捕获 | 指定 `nijirank.exe`，勾选「允许透明」，关闭「预乘 Alpha」和「捕获光标」。 |
-| Linux x86-64、macOS Apple Silicon | 浏览器源 | 在「舞台背景」复制浏览器源地址，粘贴到同一台电脑上的 OBS。需要带浏览器源的 OBS 发行版。详见[浏览器源说明](Docs/BrowserOutput.md)。 |
+| Linux x86-64、macOS Apple Silicon | 浏览器源 | 在「舞台背景」复制浏览器源地址，粘贴到同一台电脑上的 OBS。浏览器源需支持 WebCodecs 和 VP9 解码。详见[浏览器源说明](Docs/BrowserOutput.md)。 |
 
 ### 音频
 
@@ -70,4 +70,5 @@ Nijirank 原创代码使用 [MIT 许可证](LICENSE)。模型、媒体素材及�
 
 - Google MediaPipe 的[许可证](Assets/StreamingAssets/MediaPipe/LICENSE.txt)和[第三方声明](Assets/StreamingAssets/MediaPipe/NOTICE.txt)随项目提供。
 - Bouncy Castle C# 用于房间连接，见[许可说明](Assets/Nijirank/Plugins/BouncyCastle/LICENSE.md)。
+- libvpx 用于浏览器源的 VP9 编码，见[构建说明](Native/BrowserCodec/README.md)和[许可文件](Assets/StreamingAssets/LibVPX)。
 - Unity 的使用和分发遵循 [Unity 服务条款](https://unity.com/legal/terms-of-service)。

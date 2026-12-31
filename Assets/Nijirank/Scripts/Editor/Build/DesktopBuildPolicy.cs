@@ -128,6 +128,18 @@ namespace Nijirank.Editor.Build
             if (report.summary.platform == BuildTarget.StandaloneWindows64 &&
                 EditorUserBuildSettings.GetPlatformSettings("Standalone", "Architecture") != "x64")
                 throw new BuildFailedException("Only Windows x64 is supported.");
+            if (report.summary.platform == BuildTarget.StandaloneLinux64)
+            {
+                // Inference pulls in App UI for its editor tools. The uGUI Player never
+                // uses these libraries, and preloading TextMate can crash before scene load.
+                const string appUi = "Packages/com.unity.dt.app-ui/Runtime/Core/Platform/Linux/Plugins/x86_64/";
+                foreach (var plugin in PluginImporter.GetImporters(BuildTarget.StandaloneLinux64))
+                {
+                    if (plugin.assetPath == appUi + "libAppUITextMateLib.so" ||
+                        plugin.assetPath == appUi + "libAppUINativePlugin.so")
+                        plugin.SetIncludeInBuildDelegate(_ => false);
+                }
+            }
             macScope = DesktopBuildPolicy.EnterBuild(report.summary.platform,
                 PlayerSettings.GetScriptingBackend(NamedBuildTarget.Standalone));
             if (macScope == null) return;

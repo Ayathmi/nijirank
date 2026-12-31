@@ -23,10 +23,11 @@ namespace Nijirank.Features.Tracking
         RenderTexture _local;
         readonly float _plane;
         public string Url => null;
+        public string Error => null;
 #else
-        readonly BrowserOutput _browser;
+        readonly BrowserCapture _browser;
         readonly Material _material;
-        RenderTexture _straight;
+        public string Error => _browser.Error;
         public string Url => _browser.Url;
 #endif
 
@@ -67,7 +68,7 @@ namespace Nijirank.Features.Tracking
             Camera.onPostRender += AfterCamera;
             UnityEngine.Rendering.RenderPipelineManager.endCameraRendering += AfterPipelineCamera;
 #else
-            _browser = new BrowserOutput();
+            _browser = new BrowserCapture();
             _material = new Material(Resources.Load<Shader>("NijirankOutput"));
 #endif
             Foreground = new StageRenderer();
@@ -87,19 +88,7 @@ namespace Nijirank.Features.Tracking
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             if (_output.texture != Foreground.Output) _output.texture = Foreground.Output;
 #else
-            if (!_browser.Active) return;
-            var source = Foreground.Output;
-            float scale = Mathf.Min(1, Mathf.Sqrt(1920f * 1080 / (source.width * source.height)));
-            int w = Mathf.Max(1, Mathf.FloorToInt(source.width * scale));
-            int h = Mathf.Max(1, Mathf.FloorToInt(source.height * scale));
-            if (!_straight || _straight.width != w || _straight.height != h)
-            {
-                if (_straight) UnityEngine.Object.Destroy(_straight);
-                _straight = new RenderTexture(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
-                    { name = "Nijirank browser RGBA" };
-            }
-            Graphics.Blit(source, _straight, _material);
-            _browser.Present(_straight);
+            _browser.Present(Foreground.Output, _material);
 #endif
         }
 
@@ -155,7 +144,6 @@ namespace Nijirank.Features.Tracking
             _preview.Dispose();
 #else
             _browser.Dispose();
-            if (_straight) UnityEngine.Object.Destroy(_straight);
             UnityEngine.Object.Destroy(_material);
 #endif
             Foreground.Dispose();

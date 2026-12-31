@@ -240,6 +240,13 @@ namespace Nijirank.Features.Tracking
             }
             _renderer.End();
             _stream?.End();
+            if (_stream?.Error is string error)
+            {
+                _stream.Dispose();
+                _stream = null;
+                if (_copyOutput) _copyOutput.interactable = false;
+                Toast(L("无法启动透明推流  ", "Cannot start transparent output  ") + LocalizedError(error), 6);
+            }
             if (_surface.texture != _renderer.Output) _surface.texture = _renderer.Output;
         }
 

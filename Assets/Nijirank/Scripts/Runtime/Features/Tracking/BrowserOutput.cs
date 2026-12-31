@@ -1,3 +1,4 @@
+#if !UNITY_STANDALONE_WIN || UNITY_EDITOR
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -5,116 +6,65 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading;
-using UnityEngine;
-using UnityEngine.Rendering;
 
 namespace Nijirank.Features.Tracking
 {
-    // Local OBS Browser Source. The only routes are the transparent canvas and the next RGBA frame.
-    // Nothing from the interactive canvas or the room transport is exposed here.
+    // A loopback-only, receive-only OBS source. One VP9 encoder serves every viewer.
     internal sealed class BrowserOutput : IDisposable
     {
-        const string Preference = "Nijirank.BrowserOutput.Path";
-        const int MaxPixels = 3840 * 2160;
         const string Headers = "Cache-Control: no-store\r\nReferrer-Policy: no-referrer\r\n" +
-            "X-Content-Type-Options: nosniff\r\nCross-Origin-Resource-Policy: same-origin\r\n";
-        const string Html = @"<!doctype html>
-<meta charset=utf-8><title>Nijirank</title>
-<style>
-html,body,canvas{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
-canvas{display:block;object-fit:contain;transform:scaleY(-1)}
-</style>
-<canvas></canvas><script>
-const canvas = document.querySelector('canvas'), ctx = canvas.getContext('2d');
-const clear = () => ctx.clearRect(0,0,canvas.width,canvas.height);
-async function update(){
-    const stop = new AbortController();
-    const alarm = setTimeout(() => { clear(); stop.abort(); }, 1500);
-    let retry = 250;
-    try {
-        const response = await fetch('frame', {cache:'no-store', credentials:'omit', signal:stop.signal});
-        if(response.status !== 200) { clear(); return; }
-        const w = Number(response.headers.get('X-Width')), h = Number(response.headers.get('X-Height'));
-        const rgba = new Uint8ClampedArray(await response.arrayBuffer());
-        if(rgba.length !== w*h*4) { clear(); return; }
-        if(canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-        ctx.putImageData(new ImageData(rgba,w,h),0,0);
-        retry = 0;
-    } catch { clear(); }
-    finally { clearTimeout(alarm); setTimeout(update,retry); }
-}
-update();
-</script>";
-
-        static readonly byte[] Page = Encoding.UTF8.GetBytes(Html);
-        static readonly byte[] PageHeader = Encoding.ASCII.GetBytes("HTTP/1.1 200 OK\r\n" + Headers +
-            "Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\n" +
-            "Content-Type: text/html; charset=utf-8\r\nContent-Length: " + Page.Length + "\r\n\r\n");
-        static readonly byte[] Empty = Encoding.ASCII.GetBytes("HTTP/1.1 204 No Content\r\n" + Headers + "\r\n");
+            "X-Content-Type-Options: nosniff\r\nCross-Origin-Resource-Policy: same-origin\r\nConnection: close\r\n";
+        static readonly byte[] VideoHeader = Encoding.ASCII.GetBytes("HTTP/1.1 200 OK\r\n" + Headers +
+            "Content-Type: application/x-nijirank-vp9\r\n\r\n");
         static readonly byte[] Missing = Encoding.ASCII.GetBytes("HTTP/1.1 404 Not Found\r\n" + Headers +
-            "Content-Length: 0\r\nConnection: close\r\n\r\n");
+            "Content-Length: 0\r\n\r\n");
 
-        sealed class Frame
+        sealed class Input
         {
-            public readonly int Width, Height;
-            public readonly byte[] Pixels, Header;
-            public int Readers;
+            public int Width, Height;
+            public byte[] Pixels;
+        }
 
-            public Frame(int width, int height)
-            {
-                Width = width;
-                Height = height;
-                Pixels = new byte[width * height * 4];
-                Header = Encoding.ASCII.GetBytes("HTTP/1.1 200 OK\r\n" + Headers +
-                    "Content-Type: application/octet-stream\r\nX-Width: " + width + "\r\nX-Height: " + height +
-                    "\r\nContent-Length: " + Pixels.Length + "\r\n\r\n");
-            }
+        sealed class Packet
+        {
+            public readonly MemoryStream Data = new();
+            public bool Key;
+            public int Readers;
+            public long Sequence;
         }
 
         readonly object _gate = new();
-        readonly Frame[] _buffers = new Frame[2];
+        readonly Packet[] _history = new Packet[4];
         readonly TcpClient[] _clients = new TcpClient[4];
-        readonly Action<AsyncGPUReadbackRequest> _complete;
         readonly TcpListener _listener;
-        readonly string _pageRequest, _frameRequest, _host;
-        long _demandUntil, _next, _serial;
-        int _inFlight;
-        Frame _latest;
+        readonly Thread _worker;
+        readonly string _pageRequest, _videoRequest, _host;
+        readonly byte[] _page, _pageHeader;
+        long _serial;
+        int _viewers, _session;
+        bool _requestKey;
+        Input _pending, _spare;
         volatile bool _disposed;
+        volatile string _error;
         public string Url { get; }
+        public string Error => _error;
+        public bool Active => !_disposed && Volatile.Read(ref _viewers) != 0;
 
-        // The renderer can skip its straight-alpha conversion when no viewer is connected.
-        public bool Active
+        public BrowserOutput(Guid token, byte[] page)
         {
-            get
-            {
-                lock (_gate)
-                {
-                    if (_disposed) return false;
-                    if (Stopwatch.GetTimestamp() < _demandUntil) return true;
-                    if (_latest != null) ReleaseFrames();
-                    return false;
-                }
-            }
-        }
-
-        public BrowserOutput()
-        {
-            string token = PlayerPrefs.GetString(Preference, "");
-            if (!Guid.TryParseExact(token, "N", out _))
-            {
-                token = Guid.NewGuid().ToString("N");
-                PlayerPrefs.SetString(Preference, token);
-                PlayerPrefs.Save();
-            }
-            _complete = Complete;
+            _page = page;
+            _pageHeader = Encoding.ASCII.GetBytes("HTTP/1.1 200 OK\r\n" + Headers +
+                "Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'\r\n" +
+                "Content-Type: text/html; charset=utf-8\r\nContent-Length: " + page.Length + "\r\n\r\n");
             _listener = Bind();
-            var authority = _listener.LocalEndpoint.ToString();
-            string path = "/" + token + "/";
+            string authority = _listener.LocalEndpoint.ToString();
+            string path = "/" + token.ToString("N") + "/";
             Url = "http://" + authority + path;
             _host = "\r\nHost: " + authority + "\r\n";
             _pageRequest = "GET " + path + " HTTP/1.1\r\n";
-            _frameRequest = "GET " + path + "frame HTTP/1.1\r\n";
+            _videoRequest = "GET " + path + "video HTTP/1.1\r\n";
+            _worker = new Thread(Encode) { IsBackground = true, Name = "Nijirank VP9" };
+            _worker.Start();
             new Thread(Listen) { IsBackground = true, Name = "Nijirank OBS" }.Start();
         }
 
@@ -122,7 +72,7 @@ update();
         {
             for (int port = 38506; ; ++port)
             {
-                if (port == 38507) continue; // The default performance room port.
+                if (port == 38507) continue;
                 var listener = new TcpListener(IPAddress.Loopback, port);
                 try
                 {
@@ -136,38 +86,77 @@ update();
             }
         }
 
-        public void Present(RenderTexture straight)
+        // Only the latest *unencoded* input is needed. Dropping a VP9 reference frame
+        // after it has been encoded would corrupt subsequent delta frames.
+        public void Submit(ReadOnlySpan<byte> rgba, int width, int height)
         {
-            if (!Active || _inFlight >= 2 || !straight || (long)straight.width * straight.height > MaxPixels) return;
-            long now = Stopwatch.GetTimestamp();
-            if (now < _next) return;
-            long interval = Stopwatch.Frequency / 30;
-            _next = Math.Max(_next + interval, now + interval / 2);
-            ++_inFlight;
-            AsyncGPUReadback.Request(straight, 0, TextureFormat.RGBA32, _complete);
-        }
-
-        void Complete(AsyncGPUReadbackRequest request)
-        {
-            --_inFlight;
-            if (_disposed || request.hasError || !Active) return;
-            int w = request.width, h = request.height;
-            var data = request.GetData<byte>();
-            if (w < 1 || h < 1 || data.Length != w * h * 4) return;
+            if (width < 1 || height < 1 || (long)width * height > 1920 * 1080 || rgba.Length != width * height * 4) return;
             lock (_gate)
             {
-                if (_disposed) return;
-                for (int i = 0; i < _buffers.Length; ++i)
+                if (_disposed || _viewers == 0) return;
+                _pending ??= _spare ?? new Input();
+                _spare = null;
+                if (_pending.Pixels?.Length != rgba.Length) _pending.Pixels = new byte[rgba.Length];
+                _pending.Width = width;
+                _pending.Height = height;
+                rgba.CopyTo(_pending.Pixels);
+                Monitor.PulseAll(_gate);
+            }
+        }
+
+        void Encode()
+        {
+            try
+            {
+                using var encoder = new BrowserEncoder();
+                int session = 0;
+                while (true)
                 {
-                    Frame frame = _buffers[i];
-                    if (frame != null && (frame == _latest || frame.Readers != 0)) continue;
-                    if (frame == null || w != frame.Width || h != frame.Height) _buffers[i] = frame = new Frame(w, h);
-                    data.CopyTo(frame.Pixels);
-                    _latest = frame;
-                    ++_serial;
-                    Monitor.PulseAll(_gate);
-                    break;
+                    Input input;
+                    Packet packet;
+                    bool key;
+                    int slot;
+                    lock (_gate)
+                    {
+                        while (!_disposed && _pending == null && session == _session) Monitor.Wait(_gate);
+                        if (_disposed) return;
+                        if (session != _session)
+                        {
+                            session = _session;
+                            input = null;
+                            packet = null;
+                            slot = -1;
+                            key = false;
+                        }
+                        else
+                        {
+                            input = _pending;
+                            _pending = null;
+                            key = _requestKey;
+                            _requestKey = false;
+                            slot = (int)((_serial + 1) % _history.Length);
+                            packet = _history[slot];
+                            _history[slot] = null;
+                            if (packet == null || packet.Readers != 0) packet = new Packet();
+                        }
+                    }
+                    if (input == null) { encoder.Dispose(); continue; }
+                    packet.Key = encoder.Encode(input.Pixels, input.Width, input.Height, key, packet.Data);
+                    lock (_gate)
+                    {
+                        if (_disposed) return;
+                        if (_session != session) continue;
+                        _spare = input;
+                        packet.Sequence = ++_serial;
+                        _history[slot] = packet;
+                        Monitor.PulseAll(_gate);
+                    }
                 }
+            }
+            catch (Exception error)
+            {
+                _error = error.Message;
+                Stop();
             }
         }
 
@@ -189,7 +178,7 @@ update();
             }
             catch (Exception e) when (e is SocketException || e is InvalidOperationException)
             {
-                if (!_disposed) Dispose();
+                if (!_disposed) { _error = e.Message; Stop(); }
             }
         }
 
@@ -202,29 +191,21 @@ update();
                 client.SendTimeout = 1500;
                 client.ReceiveTimeout = 3000;
                 using var stream = client.GetStream();
-                var buffer = new byte[8192];
-                while (!_disposed)
+                var request = ReadRequest(stream);
+                if (request == null) return;
+                bool host = request.IndexOf(_host, StringComparison.OrdinalIgnoreCase) >= 0;
+                if (host && request.StartsWith(_pageRequest, StringComparison.Ordinal))
                 {
-                    var request = ReadRequest(stream, buffer);
-                    if (request == null) return;
-                    bool host = request.IndexOf(_host, StringComparison.OrdinalIgnoreCase) >= 0;
-                    if (host && request.StartsWith(_pageRequest, StringComparison.Ordinal))
-                    {
-                        stream.Write(PageHeader, 0, PageHeader.Length);
-                        stream.Write(Page, 0, Page.Length);
-                    }
-                    else if (host && request.StartsWith(_frameRequest, StringComparison.Ordinal)) SendFrame(stream);
-                    else
-                    {
-                        stream.Write(Missing, 0, Missing.Length);
-                        return;
-                    }
-                    if (request.IndexOf("\r\nConnection: close", StringComparison.OrdinalIgnoreCase) >= 0) return;
+                    stream.Write(_pageHeader, 0, _pageHeader.Length);
+                    stream.Write(_page, 0, _page.Length);
                 }
+                else if (host && request.StartsWith(_videoRequest, StringComparison.Ordinal))
+                    SendVideo(stream);
+                else stream.Write(Missing, 0, Missing.Length);
             }
             catch (Exception e) when (e is IOException || e is SocketException || e is InvalidOperationException)
             {
-                // OBS closes its connections when a source is unloaded or refreshed.
+                // OBS may close a stream at any time, including during a write.
             }
             finally
             {
@@ -236,58 +217,81 @@ update();
             }
         }
 
-        static string ReadRequest(NetworkStream stream, byte[] buffer)
+        static string ReadRequest(NetworkStream stream)
         {
+            var buffer = new byte[8192];
             int n = 0;
             while (n < buffer.Length)
             {
                 int count = stream.Read(buffer, n, buffer.Length - n);
                 if (count == 0) return null;
                 n += count;
-                if (n >= 4 && buffer[n - 4] == 13 && buffer[n - 3] == 10 &&
-                    buffer[n - 2] == 13 && buffer[n - 1] == 10)
+                if (n >= 4 && buffer[n-4] == 13 && buffer[n-3] == 10 && buffer[n-2] == 13 && buffer[n-1] == 10)
                     return Encoding.ASCII.GetString(buffer, 0, n);
             }
             return null;
         }
 
-        void SendFrame(NetworkStream stream)
+        void SendVideo(NetworkStream stream)
         {
-            Frame frame;
+            stream.Write(VideoHeader, 0, VideoHeader.Length);
+            long next;
+            bool waitingForKey = true;
             lock (_gate)
             {
-                _demandUntil = Stopwatch.GetTimestamp() + Stopwatch.Frequency;
-                long start = _serial;
-                if (!_disposed) Monitor.Wait(_gate, 500);
                 if (_disposed) return;
-                frame = start == _serial ? null : _latest;
-                if (frame != null) ++frame.Readers;
-            }
-            if (frame == null)
-            {
-                stream.Write(Empty, 0, Empty.Length);
-                return;
+                ++_viewers;
+                next = _serial + 1;
+                _requestKey = true;
             }
             try
             {
-                stream.Write(frame.Header, 0, frame.Header.Length);
-                stream.Write(frame.Pixels, 0, frame.Pixels.Length);
+                while (!_disposed)
+                {
+                    Packet packet;
+                    lock (_gate)
+                    {
+                        long deadline = Stopwatch.GetTimestamp() + Stopwatch.Frequency * 3 / 2;
+                        while (!_disposed && _serial < next)
+                        {
+                            long ticks = deadline - Stopwatch.GetTimestamp();
+                            if (ticks <= 0) return;
+                            Monitor.Wait(_gate, Math.Max(1, (int)(ticks * 1000 / Stopwatch.Frequency)));
+                        }
+                        if (_disposed) return;
+                        packet = _history[(int)(next % _history.Length)];
+                        if (packet == null || packet.Sequence != next)
+                        {
+                            // A slow connection must resume at a keyframe, never an arbitrary delta.
+                            next = _serial + 1;
+                            _requestKey = waitingForKey = true;
+                            continue;
+                        }
+                        ++next;
+                        if (waitingForKey && !packet.Key) continue;
+                        waitingForKey = false;
+                        ++packet.Readers;
+                    }
+                    try { stream.Write(packet.Data.GetBuffer(), 0, (int)packet.Data.Length); }
+                    finally { lock (_gate) --packet.Readers; }
+                }
             }
-            finally { lock (_gate) --frame.Readers; }
-        }
-
-        void ReleaseFrames()
-        {
-            _latest = null;
-            for (int i = 0; i < _buffers.Length; ++i)
+            finally
             {
-                var frame = _buffers[i];
-                if (frame != null) Array.Clear(frame.Pixels, 0, frame.Pixels.Length);
-                _buffers[i] = null;
+                lock (_gate)
+                {
+                    if (--_viewers == 0)
+                    {
+                        ++_session;
+                        _pending = _spare = null;
+                        Array.Clear(_history, 0, _history.Length);
+                        Monitor.PulseAll(_gate);
+                    }
+                }
             }
         }
 
-        public void Dispose()
+        void Stop()
         {
             lock (_gate)
             {
@@ -295,9 +299,17 @@ update();
                 _disposed = true;
                 _listener.Stop();
                 foreach (var client in _clients) client?.Close();
-                ReleaseFrames();
+                _pending = _spare = null;
+                Array.Clear(_history, 0, _history.Length);
                 Monitor.PulseAll(_gate);
             }
         }
+
+        public void Dispose()
+        {
+            Stop();
+            _worker.Join();
+        }
     }
 }
+#endif

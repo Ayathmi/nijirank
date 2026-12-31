@@ -8,6 +8,6 @@
 ## 输出范围
 
 - 仅本机 IPv4 回环地址可访问。优先使用 TCP 38506，多开时依次尝试 38508 至 38514，跳过并行演出默认端口。随机访问路径保存在本机偏好设置中，请勿分享链接。该地址只提供画面，没有控制接口、音轨或房间加入功能。
-- 浏览器源接收带直通 Alpha 的 sRGB RGBA 帧，页面按 Unity 纹理方向垂直翻转显示。响应禁用缓存。页面失去画面时会清空画布，并尝试恢复接收。
-- 每秒最多约 30 帧，画面按原始比例缩放至不超过 1920 × 1080 的总像素量。使用[异步 GPU 读回](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Rendering.AsyncGPUReadback.Request.html)，需要受支持的图形后端。连续一秒没有浏览器请求时停止读回并释放帧缓冲。
-- 帧以未压缩像素在本机传递。以 1920 × 1080、30 帧每秒为例，单路像素数据约 249 MB/s。遇到掉帧时可缩小 Nijirank 窗口以降低读回和传输成本。
+- Nijirank 使用 [libvpx](../Native/BrowserCodec/README.md) 在后台将彩色画面压缩为 VP9，逐帧配对无损 PNG 透明蒙版。整帧透明度一致时只传递一个 Alpha 值。传输量随画面内容和运动幅度变化。
+- OBS 浏览器源需要支持 WebCodecs 和 VP9 Profile 0。页面优先请求硬件解码，实际是否启用取决于浏览器内核、系统和显卡。无需单独安装 FFmpeg。页面将颜色与透明度合成后翻转显示，断流时清空画布并尝试重连。
+- 每秒最多约 30 帧，画面按原始比例缩放至不超过 1920 × 1080 的总像素量。使用[异步 GPU 读回](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Rendering.AsyncGPUReadback.Request.html)，需要受支持的图形后端。没有客户端连接时停止读回。遇到掉帧时可缩小 Nijirank 窗口以降低读回和编码开销。

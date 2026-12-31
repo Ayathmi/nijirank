@@ -1,0 +1,178 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Nijirank</title>
+<style>
+html,body,canvas{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+canvas{display:block;object-fit:contain;transform:scaleY(-1)}
+</style>
+<canvas></canvas>
+<script>
+'use strict';
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d', {alpha:true});
+const clear = () => ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+// HTTP chunks can split a header or contain multiple access units.
+function readPackets(reader) {
+    let rest = new Uint8Array();
+    return async function read(size) {
+        let bytes, offset = 0;
+        while (offset < size) {
+            if (!rest.length) {
+                const {done, value} = await reader.read();
+                if (done) throw new Error('Stream ended');
+                rest = value;
+            }
+            const count = Math.min(rest.length, size - offset);
+            const part = rest.subarray(0, count);
+            rest = rest.subarray(count);
+            if (count === size) return part;
+            if (!bytes) bytes = new Uint8Array(size);
+            bytes.set(part, offset);
+            offset += count;
+        }
+        return bytes;
+    };
+}
+
+let tryHardware = true;
+async function configure(w, h) {
+    const config = {
+        codec:Math.max(w,h) > 4160 ? 'vp09.00.50.08' : 'vp09.00.41.08',
+        codedWidth:w, codedHeight:h, optimizeForLatency:true,
+        colorSpace:{primaries:'bt709', transfer:'iec61966-2-1', matrix:'smpte170m', fullRange:false}
+    };
+    if (tryHardware) {
+        const hardware = {...config, hardwareAcceleration:'prefer-hardware'};
+        if ((await VideoDecoder.isConfigSupported(hardware)).supported) return hardware;
+    }
+    if ((await VideoDecoder.isConfigSupported(config)).supported) return config;
+    throw new DOMException('VP9 profile 0 is unavailable in this browser.', 'NotSupportedError');
+}
+
+async function stream() {
+    const stop = new AbortController();
+    let decoder, width, height, timestamp = 0, decodingMasks = 0;
+    let lastDraw = performance.now();
+    const pending = new Map();
+    const watchdog = setInterval(() => {
+        if (performance.now() - lastDraw > 1500) stop.abort();
+    }, 150);
+
+    function release(id) {
+        const pair = pending.get(id);
+        pair.frame?.close();
+        pair.mask?.close();
+        pending.delete(id);
+    }
+    function reset() {
+        if (decoder && decoder.state !== 'closed') decoder.close();
+        for (const id of pending.keys()) release(id);
+        clear();
+    }
+    function paint(id, pair) {
+        if (!pair.frame || (pair.masked && !pair.mask)) return;
+        if (canvas.width !== width || canvas.height !== height) {
+            canvas.width = width;
+            canvas.height = height;
+        }
+        clear();
+        ctx.save();
+        try {
+            if (!pair.masked) ctx.globalAlpha = pair.alpha / 255;
+            ctx.drawImage(pair.frame, 0, 0, width, height);
+            if (pair.masked) {
+                ctx.globalCompositeOperation = 'destination-in';
+                ctx.drawImage(pair.mask, 0, 0);
+            }
+        } finally { ctx.restore(); }
+        lastDraw = performance.now();
+        // A slow, older mask must never replace a newer composition.
+        for (const old of pending.keys()) {
+            if (old > id) break;
+            release(old);
+        }
+    }
+    function output(frame) {
+        const id = frame.timestamp, pair = pending.get(id);
+        if (!pair) { frame.close(); return; }
+        pair.frame = frame;
+        paint(id, pair);
+    }
+    async function decodeMask(id, pair, bytes) {
+        ++decodingMasks;
+        try {
+            const image = await createImageBitmap(new Blob([bytes], {type:'image/png'}));
+            if (!pending.has(id)) { image.close(); return; }
+            pair.mask = image;
+            paint(id, pair);
+        } catch { stop.abort(); }
+        finally { --decodingMasks; }
+    }
+    try {
+        const response = await fetch('video', {cache:'no-store', credentials:'omit', signal:stop.signal});
+        if (response.status !== 200 || !response.body) return;
+        const read = readPackets(response.body.getReader());
+        while (!stop.signal.aborted) {
+            const header = await read(16);
+            const view = new DataView(header.buffer, header.byteOffset, 16);
+            const videoBytes = view.getUint32(0,true), maskBytes = view.getUint32(4,true);
+            const w = view.getUint16(8,true), h = view.getUint16(10,true), key = header[12];
+            if (!w || !h || w*h > 1920*1080 || !videoBytes || key > 1 ||
+                videoBytes > 16777216 || maskBytes > 16777216) return;
+            if (w !== width || h !== height) {
+                if (!key) return;
+                reset();
+                const config = await configure(w,h);
+                if (stop.signal.aborted) return;
+                width = w;
+                height = h;
+                decoder = new VideoDecoder({output, error:() => {
+                    if (config.hardwareAcceleration === 'prefer-hardware') tryHardware = false;
+                    stop.abort();
+                }});
+                decoder.configure(config);
+            }
+            const video = await read(videoBytes);
+            const mask = maskBytes ? await read(maskBytes) : null;
+            if (mask) {
+                if (mask.length < 24) return;
+                const png = new DataView(mask.buffer, mask.byteOffset, 24);
+                if (png.getUint32(16) !== w || png.getUint32(20) !== h) return;
+            }
+            // Keep feeding reference frames while masks decode. A stalled VP9 queue needs a fresh keyframe.
+            if (decoder.decodeQueueSize >= 12 || stop.signal.aborted) return;
+            timestamp += 33333;
+            if (!mask || decodingMasks < 3) {
+                if (pending.size >= 12) release(pending.keys().next().value);
+                const pair = {masked:!!mask, alpha:header[13]};
+                pending.set(timestamp, pair);
+                if (mask) decodeMask(timestamp, pair, mask);
+            }
+            decoder.decode(new EncodedVideoChunk({type:key ? 'key' : 'delta', timestamp, data:video}));
+        }
+    } finally {
+        clearInterval(watchdog);
+        stop.abort();
+        reset();
+    }
+}
+
+async function run() {
+    if (!ctx || !window.VideoDecoder || !window.EncodedVideoChunk || !window.createImageBitmap) {
+        console.error('Nijirank needs WebCodecs VP9, ImageBitmap and Canvas 2D. Update OBS Browser Source and open the local loopback URL.');
+        return;
+    }
+    for (;;) {
+        try { await stream(); }
+        catch (error) {
+            if (error.name === 'NotSupportedError') {
+                console.error('Nijirank: ' + error.message);
+                return;
+            }
+        }
+        await new Promise(resolve => setTimeout(resolve, 250));
+    }
+}
+run();
+</script>

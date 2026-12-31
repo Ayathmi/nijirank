@@ -22,7 +22,7 @@ namespace Nijirank.Tracking
         readonly byte[] _request;
         readonly byte[] _buffer = new byte[65535];
         readonly FaceFrame _sample = new FaceFrame();
-        EndPoint _sender = new IPEndPoint(IPAddress.Any, 0);
+        EndPoint _sender;
         Socket _socket;
         long _nextRequest;
         long _lastTimestamp;
@@ -34,12 +34,18 @@ namespace Nijirank.Tracking
 
         public VtsFaceSource(string deviceAddress, int devicePort = DefaultDevicePort, int localPort = DefaultLocalPort)
         {
-            if (!IPAddress.TryParse(deviceAddress, out var address) || address.AddressFamily != AddressFamily.InterNetwork ||
-                address.ToString() != deviceAddress || address.GetAddressBytes()[0] is 0 or >= 224)
-                throw new ArgumentException("请输入设备的 IPv4 地址。", nameof(deviceAddress));
+            if (deviceAddress?.StartsWith("[") == true && deviceAddress.EndsWith("]"))
+                deviceAddress = deviceAddress.Substring(1, deviceAddress.Length - 2);
+            if (!IPAddress.TryParse(deviceAddress, out var address) ||
+                (address.AddressFamily == AddressFamily.InterNetwork
+                    ? address.ToString() != deviceAddress || address.GetAddressBytes()[0] is 0 or >= 224
+                    : address.Equals(IPAddress.IPv6Any) || address.IsIPv6Multicast || address.IsIPv4MappedToIPv6))
+                throw new ArgumentException("请输入设备的 IPv4 或 IPv6 地址。", nameof(deviceAddress));
             if (devicePort < 1 || devicePort > 65535) throw new ArgumentOutOfRangeException(nameof(devicePort));
             if (localPort < 1 || localPort > 65535) throw new ArgumentOutOfRangeException(nameof(localPort));
             _device = new IPEndPoint(address, devicePort);
+            _sender = new IPEndPoint(address.AddressFamily == AddressFamily.InterNetwork
+                ? IPAddress.Any : IPAddress.IPv6Any, 0);
             _localPort = localPort;
             _request = Encoding.UTF8.GetBytes(
                 "{\"messageType\":\"iOSTrackingDataRequest\",\"time\":5,\"sentBy\":\"Nijirank\",\"ports\":[" + localPort + "]}");
@@ -54,13 +60,15 @@ namespace Nijirank.Tracking
             // Ask the OS which local interface routes to this device. The listening
             // socket stays unconnected because VTS can reply from a different port.
             IPAddress local;
-            using (var route = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp))
+            using (var route = new Socket(_device.AddressFamily, SocketType.Dgram, ProtocolType.Udp))
             {
                 route.Connect(_device);
                 local = ((IPEndPoint)route.LocalEndPoint).Address;
             }
-            LocalAddress = local.ToString();
-            var socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
+            if (_device.Address.IsIPv6LinkLocal && _device.Address.ScopeId == 0 && local.ScopeId != 0)
+                _device.Address.ScopeId = local.ScopeId;
+            LocalAddress = local.AddressFamily == AddressFamily.InterNetworkV6 ? $"[{local}]" : local.ToString();
+            var socket = new Socket(_device.AddressFamily, SocketType.Dgram, ProtocolType.Udp);
             try
             {
                 socket.Bind(new IPEndPoint(local, _localPort));

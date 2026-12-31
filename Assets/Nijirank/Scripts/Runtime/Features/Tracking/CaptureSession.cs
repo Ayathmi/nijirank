@@ -29,6 +29,9 @@ namespace Nijirank.Features.Tracking
         public bool Listening => _source != null;
         public bool UsingCamera => _source is CameraFaceSource;
         public string CameraDevice { get; set; } = PlayerPrefs.GetString("Nijirank.Camera.Device", "");
+        public string CameraName { get; set; } = PlayerPrefs.GetString("Nijirank.Camera.Name",
+            PlayerPrefs.GetString("Nijirank.Camera.Device", ""));
+        public string CameraModeKey { get; set; } = PlayerPrefs.GetString("Nijirank.Camera.Mode", "");
         public bool Calibrated { get; private set; }
         public string LocalAddress => Vts?.LocalAddress;
 
@@ -55,7 +58,7 @@ namespace Nijirank.Features.Tracking
                 _source = new VtsFaceSource(address, remote, local);
                 await _source.ConnectAsync(token);
             }
-            catch (ArgumentException) { Stop("请填写完整的 IPv4 地址", "Enter a valid IPv4 address"); return; }
+            catch (ArgumentException) { Stop("请填写 IPv4 或 IPv6 地址", "Enter an IPv4 or IPv6 address"); return; }
             catch (SocketException ex) { NetworkError(ex); return; }
             catch (OperationCanceledException) { Stop(); throw; }
 
@@ -75,18 +78,16 @@ namespace Nijirank.Features.Tracking
                 return;
             }
             if (Listening) Stop();
-            try
-            {
-                _source = new CameraFaceSource(CameraDevice);
-                await _source.ConnectAsync(token);
-            }
-            catch (OperationCanceledException) { Stop(); throw; }
+            var camera = new CameraFaceSource(CameraDevice, CameraModeKey);
+            _source = camera;
+            try { await camera.ConnectAsync(token); }
+            catch (OperationCanceledException) { if (_source == camera) Stop(); throw; }
             catch (Exception ex) when (ex is InvalidOperationException || ex is UnityException)
             {
-                Stop(ex.Message, "Cannot start camera. Check device access.");
+                if (_source == camera) Stop(ex.Message, "Cannot start camera. Check device access.");
                 return;
             }
-            BeginSampling();
+            if (_source == camera) BeginSampling();
         }
 
         void BeginSampling()
@@ -108,7 +109,7 @@ namespace Nijirank.Features.Tracking
             catch (SocketException ex) { NetworkError(ex); return; }
             catch (Exception ex) when (UsingCamera && (ex is InvalidOperationException || ex is UnityException))
             {
-                Stop(ex.Message, ex.InnerException == null ? "Camera stopped. Check device access." : "MediaPipe error");
+                Stop(ex.Message, "Camera stopped. Check device access and capture settings.");
                 return;
             }
 
@@ -122,6 +123,8 @@ namespace Nijirank.Features.Tracking
                     if (!_received)
                     {
                         PlayerPrefs.SetString("Nijirank.Camera.Device", CameraDevice);
+                        PlayerPrefs.SetString("Nijirank.Camera.Name", CameraName);
+                        PlayerPrefs.SetString("Nijirank.Camera.Mode", CameraModeKey);
                         PlayerPrefs.Save();
                     }
                 }

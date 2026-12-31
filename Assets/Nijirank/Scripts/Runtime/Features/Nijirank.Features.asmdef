@@ -6,7 +6,6 @@
         "Nijirank.UI",
         "Nijirank.Tracking",
         "Nijirank.Rendering",
-        "AK.Wwise.Unity.API",
         "Unity.InputSystem",
         "UnityEngine.UI",
         "UniTask"

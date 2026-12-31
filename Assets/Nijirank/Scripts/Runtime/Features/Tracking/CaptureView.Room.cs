@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Net.NetworkInformation;
-using System.Net.Sockets;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Nijirank.Rendering;
@@ -24,7 +23,7 @@ namespace Nijirank.Features.Tracking
 
         readonly Dictionary<int, Guest> _guests = new();
         PerformanceRoom _room;
-        StageLayer _sharedActor;
+        readonly Dictionary<StageLayer, int> _shares = new();
         bool _hosting = true, _connected;
         string _hostAddress = "", _roomPort = "38507", _roomCode = "";
         string _hostCode;
@@ -47,21 +46,25 @@ namespace Nijirank.Features.Tracking
                     : L("连接中…", "Connecting…"));
                 if (_hosting)
                 {
-                    Heading(L("房间码   ", "Room code   ") + _hostCode);
+                    Heading(L("房间码", "Room code"));
+                    RoomText(_hostCode);
+                    var shown = new HashSet<string>();
                     foreach (var adapter in NetworkInterface.GetAllNetworkInterfaces())
                     {
                         if (adapter.OperationalStatus != OperationalStatus.Up || adapter.NetworkInterfaceType == NetworkInterfaceType.Loopback) continue;
                         foreach (var unicast in adapter.GetIPProperties().UnicastAddresses)
                         {
-                            if (unicast.Address.AddressFamily != AddressFamily.InterNetwork) continue;
-                            string endpoint = unicast.Address + ":" + _roomPort;
-                            Choice((endpoint, () => { GUIUtility.systemCopyBuffer = unicast.Address.ToString(); Toast(L("已复制地址", "Address copied")); }, false));
+                            if (!PerformanceRoom.Local(unicast.Address)) continue;
+                            string ip = unicast.Address.ToString();
+                            if (!shown.Add(ip)) continue;
+                            if (shown.Count == 1) Heading(L("可用地址", "Available addresses"));
+                            RoomText(ip);
                         }
                     }
                 }
-                else Heading(_hostAddress + ":" + _roomPort);
-                Choice((L("我  ·  ", "You  ·  ") + _sharedActor.Model.Name,
-                    () => SelectLayer(Layers.IndexOf(_sharedActor)), _sharedActor == Selection));
+                else RoomText(_hostAddress);
+                Heading(L("端口", "Port") + "    " + _roomPort);
+                ShareRows();
                 foreach (var guest in _guests.Values)
                 {
                     if (guest.Layer == null)
@@ -75,54 +78,111 @@ namespace Nijirank.Features.Tracking
 
             Choice((L("主持", "Host"), () => { _hosting = true; Redraw(); }, _hosting),
                    (L("加入", "Join"), () => { _hosting = false; Redraw(); }, !_hosting));
-            if (SelectedModel == null || SelectedModel.IsImage || _restoring || _loading)
-            {
-                Heading(L("请先选择要分享的本地角色", "Select a local avatar to share"));
-                Choice((Title(Page.Layers), () => Switch(Page.Layers), false));
-                return;
-            }
-            Heading(L("共享角色", "Shared avatar"));
-            Choice((SelectedModel.Name, () => Switch(Page.Layers), true));
             if (!_hosting)
             {
                 Heading(L("主持人 IPv4 地址", "Host IPv4"));
                 var address = Field(_rows, "Host IP", _hostAddress, "192.168.1.10", 0, Row(42), RowWidth, true);
                 address.onValueChanged.AddListener(s => _hostAddress = s);
             }
-            Heading(L("端口    /    房间码", "Port    /    Room code"));
-            float width = (RowWidth-8)/2, y = Row(42);
-            var port = Field(_rows, "Room port", _roomPort, "38507", 0, y, width, false);
+            Heading(L("端口", "Port"));
+            var port = Field(_rows, "Room port", _roomPort, "38507", 0, Row(42), RowWidth, false);
             port.onValueChanged.AddListener(s => _roomPort = s);
+            Heading(L("房间码", "Room code"));
             if (_hosting)
             {
                 _hostCode ??= PerformanceRoom.NewCode();
-                ActionButton(_rows, "New code", width+8, y, width, 42,
-                    () => { _hostCode = PerformanceRoom.NewCode(); Redraw(); }, _hostCode + "   ↻");
+                RoomText(_hostCode, true);
             }
             else
             {
-                var code = Field(_rows, "Room code", "", "000000", width+8, y, width, false);
-                code.characterLimit = 6;
+                var code = Field(_rows, "Room code", "", L("粘贴房间码", "Paste room code"), 0, Row(42), RowWidth, false);
+                code.characterLimit = RoomTls.CodeLength;
+                code.onValidateInput = (_, _, c) => c is >= '0' and <= '9' or >= 'a' and <= 'z' or >= 'A' and <= 'Z' or '-' or '_' ? c : (char)0;
                 code.text = _roomCode;
                 code.onValueChanged.AddListener(s => _roomCode = s);
             }
-            Label(_rows, L("只与可信局域网成员联动。入房会向全员发送所选模型文件，之后仅同步动作。对方模型仅缓存在内存，离开时清除。",
-                "Trusted LAN only. Joining shares the selected model file with everyone, then only motion. Guest models stay in memory until you leave."),
-                2, Row(94), RowWidth-4, 94, 13, Muted, false, TextAnchor.UpperLeft);
+            ShareRows();
+            Label(_rows, L("请只在可信局域网中进行联动", "Only connect on a trusted LAN."),
+                2, Row(36), RowWidth-4, 36, 13, Muted);
             Choice((_hosting ? L("创建房间", "Create room") : L("加入房间", "Join room"), EnterRoom, true));
+        }
+
+        void RoomText(string value, bool refresh = false)
+        {
+            float y = Row(36), x = RowWidth - (refresh ? 78 : 36);
+            var label = Label(_rows, value, 2, y, x-8, 36, 16);
+            label.resizeTextForBestFit = true;
+            label.resizeTextMinSize = 11;
+            label.resizeTextMaxSize = 16;
+            RectTransform copy = null;
+            copy = (RectTransform)ActionButton(_rows, "Copy", x, y, 36, 36, () =>
+            {
+                GUIUtility.systemCopyBuffer = value;
+                Bubble(copy, L("已复制", "Copied"));
+            }, icon: "roomCopy").transform;
+            if (refresh)
+                ActionButton(_rows, "New code", RowWidth-36, y, 36, 36,
+                    () => { _hostCode = PerformanceRoom.NewCode(); Redraw(); }, icon: "roomRefresh");
+        }
+
+        void ShareRows()
+        {
+            Heading(L("共享角色", "Shared avatars"));
+            bool any = false;
+            foreach (var layer in Layers)
+            {
+                if (layer.Remote || layer.Model == null || layer.Model.IsImage) continue;
+                any = true;
+                float y = Row(34);
+                var label = Label(_rows, layer.Model.Name, 2, y, RowWidth-56, 34);
+                label.resizeTextForBestFit = true;
+                label.resizeTextMinSize = 11;
+                label.resizeTextMaxSize = 15;
+                Switch(_rows, "Share " + layer.Model.Name, RowWidth-46, y+5,
+                    _shares.ContainsKey(layer), on => SetShare(layer, on));
+            }
+            if (!any) Choice((Title(Page.Layers), () => Switch(Page.Layers), false));
+        }
+
+        void SetShare(StageLayer layer, bool on)
+        {
+            if (on)
+            {
+                int slot = 0;
+                while (_shares.ContainsValue(slot)) slot++;
+                if (slot >= PerformanceRoom.MaxActorsPerMember)
+                {
+                    Toast(L("每人最多共享 8 个角色", "Share up to 8 avatars per member"));
+                    Redraw();
+                    return;
+                }
+                _shares[layer] = slot;
+                if (_connected) _room.Share(slot, layer.path);
+            }
+            else if (_shares.TryGetValue(layer, out int slot))
+            {
+                _shares.Remove(layer);
+                if (_connected) _room.Share(slot, null);
+            }
         }
 
         void EnterRoom()
         {
-            if (_room != null || SelectedModel == null || SelectedModel.IsImage || _restoring || _loading) return;
+            if (_room != null || _restoring || _loading) return;
             if (!int.TryParse(_roomPort, out int port) || port < 1 || port > 65535 ||
-                (!_hosting && (string.IsNullOrEmpty(_hostAddress) || _roomCode.Length != 6)))
+                (!_hosting && (string.IsNullOrEmpty(_hostAddress) || !RoomTls.Valid(_roomCode))))
             {
-                Toast(L("请核对地址、端口和六位房间码", "Check the IP, port and six-digit code"));
+                Toast(L("请核对地址、端口和房间码", "Check the IP, port and room code"));
                 return;
             }
-            _sharedActor = Selection;
             _room = new PerformanceRoom();
+            _room.ShareFailed += (slot, message) =>
+            {
+                var layer = Layers.Find(l => _shares.TryGetValue(l, out int active) && active == slot);
+                if (layer != null) _shares.Remove(layer);
+                Toast(LocalizedError(message), 6);
+                if (_page == Page.Room) _roomDirty = true;
+            };
             _room.Arrived += (id, name, bytes) => AddGuest(id, name, bytes).Forget();
             _room.Departed += DropGuest;
             _room.Motion += (id, values) =>
@@ -131,9 +191,9 @@ namespace Nijirank.Features.Tracking
                 guest.Latest = values;
                 guest.Layer?.Model.ApplyPose(values);
             };
-            _room.Closed += message => { LeaveRoom(true); Toast(message, 6); };
-            if (_hosting) _room.Host(port, _hostCode, _sharedActor.path);
-            else _room.Join(_hostAddress, port, _roomCode, _sharedActor.path);
+            _room.Closed += message => { LeaveRoom(true); Toast(LocalizedError(message), 6); };
+            if (_hosting) _room.Host(port, _hostCode);
+            else _room.Join(_hostAddress, port, _roomCode);
             Redraw();
         }
 
@@ -142,9 +202,12 @@ namespace Nijirank.Features.Tracking
             if (_room == null) return;
             _room.Tick();
             if (_room == null) return;
+            bool connected = _room.Connected;
             int count = _room.MemberCount;
-            bool changed = _connected != _room.Connected || count != _headcount;
-            _connected = _room.Connected;
+            bool changed = _connected != connected || count != _headcount;
+            if (!_connected && connected)
+                foreach (var share in _shares) _room.Share(share.Value, share.Key.path);
+            _connected = connected;
             _headcount = count;
             if (_roomDirty || (changed && _page == Page.Room))
             {
@@ -156,9 +219,9 @@ namespace Nijirank.Features.Tracking
         async UniTask AddGuest(int id, string name, byte[] bytes)
         {
             var guest = new Guest { Name = name };
-            int mask = 0;
-            foreach (var other in _guests.Values) mask |= 1 << other.Seat;
-            while ((mask & (1 << guest.Seat)) != 0) guest.Seat++;
+            ulong mask = 0;
+            foreach (var other in _guests.Values) mask |= 1UL << other.Seat;
+            while ((mask & (1UL << guest.Seat)) != 0) guest.Seat++;
             _guests.Add(id, guest);
             var token = guest.Lifetime.Token;
             try
@@ -208,7 +271,8 @@ namespace Nijirank.Features.Tracking
             if (_room == null) return;
             _room.Dispose();
             _room = null;
-            _sharedActor = null;
+            _shares.Clear();
+            _roomCode = "";
             _connected = _roomDirty = false;
             _headcount = 0;
             _hostCode = null;

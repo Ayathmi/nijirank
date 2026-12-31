@@ -14,7 +14,38 @@ namespace Nijirank.Features.Tracking
         const uint Child = 0x40000000;
         const uint Layered = 0x80000, Transparent = 0x20, NoActivate = 0x08000000;
         const uint Opaque = 4;
-        readonly Action<AsyncGPUReadbackRequest> _completed;
+        // A resize can complete before the GPU has returned the previous surface.
+        // Each surface keeps one callback and owns its texture until its last request completes.
+        sealed class Surface
+        {
+            public readonly RenderTexture Texture;
+            public readonly Action<AsyncGPUReadbackRequest> Callback;
+            public int Pending;
+            public bool Retired;
+            public Surface(WindowPreview preview, RenderTexture texture)
+            {
+                Texture = texture;
+                Callback = request =>
+                {
+                    preview._inFlight--;
+                    Pending--;
+                    if (!Retired) preview.Complete(request);
+                    else if (Pending == 0) UnityEngine.Object.Destroy(Texture);
+                };
+            }
+        }
+
+        Surface _current;
+        public void Retire(RenderTexture texture)
+        {
+            if (_current == null || _current.Texture != texture) UnityEngine.Object.Destroy(texture);
+            else
+            {
+                _current.Retired = true;
+                if (_current.Pending == 0) UnityEngine.Object.Destroy(texture);
+                _current = null;
+            }
+        }
         readonly IntPtr _owner;
         IntPtr _child, _dc, _dib, _previous, _address;
         int _width, _height, _inFlight;
@@ -38,7 +69,6 @@ namespace Nijirank.Features.Tracking
         public WindowPreview(IntPtr owner)
         {
             _owner = owner;
-            _completed = Complete;
             _child = CreateWindowExW(Layered | Transparent | NoActivate, "STATIC", "Nijirank preview",
                 Child, 0, 0, 1, 1, owner, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
             if (_child == IntPtr.Zero)
@@ -51,6 +81,20 @@ namespace Nijirank.Features.Tracking
             }
         }
 
+        [StructLayout(LayoutKind.Sequential)]
+        struct ClientRect { public int left, top, right, bottom; }
+
+        [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr hwnd, out ClientRect rect);
+
+        public Vector2Int ClientSize
+        {
+            get
+            {
+                if (IsIconic(_owner) || !GetClientRect(_owner, out var r)) return default;
+                return new Vector2Int(r.right - r.left, r.bottom - r.top);
+            }
+        }
+
         // Keep readback work bounded even if the GPU is saturated. OBS itself stays on the GPU.
         public void Present(RenderTexture texture)
         {
@@ -59,12 +103,13 @@ namespace Nijirank.Features.Tracking
             if (now < _next) return;
             _next = now + 1.0/65;
             _inFlight++;
-            AsyncGPUReadback.Request(texture, 0, _completed);
+            _current ??= new Surface(this, texture);
+            _current.Pending++;
+            AsyncGPUReadback.Request(texture, 0, _current.Callback);
         }
 
         unsafe void Complete(AsyncGPUReadbackRequest request)
         {
-            _inFlight--;
             if (_child == IntPtr.Zero || _failed) return;
             if (request.hasError)
             {
@@ -72,7 +117,8 @@ namespace Nijirank.Features.Tracking
                 return;
             }
             int width = request.width, height = request.height;
-            if (width != Screen.width || height != Screen.height) return;
+            var client = ClientSize;
+            if (width != client.x || height != client.y) return;
             if (width != _width || height != _height)
             {
                 ReleaseBitmap();

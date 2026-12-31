@@ -8,7 +8,7 @@ using F = Nijirank.Tracking.FaceChannel;
 
 namespace Nijirank.Tracking
 {
-    // WebCamTexture belongs to the main thread. At most one frame can be in flight.
+    // Capture and inference share a worker. Only the latest completed pose crosses to the UI.
     public sealed class CameraFaceSource : IFaceSource
     {
         static string ModelPath => Path.Combine(Application.streamingAssetsPath, "MediaPipe", "face_landmarker.task");
@@ -22,141 +22,112 @@ namespace Nijirank.Tracking
             _ => false
         });
 
-        readonly string _device;
-        readonly AutoResetEvent _signal = new(false);
-        WebCamTexture _camera;
+        readonly string _device, _mode;
+        readonly FaceFrame _latest = new();
         Thread _worker;
-        Color32[] _pixels, _row;
-        int _width, _height, _rotation;
-        bool _invertRows, _pending, _tracked, _calibrated;
-        long _timestamp;
-        MediaPipeFaceLandmarker _tracker;
-        volatile bool _busy, _disposed;
+        bool _pending;
+        volatile bool _disposed;
         volatile Exception _failure;
-        Vector3 _origin;
-        Quaternion _neutralInverse;
+        public CameraDevice SelectedDevice { get; private set; }
+        public CameraMode SelectedMode { get; private set; }
 
-        public CameraFaceSource(string device = "") => _device = device;
-
-        public static WebCamDevice[] Devices()
+        public CameraFaceSource(string device = "", string mode = "")
         {
-            if (!Available) throw new InvalidOperationException("MediaPipe 不可用");
-            var devices = WebCamTexture.devices;
-            if (devices.Length == 0) throw new InvalidOperationException("未找到摄像头，请检查设备与访问权限");
-            return devices;
+            _device = device;
+            _mode = mode;
         }
 
-        public UniTask ConnectAsync(CancellationToken cancellationToken)
+        public static CameraDevice[] Devices() => CameraCapture.Devices();
+        public static CameraDevice SelectDevice(string id) => CameraCapture.Select(id);
+        public static CameraMode[] Modes(string id) => CameraCapture.Modes(id);
+
+        public static async UniTask Authorize(CancellationToken token)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            if (_disposed) throw new ObjectDisposedException(nameof(CameraFaceSource));
-            if (_camera != null) throw new InvalidOperationException("摄像头已启动");
-            var devices = Devices();
-            int index = string.IsNullOrEmpty(_device) ? 0 : Array.FindIndex(devices, d => d.name == _device);
-            if (index < 0) throw new InvalidOperationException("设备已断开，请重新选择摄像头");
-            _camera = new WebCamTexture(devices[index].name, 640, 480, 30);
-            // AVFoundation requests permission on first capture via NSCameraUsageDescription.
-            _camera.Play();
+#if UNITY_STANDALONE_OSX && !UNITY_EDITOR || UNITY_EDITOR_OSX
+            if (!Application.HasUserAuthorization(UserAuthorization.WebCam))
+                await Application.RequestUserAuthorization(UserAuthorization.WebCam).WithCancellation(token);
+            if (!Application.HasUserAuthorization(UserAuthorization.WebCam))
+                throw new InvalidOperationException("请在系统设置中允许访问摄像头");
+#else
+            await UniTask.CompletedTask;
+#endif
+            token.ThrowIfCancellationRequested();
+        }
+
+        public async UniTask ConnectAsync(CancellationToken cancellationToken)
+        {
+            if (_worker != null) throw new InvalidOperationException("摄像头已启动");
+            await Authorize(cancellationToken);
+            if (_disposed) return;
             string path = ModelPath;
             _worker = new Thread(() => Run(path)) { Name = "Nijirank MediaPipe", IsBackground = true };
             _worker.Start();
-            return UniTask.CompletedTask;
         }
 
         void Run(string path)
         {
             try
             {
+                SelectedDevice = SelectDevice(_device);
+                var modes = Modes(SelectedDevice.Id);
+                int index = string.IsNullOrEmpty(_mode) ? 0 : Array.FindIndex(modes, m => m.Key == _mode);
+                if (index < 0) throw new InvalidOperationException("摄像头无法使用所选模式，请重新选择");
+                SelectedMode = modes[index];
+                if (_disposed) return;
+                using var camera = new CameraCapture(SelectedDevice.Id, SelectedMode);
                 using var tracker = new MediaPipeFaceLandmarker(path);
-                _tracker = tracker;
-                while (!_disposed)
+                int width = SelectedMode.Width, height = SelectedMode.Height;
+                int length = checked(width * height * 4);
+                var buffer = Marshal.AllocHGlobal(length);
+                try
                 {
-                    _signal.WaitOne();
-                    if (_disposed) break;
-                    // Unity returns rows bottom-up. Keep anatomical left and right intact.
-                    if (_invertRows)
+                    var timer = System.Diagnostics.Stopwatch.StartNew();
+                    long time = 0;
+                    while (!_disposed)
                     {
-                        if (_row == null || _row.Length < _width) _row = new Color32[_width];
-                        for (int y = 0; y < _height / 2; y++)
+                        if (!camera.Read(buffer, length) || _disposed) continue;
+                        time = Math.Max(time + 1, timer.ElapsedMilliseconds);
+                        bool tracked = tracker.Detect(buffer, width, height, 0, time);
+                        lock (_latest)
                         {
-                            int top = y * _width, bottom = (_height - y - 1) * _width;
-                            Array.Copy(_pixels, top, _row, 0, _width);
-                            Array.Copy(_pixels, bottom, _pixels, top, _width);
-                            Array.Copy(_row, 0, _pixels, bottom, _width);
+                            _latest.Clear();
+                            _latest.TimestampMilliseconds = time;
+                            if (tracked) ReadPose(tracker, _latest);
+                            _pending = true;
                         }
                     }
-                    _tracked = Process(tracker);
-                    _busy = false; // publish the result and release the pixel buffer
                 }
+                finally { Marshal.FreeHGlobal(buffer); }
             }
             catch (Exception ex) { _failure = ex; }
         }
 
-        unsafe bool Process(MediaPipeFaceLandmarker tracker)
-        {
-            fixed (Color32* buffer = _pixels)
-                return tracker.Detect((IntPtr)buffer, _width, _height, _rotation, _timestamp);
-        }
-
         public bool TryReadLatest(FaceFrame destination)
         {
-            if (_failure != null) throw new InvalidOperationException("MediaPipe · " + _failure.Message, _failure);
-            if (_camera == null || _disposed || _busy) return false;
-            bool fresh = _pending;
-            if (fresh)
+            if (_failure != null) throw new InvalidOperationException(_failure.Message, _failure);
+            lock (_latest)
             {
+                if (!_pending || _disposed) return false;
+                destination.CopyFrom(_latest);
                 _pending = false;
-                destination.Clear();
-                destination.TimestampMilliseconds = _timestamp;
-                if (_tracked) ReadPose(destination);
+                return true;
             }
-            if (!_camera.isPlaying)
-            {
-                if (_timestamp == 0) return false; // permission prompt or camera startup
-                throw new InvalidOperationException("摄像头已停止，请检查访问权限");
-            }
-            if (_camera.didUpdateThisFrame && _camera.width > 16 && _camera.height > 16)
-            {
-                _width = _camera.width;
-                _height = _camera.height;
-                if (_pixels == null || _pixels.Length != _width * _height) _pixels = new Color32[_width * _height];
-                _pixels = _camera.GetPixels32(_pixels);
-                _rotation = _camera.videoRotationAngle;
-                _invertRows = !_camera.videoVerticallyMirrored;
-                _timestamp = Math.Max(_timestamp + 1, (long)(Time.realtimeSinceStartupAsDouble * 1000));
-                _busy = _pending = true;
-                _signal.Set();
-            }
-            return fresh;
         }
 
-        void ReadPose(FaceFrame frame)
+        static void ReadPose(MediaPipeFaceLandmarker tracker, FaceFrame frame)
         {
-            // MediaPipe uses column-major matrices with +Z towards the viewer and centimetres.
-            // Reflect Z to obtain Unity's camera space. BONE_X in the expression parser negates X.
-            var m = _tracker.Transform;
-            var position = new Vector3(-m[12], m[13], m[14]) * .01f;
+            // Report raw pose just like VTS. Only CaptureSession owns the neutral pose and its reset.
+            var m = tracker.Transform;
             var forward = new Vector3(-m[8], -m[9], m[10]);
             var up = new Vector3(m[4], m[5], -m[6]);
             if (forward.sqrMagnitude < 1e-6f || up.sqrMagnitude < 1e-6f) return;
-            var rotation = Quaternion.LookRotation(forward, up);
-            if (!_calibrated)
-            {
-                _origin = position;
-                _neutralInverse = Quaternion.Inverse(rotation);
-                _calibrated = true;
-            }
-            else
-            {
-                frame.Position = position - _origin;
-                frame.Rotation = (rotation * _neutralInverse).normalized;
-                var e = frame.Rotation.eulerAngles;
-                frame.RotationDegrees = new Vector3(-Mathf.DeltaAngle(0, e.y), -Mathf.DeltaAngle(0, e.x),
-                    Mathf.DeltaAngle(0, e.z));
-            }
-
+            frame.Position = new Vector3(-m[12], m[13], m[14]) * .01f;
+            frame.Rotation = Quaternion.LookRotation(forward, up);
+            var e = frame.Rotation.eulerAngles;
+            frame.RotationDegrees = new Vector3(-Mathf.DeltaAngle(0, e.y), -Mathf.DeltaAngle(0, e.x),
+                Mathf.DeltaAngle(0, e.z));
             frame.Tracked = true;
-            for (int i = 0; i < FaceFrame.ChannelCount; i++) frame[(F)i] = _tracker.Weights[i];
+            for (int i = 0; i < FaceFrame.ChannelCount; i++) frame[(F)i] = tracker.Weights[i];
             frame.EyeLeft = new Vector3(frame[F.EyeLookOutLeft] - frame[F.EyeLookInLeft],
                 frame[F.EyeLookUpLeft] - frame[F.EyeLookDownLeft], 0);
             frame.EyeRight = new Vector3(frame[F.EyeLookInRight] - frame[F.EyeLookOutRight],
@@ -167,17 +138,7 @@ namespace Nijirank.Tracking
         {
             if (_disposed) return;
             _disposed = true;
-            _signal.Set();
-            if (_worker != null && _worker.IsAlive) _worker.Join();
-            _signal.Dispose();
-            _tracker = null;
-            _pixels = _row = null;
-            if (_camera != null)
-            {
-                _camera.Stop();
-                UnityEngine.Object.Destroy(_camera);
-                _camera = null;
-            }
+            _worker?.Join();
         }
     }
 }

@@ -134,22 +134,3 @@ Thumbs.db
 /Bundles/
 /Assets/StreamingAssets/yoo.meta
 /Assets/StreamingAssets/yoo/
-
-# Wwise installation artifacts and generated banks. The authoring project's
-# own .gitignore handles .cache, backups, validation and user settings.
-/logRunSetup.txt
-/WwiseUnityIntegration_*_Src.zip
-/Assets/Wwise/**/*.dSYM/
-/Assets/Wwise/**/*.dSYM.meta
-/nijirank_WwiseProject/GeneratedSoundBanks/
-/Assets/StreamingAssets/Audio.meta
-/Assets/StreamingAssets/Audio/GeneratedSoundBanks.meta
-/Assets/StreamingAssets/Audio/GeneratedSoundBanks/
-
-# Wwise bakes these two runtime files from Settings/Editor for each platform.
-# Keep the integration sources, including API/Runtime/Generated.
-/Assets/Wwise/Resources.meta
-/Assets/Wwise/Resources/WwiseOptions.json
-/Assets/Wwise/Resources/WwiseOptions.json.meta
-/Assets/Wwise/Resources/WwiseRuntimeSettings.json
-/Assets/Wwise/Resources/WwiseRuntimeSettings.json.meta

@@ -11,6 +11,9 @@ namespace Nijirank.Features.Tracking
         public const string Key = "Nijirank.Stage.v1";
         public string directory, color = "2B303B";
         public bool english, vSync;
+        public int language;
+        public int windowWidth = 1024, windowHeight = 768;
+        public List<string> library = new();
         public float backgroundAlpha = 1;
         public string backdrop;
         public List<Swatch> favorites = new();
@@ -35,6 +38,15 @@ namespace Nijirank.Features.Tracking
             if (!PlayerPrefs.HasKey(Key)) return layout;
             string json = PlayerPrefs.GetString(Key);
             JsonUtility.FromJsonOverwrite(json, layout);
+            if (!json.Contains("\"language\"") && layout.english) layout.language = 1;
+            if (!json.Contains("\"library\""))
+            {
+                foreach (var layer in layout.layers)
+                    if (!string.IsNullOrEmpty(layer.path) &&
+                        (layer.path.EndsWith(".inp", StringComparison.OrdinalIgnoreCase) ||
+                         layer.path.EndsWith(".inx", StringComparison.OrdinalIgnoreCase)) &&
+                        !layout.library.Contains(layer.path)) layout.library.Add(layer.path);
+            }
             if (!json.Contains("\"backgroundAlpha\""))
             {
                 var old = new Legacy();

@@ -22,6 +22,8 @@ namespace Nijirank.Features.Tracking
         bool _loading, _restoring, _pendingSave;
         float _saveBy;
         int _drag = -1;
+        StageLayer _moving;
+        Vector2 _dragGoal, _dragVelocity, _grabOffset;
         int _oldSync, _oldRate;
         Color _clear;
         List<StageLayer> Layers => _layout.layers;
@@ -62,7 +64,7 @@ namespace Nijirank.Features.Tracking
             _restoring = true;
             try
             {
-                foreach (var layer in Layers)
+                foreach (var layer in Layers.ToArray())
                     await LoadFile(layer.path, layer);
                 if (Layers.Count > 0) SaveStage();
                 if (!Application.isEditor)
@@ -104,6 +106,7 @@ namespace Nijirank.Features.Tracking
                 Lifetime.ThrowIfCancellationRequested();
                 var layer = existing ?? new StageLayer { path = model.FilePath, zoom = model.IsImage ? .35f : 1f };
                 layer.Restore(model);
+                if (!model.IsImage && !layer.Remote && existing == null) RememberModel(layer.path);
                 model = null;
                 if (existing == null)
                 {
@@ -117,7 +120,7 @@ namespace Nijirank.Features.Tracking
             catch (OperationCanceledException) { throw; }
             catch (Exception e)
             {
-                Toast(Path.GetFileName(path) + "  ·  " + e.Message, 6);
+                Toast(Path.GetFileName(path) + "  ·  " + LocalizedError(e.Message), 6);
             }
             finally
             {
@@ -160,7 +163,7 @@ namespace Nijirank.Features.Tracking
             }
             catch (Exception error) when (error is InvalidOperationException or System.Net.Sockets.SocketException)
             {
-                Toast(L("无法启动透明推流  ", "Cannot start transparent output  ") + error.Message, 6);
+                Toast(L("无法启动透明推流  ", "Cannot start transparent output  ") + LocalizedError(error.Message), 6);
             }
         }
 
@@ -206,6 +209,7 @@ namespace Nijirank.Features.Tracking
             if (_layout == null) return;
             _window.Tick();
             TickRoom();
+            AdvanceDrag();
             TickAudio();
             if (_pendingSave && !_restoring && Time.unscaledTime >= _saveBy) WriteLayout();
             var size = Pixels;
@@ -220,10 +224,12 @@ namespace Nijirank.Features.Tracking
             foreach (var item in Layers)
             {
                 if (item.Model == null) continue;
-                if (!item.Remote && (!item.hidden || item == _sharedActor))
+                int share = -1;
+                bool sharing = _connected && _shares.TryGetValue(item, out share);
+                if (!item.Remote && (!item.hidden || sharing))
                 {
                     item.Model.Apply(_session.Frame, Time.unscaledDeltaTime);
-                    if (item == _sharedActor) _room.Publish(item.Model.Pose);
+                    if (sharing) _room.Publish(share, item.Model.Pose);
                 }
                 if (item.hidden || item.opacity <= 0) continue;
                 var scale = Fit(item, viewport.size);
@@ -296,11 +302,12 @@ namespace Nijirank.Features.Tracking
         void RemoveLayer()
         {
             if (Selection == null || _restoring) return;
-            if (Selection == _sharedActor || Selection.Remote)
+            if (Selection.Remote)
             {
                 Toast(L("演出中的角色可隐藏，移除前请先离开房间", "Hide the actor or leave the room before removing"));
                 return;
             }
+            SetShare(Selection, false);
             RemoveAt(_layout.selected);
             SaveStage();
             Redraw();
@@ -310,6 +317,8 @@ namespace Nijirank.Features.Tracking
         {
             var selected = Selection;
             _drag = -1;
+            if (_moving == Layers[i]) _moving = null;
+            if (_expandedLayer == Layers[i]) _expandedLayer = null;
             Layers[i].Model?.Dispose();
             Layers.RemoveAt(i);
             foreach (var layer in Layers)
@@ -322,7 +331,7 @@ namespace Nijirank.Features.Tracking
         void MoveLayer(int direction)
         {
             int a = _layout.selected, b = a + direction;
-            if (Selection == null || b < 0 || b >= Layers.Count) return;
+            if (_restoring || Selection == null || b < 0 || b >= Layers.Count) return;
             (Layers[a], Layers[b]) = (Layers[b], Layers[a]);
             foreach (var layer in Layers)
                 if (layer.parent == a) layer.parent = b;
@@ -344,16 +353,44 @@ namespace Nijirank.Features.Tracking
             _drag = -1;
             if (e.pointerPressRaycast.gameObject != _surface.gameObject || e.button != PointerEventData.InputButton.Left) return;
             _drag = Hit(Pointer(e));
-            if (_drag >= 0) SelectLayer(_drag);
+            if (_drag < 0) return;
+            SelectLayer(_drag);
+            _moving = Layers[_drag];
+            _dragGoal = _moving.center;
+            _grabOffset = _dragGoal - Pointer(e);
+            _dragVelocity = default;
         }
 
         public void OnDrag(PointerEventData e)
         {
             if (_drag < 0 || _drag >= Layers.Count) return;
-            var layer = Layers[_drag];
-            var size = Composition.size;
-            var center = layer.center + new Vector2(e.delta.x / size.x, -e.delta.y / size.y);
-            TransformGroup(_drag, center, layer.zoom);
+            _dragGoal = Pointer(e) + _grabOffset;
+        }
+
+        void AdvanceDrag()
+        {
+            if (_moving == null) return;
+            int index = Layers.IndexOf(_moving);
+            if (index < 0) { _moving = null; _drag = -1; return; }
+            // Integrate a damped spring in viewport coordinates. Substeps keep it stable on slow frames.
+            var center = _moving.center;
+            float dt = Mathf.Min(.08f, Time.unscaledDeltaTime);
+            while (dt > 0)
+            {
+                float step = Mathf.Min(dt, 1f/180);
+                float frequency = _drag >= 0 ? 39 : 26;
+                float damping = _drag >= 0 ? .89f : .72f;
+                _dragVelocity += ((_dragGoal-center) * (frequency*frequency) - _dragVelocity * (2*damping*frequency)) * step;
+                center += _dragVelocity * step;
+                dt -= step;
+            }
+            if ((_dragGoal-center).sqrMagnitude < 1e-9f && _dragVelocity.sqrMagnitude < 1e-6f)
+            {
+                center = _dragGoal;
+                _dragVelocity = default;
+                if (_drag < 0) _moving = null;
+            }
+            if (Layers[index].center != center) TransformGroup(index, center, Layers[index].zoom);
         }
 
         public void OnEndDrag(PointerEventData e)
@@ -376,6 +413,11 @@ namespace Nijirank.Features.Tracking
             if (i < 0) i = _layout.selected;
             if (i < 0 || Layers[i].hidden) return;
             var layer = Layers[i];
+            if (_moving != null && (_moving == layer || Follows(Layers.IndexOf(_moving), i)))
+            {
+                _moving = null;
+                _drag = -1;
+            }
             float zoom = Mathf.Clamp(layer.zoom * Mathf.Pow(1.1f, Mathf.Clamp(e.scrollDelta.y, -3f, 3f)), .05f, 6);
             TransformGroup(i, point + (layer.center - point) * (zoom / layer.zoom), zoom);
         }

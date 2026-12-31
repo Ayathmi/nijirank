@@ -43,6 +43,15 @@ namespace Nijirank.Rendering
             };
         }
 
+        public void RestoreMapping()
+        {
+            Source = -1;
+            Damping = _originalDamping;
+            Override = Invert = false;
+            Manual = Default;
+            ResetRange();
+        }
+
         public void ResetRange()
         {
             int i = Source - FaceFrame.ChannelCount;

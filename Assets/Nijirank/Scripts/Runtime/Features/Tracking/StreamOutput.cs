@@ -106,14 +106,17 @@ namespace Nijirank.Features.Tracking
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
         void Resize()
         {
-            int width = Screen.width, height = Screen.height;
+            // A borderless fullscreen swap chain can be scaled independently of the physical HWND.
+            // The layered preview must cover the client in native pixels, even on a DPI change.
+            var client = _preview.ClientSize;
+            int width = client.x, height = client.y;
             if (width < 1 || height < 1 || (_local && width == _local.width && height == _local.height)) return;
             var previous = _local;
             _local = new RenderTexture(width, height, 24, RenderTextureFormat.BGRA32, RenderTextureReadWrite.sRGB)
                 { name = "Nijirank local preview" };
             _local.Create();
             _camera.targetTexture = _local;
-            if (previous) Object.Destroy(previous);
+            if (previous) _preview.Retire(previous);
         }
 
         void AfterPipelineCamera(UnityEngine.Rendering.ScriptableRenderContext context, Camera camera) =>
@@ -147,7 +150,7 @@ namespace Nijirank.Features.Tracking
                 _camera.targetTexture = null;
                 Object.Destroy(_camera.gameObject);
             }
-            if (_local) Object.Destroy(_local);
+            if (_local) _preview.Retire(_local);
             if (_material) Object.Destroy(_material);
             _preview.Dispose();
 #else

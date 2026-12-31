@@ -15,10 +15,14 @@ namespace Nijirank.Features.Tracking
 
         void BrowseMedia(string[] extensions, Action<string> chosen)
         {
+#if UNITY_EDITOR_WIN || UNITY_EDITOR_OSX || (!UNITY_EDITOR && (UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX))
+            PickNative(extensions, chosen);
+#else
             _mediaReturn = _page;
             _extensions = extensions;
             _mediaChosen = chosen;
             Switch(Page.Media);
+#endif
         }
 
         const float FileRowHeight = 32;
@@ -217,9 +221,8 @@ namespace Nijirank.Features.Tracking
                     content.anchoredPosition = Vector2.zero;
                     first = -1;
                     DrawRows();
-                    string formats = extensions == null ? "INP / INX / PNG / JPG / JPEG" : string.Join(" ", extensions);
                     status.text = entries.Count == 0 ? L("无匹配文件", "No matching files")
-                        : entries.Count + L(" 项    ·    ", " items    ·    ") + formats;
+                        : entries.Count + L(" 项", " items");
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
                 {

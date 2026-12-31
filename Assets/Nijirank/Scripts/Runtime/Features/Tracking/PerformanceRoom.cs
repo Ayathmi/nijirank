@@ -3,58 +3,55 @@ using System.Diagnostics;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
-using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 
 namespace Nijirank.Features.Tracking
 {
     // The room is single-use. Only Tick and Dispose invoke callbacks, on the caller's thread.
-    // A member is a single avatar. No other data from the local stage is part of this protocol.
+    // Each connection owns one seat and a bounded set of independently published actors.
     public sealed class PerformanceRoom : IDisposable
     {
         public const int MaxMembers = 8;
         public const int MaxModelBytes = 96 * 1024 * 1024;
         public const int MaxValues = 4096;
         const int ChunkBytes = 64 * 1024;
-        const int Magic = 0x31524A4E; // NJR1
-        enum Message : byte { Heartbeat, Begin, Chunk, Pose, Leave }
+        public const int MaxActorsPerMember = 8;
+        const int MaxActors = MaxMembers * MaxActorsPerMember;
+        const int MaxMemberBytes = 256 * 1024 * 1024;
+        enum Message : byte { Heartbeat, Begin, Chunk, Pose, Leave, Roster }
 
         public event Action<int, string, byte[]> Arrived;
         public event Action<int, float[]> Motion;
         public event Action<int> Departed;
         public event Action<string> Closed;
+        public event Action<int, string> ShareFailed;
         public bool Connected => _connected;
         public bool IsHost { get; private set; }
         public int Port { get; private set; }
-        public int MemberCount
+        public int MemberCount => _connected ? _memberCount : 0;
+
+        static int Seat(int actor) => actor / MaxActorsPerMember;
+
+        static void CheckLength(long length)
         {
-            get
-            {
-                lock (_gate)
-                {
-                    int count = 0;
-                    foreach (var member in _members)
-                        if (member != null && member.Ready) count++;
-                    return _connected ? count : 0;
-                }
-            }
+            if (length < 32 || length > MaxModelBytes)
+                throw new InvalidDataException("Use an INP or INX file up to 96 MiB.");
         }
 
-        sealed class Member
+        sealed class Actor
         {
             public readonly int Id;
             public readonly string Name;
             public readonly byte[] Model;
             public bool Ready;
             public int Received;
+            public long NextPose;
             public float[] Latest, Delivered;
             public long Revision, Shown;
 
-            public Member(int id, string name, int length)
+            public Actor(int id, string name, int length)
             {
-                if (length < 32 || length > MaxModelBytes)
-                    throw new InvalidDataException("Use an INP or INX file up to 96 MiB.");
                 string ext = Path.GetExtension(name).ToLowerInvariant();
                 if (name.Length > 200 || name.IndexOfAny(new[] { ':', '\\', '/', '<', '>', '\r', '\n', '\0' }) >= 0 ||
                     (ext != ".inp" && ext != ".inx"))
@@ -88,28 +85,24 @@ namespace Nijirank.Features.Tracking
         }
 
         readonly object _gate = new();
-        readonly Member[] _members = new Member[MaxMembers];
-        readonly Member[] _visible = new Member[MaxMembers];
+        readonly Actor[] _actors = new Actor[MaxActors];
+        readonly Actor[] _visible = new Actor[MaxActors];
         readonly TcpClient[] _peers = new TcpClient[MaxMembers];
+        readonly bool[] _admitted = new bool[MaxMembers];
+        readonly int[] _requests = new int[MaxActorsPerMember];
+        readonly string[] _shareErrors = new string[MaxActorsPerMember];
         TcpListener _listener;
         volatile bool _connected, _stopped;
+        volatile int _memberCount;
         bool _started;
         int _local, _nextId;
-        long _nextPose;
         string _code, _error;
 
-        public static string NewCode()
-        {
-            using var rng = RandomNumberGenerator.Create();
-            var data = new byte[4];
-            rng.GetBytes(data);
-            return (BitConverter.ToUInt32(data, 0) % 1000000).ToString("D6");
-        }
+        public static string NewCode() => RoomTls.GenerateCode();
+        public void Host(int port, string code) => Start(null, port, code);
+        public void Join(string ipv4, int port, string code) => Start(ipv4?.Trim() ?? "", port, code);
 
-        public void Host(int port, string code, string path) => Start(null, port, code, path);
-        public void Join(string ipv4, int port, string code, string path) => Start(ipv4?.Trim() ?? "", port, code, path);
-
-        void Start(string address, int port, string code, string path)
+        void Start(string address, int port, string code)
         {
             if (_started || _stopped) throw new InvalidOperationException("Room already started.");
             _started = true;
@@ -119,16 +112,8 @@ namespace Nijirank.Features.Tracking
             Run(() =>
             {
                 if (port < 1 || port > 65535) throw new ArgumentException("Invalid room port.");
-                if (_code == null || _code.Length != 6 || !int.TryParse(_code,
-                    System.Globalization.NumberStyles.None, null, out _)) throw new ArgumentException("Enter the six-digit room code.");
-                Member own;
-                using (var file = File.OpenRead(path))
-                {
-                    own = new Member(Interlocked.Increment(ref _nextId), Path.GetFileName(path), checked((int)file.Length));
-                    Read(file, own.Model, 0, own.Model.Length);
-                    own.Complete();
-                }
-                if (IsHost) Listen(own);
+                if (!RoomTls.Valid(_code)) throw new ArgumentException("Invalid room code.");
+                if (IsHost) Listen();
                 else
                 {
                     if (!IPAddress.TryParse(address, out var ip) || !Local(ip))
@@ -140,12 +125,64 @@ namespace Nijirank.Features.Tracking
                         _peers[0] = peer;
                     }
                     peer.Connect(ip, Port);
-                    Serve(peer, 0, own);
+                    Serve(peer, 0);
                 }
             }, error => Stop(error.Message));
         }
 
-        static bool Local(IPAddress ip)
+        // Reserve memory under the lock so parallel uploads cannot exceed a seat's budget.
+        Actor Reserve(int index, string name, long length)
+        {
+            CheckLength(length);
+            long total = length;
+            int start = Seat(index) * MaxActorsPerMember;
+            for (int i = start; i < start + MaxActorsPerMember; i++) total += _actors[i]?.Model.Length ?? 0;
+            if (total > MaxMemberBytes) throw new InvalidDataException("Shared models exceed 256 MiB per member.");
+            return _actors[index] = new Actor(++_nextId, name, (int)length);
+        }
+
+        // A null path revokes a share, including any upload still loading from disk.
+        public void Share(int slot, string path)
+        {
+            if ((uint)slot >= MaxActorsPerMember) throw new ArgumentOutOfRangeException(nameof(slot));
+            int index, request;
+            lock (_gate)
+            {
+                if (!_connected) return;
+                request = ++_requests[slot];
+                _shareErrors[slot] = null;
+                index = _local * MaxActorsPerMember + slot;
+                Drop(index);
+                if (path == null) return;
+            }
+            Run(() =>
+            {
+                using var file = File.OpenRead(path);
+                Actor actor;
+                lock (_gate)
+                {
+                    if (_stopped || request != _requests[slot]) return;
+                    actor = Reserve(index, Path.GetFileName(path), file.Length);
+                }
+                var buffer = new byte[ChunkBytes];
+                try
+                {
+                    while (!actor.Ready && !_stopped)
+                        if (!ReadChunk(file, buffer, actor, index)) return;
+                }
+                finally { Array.Clear(buffer, 0, buffer.Length); }
+            }, error =>
+            {
+                lock (_gate)
+                {
+                    if (_stopped || request != _requests[slot]) return;
+                    Drop(index);
+                    _shareErrors[slot] = error.Message;
+                }
+            });
+        }
+
+        internal static bool Local(IPAddress ip)
         {
             var bytes = ip.GetAddressBytes();
             return bytes.Length == 4 && (bytes[0] == 10 || bytes[0] == 127 ||
@@ -162,7 +199,7 @@ namespace Nijirank.Features.Tracking
             }) { Name = "Nijirank room", IsBackground = true }.Start();
         }
 
-        void Listen(Member own)
+        void Listen()
         {
             var listener = new TcpListener(IPAddress.Any, Port);
             lock (_gate)
@@ -170,7 +207,7 @@ namespace Nijirank.Features.Tracking
                 if (_stopped) return;
                 _listener = listener;
                 listener.Start(MaxMembers);
-                _members[0] = own;
+                _memberCount = 1;
                 _connected = true;
             }
             while (!_stopped)
@@ -184,89 +221,64 @@ namespace Nijirank.Features.Tracking
                     if (_stopped || slot < 0) { peer.Close(); continue; }
                     _peers[slot] = peer;
                 }
-                Run(() => Serve(peer, slot, null), error => Disconnect(peer, slot, error));
+                Run(() => Serve(peer, slot), error => Disconnect(peer, slot, error));
             }
         }
 
-        // Authenticate both endpoints before sending model bytes. A code is for trusted LAN use only.
-        static byte[] Challenge()
-        {
-            using var rng = RandomNumberGenerator.Create();
-            var nonce = new byte[32];
-            rng.GetBytes(nonce);
-            return nonce;
-        }
-
-        static byte[] Bytes(BinaryReader reader, int count)
-        {
-            var result = reader.ReadBytes(count);
-            if (result.Length != count) throw new EndOfStreamException("Room connection closed.");
-            return result;
-        }
-
-        void Serve(TcpClient peer, int slot, Member own)
+        void Serve(TcpClient peer, int slot)
         {
             peer.NoDelay = true;
             peer.SendTimeout = peer.ReceiveTimeout = 10000;
-            var stream = peer.GetStream();
+            // All application data, including seats, filenames, model bytes and poses, uses TLS.
+            using var stream = RoomTls.Connect(peer.GetStream(), IsHost, _code);
             var reader = new BinaryReader(stream);
-            var writer = new BinaryWriter(stream);
-            using (var mac = new HMACSHA256(Encoding.ASCII.GetBytes(_code)))
-            {
-                var nonce = Challenge();
-                nonce[0] = IsHost ? (byte)1 : (byte)0;
-                writer.Write(Magic);
-                writer.Write(nonce);
-                if (reader.ReadInt32() != Magic) throw new InvalidDataException("Incompatible room protocol.");
-                var challenge = Bytes(reader, 32);
-                if (challenge[0] == nonce[0]) throw new InvalidDataException("Incompatible room endpoint.");
-                writer.Write(mac.ComputeHash(challenge));
-                if (!mac.ComputeHash(nonce).AsSpan().SequenceEqual(Bytes(reader, 32)))
-                    throw new InvalidDataException("Incorrect room code.");
-            }
+            var writer = new BinaryWriter(new BufferedStream(stream, 16384));
             if (IsHost)
             {
                 writer.Write((byte)slot);
-                var guest = Header(reader);
-                Read(stream, guest.Model, 0, guest.Model.Length);
-                guest.Complete();
+                writer.Flush();
                 lock (_gate)
                 {
-                    if (_stopped) return;
-                    _members[slot] = guest;
+                    if (_stopped || _peers[slot] != peer) return;
+                    _admitted[slot] = true;
+                    _memberCount++;
                 }
             }
             else
             {
                 int seat = reader.ReadByte();
                 if (seat == 0 || seat >= MaxMembers) throw new InvalidDataException("Invalid room seat.");
-                Header(writer, own);
-                writer.Write(own.Model);
                 lock (_gate)
                 {
                     if (_stopped) return;
                     _local = seat;
-                    _members[seat] = own;
                     _connected = true;
                 }
             }
-            Run(() => WriteLoop(writer, slot), error => Disconnect(peer, slot, error));
-            ReadLoop(reader, slot);
+            Run(() => WriteLoop(writer, slot, peer), error => Disconnect(peer, slot, error));
+            ReadLoop(reader, slot, peer);
         }
 
-        static void Header(BinaryWriter writer, Member member)
+        static void Header(BinaryWriter writer, Actor actor)
         {
-            byte[] name = Encoding.UTF8.GetBytes(member.Name);
+            byte[] name = Encoding.UTF8.GetBytes(actor.Name);
             writer.Write((ushort)name.Length);
             writer.Write(name);
-            writer.Write(member.Model.Length);
+            writer.Write(actor.Model.Length);
         }
 
-        Member Header(BinaryReader reader)
+        bool ReadChunk(Stream stream, byte[] buffer, Actor actor, int index)
         {
-            int length = reader.ReadUInt16();
-            if (length < 1 || length > 800) throw new InvalidDataException("Invalid model name.");
-            return new Member(Interlocked.Increment(ref _nextId), Encoding.UTF8.GetString(Bytes(reader, length)), reader.ReadInt32());
+            int count = Math.Min(ChunkBytes, actor.Model.Length - actor.Received);
+            Read(stream, buffer, 0, count);
+            lock (_gate)
+            {
+                if (actor != _actors[index]) return false;
+                Buffer.BlockCopy(buffer, 0, actor.Model, actor.Received, count);
+                actor.Received += count;
+                if (actor.Received == actor.Model.Length) actor.Complete();
+                return true;
+            }
         }
 
         void Read(Stream stream, byte[] bytes, int offset, int count)
@@ -283,42 +295,61 @@ namespace Nijirank.Features.Tracking
 
         // A late joiner receives the current roster. Small chunks let previously loaded avatars
         // keep moving while another avatar loads. No per-peer backlog of motion packets is kept.
-        void WriteLoop(BinaryWriter writer, int target)
+        void WriteLoop(BinaryWriter writer, int target, TcpClient peer)
         {
-            var known = new int[MaxMembers];
-            var sent = new int[MaxMembers];
-            var revision = new long[MaxMembers];
+            var snapshot = new Actor[MaxActors];
+            var known = new int[MaxActors];
+            var sent = new int[MaxActors];
+            var revision = new long[MaxActors];
             var payload = new byte[ChunkBytes];
+            int roster = 0;
             long nextHeartbeat = 0;
             while (!_stopped)
             {
                 bool uploading = false;
-                for (int i = 0; i < MaxMembers; ++i)
+                int countNow;
+                lock (_gate)
                 {
-                    if (IsHost ? i == target : i != _local) continue;
-                    Member source;
-                    lock (_gate) source = _members[i];
-                    if (IsHost && known[i] != 0 && known[i] != source?.Id)
+                    if (_peers[target] != peer) return;
+                    countNow = _memberCount;
+                    for (int i = 0; i < MaxActors; ++i)
                     {
-                        writer.Write((byte)Message.Leave);
-                        writer.Write((byte)i);
-                        known[i] = sent[i] = 0;
-                        revision[i] = 0;
+                        if (IsHost ? Seat(i) == target : Seat(i) != _local) continue;
+                        snapshot[i] = _actors[i]?.Ready == true ? _actors[i] : null;
                     }
+                }
+                if (IsHost && countNow != roster)
+                {
+                    writer.Write((byte)Message.Roster);
+                    writer.Write((byte)countNow);
+                    roster = countNow;
+                }
+                // Release old reservations before sending any replacement from the same seat.
+                for (int i = 0; i < MaxActors; ++i)
+                {
+                    if (known[i] == 0 || known[i] == snapshot[i]?.Id) continue;
+                    writer.Write((byte)Message.Leave);
+                    writer.Write((byte)i);
+                    known[i] = sent[i] = 0;
+                    revision[i] = 0;
+                }
+                for (int i = 0; i < MaxActors; ++i)
+                {
+                    Actor source = snapshot[i];
                     if (source == null) continue;
-                    if (IsHost && known[i] == 0)
+                    if (known[i] == 0)
                     {
                         writer.Write((byte)Message.Begin);
                         writer.Write((byte)i);
                         Header(writer, source);
                         known[i] = source.Id;
                     }
-                    if (IsHost && sent[i] < source.Model.Length)
+                    if (sent[i] < source.Model.Length)
                     {
                         int count = Math.Min(ChunkBytes, source.Model.Length - sent[i]);
                         lock (_gate)
                         {
-                            if (source != _members[i]) continue;
+                            if (source != _actors[i]) continue;
                             Buffer.BlockCopy(source.Model, sent[i], payload, 0, count);
                         }
                         writer.Write((byte)Message.Chunk);
@@ -332,7 +363,7 @@ namespace Nijirank.Features.Tracking
                     int bytes;
                     lock (_gate)
                     {
-                        if (source.Revision == revision[i] || source != _members[i]) continue;
+                        if (source.Revision == revision[i] || source != _actors[i]) continue;
                         revision[i] = source.Revision;
                         bytes = source.Latest.Length * sizeof(float);
                         Buffer.BlockCopy(source.Latest, 0, payload, 0, bytes);
@@ -347,43 +378,52 @@ namespace Nijirank.Features.Tracking
                     writer.Write((byte)Message.Heartbeat);
                     nextHeartbeat = Stopwatch.GetTimestamp() + 2 * Stopwatch.Frequency;
                 }
+                writer.Flush();
                 if (!uploading) Thread.Sleep(8);
             }
         }
 
-        void ReadLoop(BinaryReader reader, int source)
+        void ReadLoop(BinaryReader reader, int source, TcpClient peer)
         {
-            var payload = new byte[MaxValues * sizeof(float)];
-            var values = new float[MaxMembers][];
+            var payload = new byte[ChunkBytes];
+            var values = new float[MaxActors][];
             while (!_stopped)
             {
                 var kind = (Message)reader.ReadByte();
                 if (kind == Message.Heartbeat) continue;
                 int i = reader.ReadByte();
-                if (i >= MaxMembers || i == _local || (IsHost && (kind != Message.Pose || i != source)))
+                if (!IsHost && kind == Message.Roster && i >= 1 && i <= MaxMembers)
+                {
+                    _memberCount = i;
+                    continue;
+                }
+                if (i >= MaxActors || Seat(i) == _local || (IsHost && Seat(i) != source))
                     throw new InvalidDataException("Invalid room sender.");
-                Member member;
-                lock (_gate) member = _members[i];
+                Actor actor;
+                lock (_gate)
+                {
+                    if (_peers[source] != peer) return;
+                    actor = _actors[i];
+                }
                 switch (kind)
                 {
-                    case Message.Begin when member == null:
-                        var guest = Header(reader);
+                    case Message.Begin when actor == null:
+                        int length = reader.ReadUInt16();
+                        if (length < 1 || length > 800) throw new InvalidDataException("Invalid model name.");
+                        Read(reader.BaseStream, payload, 0, length);
+                        string name = Encoding.UTF8.GetString(payload, 0, length);
+                        int size = reader.ReadInt32();
                         lock (_gate)
                         {
-                            if (_stopped) return;
-                            _members[i] = guest;
+                            if (_peers[source] != peer) return;
+                            Reserve(i, name, size);
                         }
                         break;
-                    case Message.Chunk when member != null && !member.Ready:
-                        int n = Math.Min(ChunkBytes, member.Model.Length - member.Received);
-                        Read(reader.BaseStream, member.Model, member.Received, n);
-                        member.Received += n;
-                        if (member.Received == member.Model.Length)
-                        {
-                            lock (_gate) member.Complete();
-                        }
+                    case Message.Chunk when actor != null && !actor.Ready:
+                        if (!ReadChunk(reader.BaseStream, payload, actor, i)) return;
+                        Array.Clear(payload, 0, payload.Length);
                         break;
-                    case Message.Pose when member != null && member.Ready:
+                    case Message.Pose when actor != null && actor.Ready:
                         int count = reader.ReadUInt16();
                         if (count == 0 || count > MaxValues) throw new InvalidDataException("Invalid pose size.");
                         var frame = values[i] ??= new float[count];
@@ -394,12 +434,16 @@ namespace Nijirank.Features.Tracking
                             if (float.IsNaN(x) || float.IsInfinity(x)) throw new InvalidDataException("Invalid parameter.");
                         lock (_gate)
                         {
-                            if (_members[i] != member) return;
-                            member.Set(frame);
+                            if (_actors[i] != actor) return;
+                            actor.Set(frame);
                         }
                         break;
-                    case Message.Leave when member != null:
-                        lock (_gate) Drop(i);
+                    case Message.Leave when actor != null:
+                        lock (_gate)
+                        {
+                            if (_actors[i] != actor) return;
+                            Drop(i);
+                        }
                         values[i] = null;
                         break;
                     default:
@@ -408,30 +452,46 @@ namespace Nijirank.Features.Tracking
             }
         }
 
-        public void Publish(float[] values)
+        public void Publish(int slot, float[] values)
         {
-            if (!_connected || values == null || values.Length == 0) return;
+            if (!_connected || (uint)slot >= MaxActorsPerMember || values == null || values.Length == 0) return;
+            int index = _local * MaxActorsPerMember + slot;
             long now = Stopwatch.GetTimestamp();
-            if (now < _nextPose) return;
-            _nextPose = now + Stopwatch.Frequency / 30;
-            if (values.Length > MaxValues) { Stop("Model exceeds 4096 pose values."); return; }
-            foreach (var value in values)
-                if (float.IsNaN(value) || float.IsInfinity(value)) return;
-            lock (_gate) _members[_local]?.Set(values);
+            lock (_gate)
+            {
+                var actor = _actors[index];
+                if (actor == null || !actor.Ready || now < actor.NextPose) return;
+                actor.NextPose = now + Stopwatch.Frequency / 30;
+                if (values.Length > MaxValues)
+                {
+                    Drop(index);
+                    _shareErrors[slot] = "Model exceeds 4096 pose values.";
+                    return;
+                }
+                foreach (var value in values)
+                    if (float.IsNaN(value) || float.IsInfinity(value)) return;
+                actor.Set(values);
+            }
         }
 
         public void Tick()
         {
             string error;
             lock (_gate) { error = _error; _error = null; }
-            for (int i = 0; i < MaxMembers; ++i)
+            for (int slot = 0; slot < MaxActorsPerMember; ++slot)
             {
-                Member before = _visible[i], current;
+                string message;
+                lock (_gate) { message = _shareErrors[slot]; _shareErrors[slot] = null; }
+                if (message != null) ShareFailed?.Invoke(slot, message);
+            }
+            for (int i = 0; i < MaxActors; ++i)
+            {
+                Actor before = _visible[i], current;
                 float[] updated = null;
                 lock (_gate)
                 {
-                    if (i == _local) continue;
-                    current = _members[i];
+                    if (Seat(i) == _local) continue;
+                    current = _actors[i];
                     if (current != null && !current.Ready) current = null;
                     _visible[i] = current;
                     if (current != null && current.Shown != current.Revision)
@@ -459,8 +519,8 @@ namespace Nijirank.Features.Tracking
         // after the receiver has cancelled decoding and removed the corresponding layer.
         void Drop(int slot)
         {
-            var member = _members[slot];
-            _members[slot] = null;
+            var member = _actors[slot];
+            _actors[slot] = null;
             if (member != _visible[slot]) member?.Clear();
         }
 
@@ -471,7 +531,8 @@ namespace Nijirank.Features.Tracking
             {
                 if (_peers[slot] != peer) return;
                 _peers[slot] = null;
-                Drop(slot);
+                if (_admitted[slot]) { _memberCount--; _admitted[slot] = false; }
+                for (int i = 0; i < MaxActorsPerMember; i++) Drop(slot * MaxActorsPerMember + i);
             }
             peer.Close();
         }
@@ -484,13 +545,15 @@ namespace Nijirank.Features.Tracking
                 _connected = false;
                 _stopped = true;
                 _error = error;
+                _code = null;
                 _listener?.Stop();
                 for (int i = 0; i < MaxMembers; ++i)
                 {
                     _peers[i]?.Close();
                     _peers[i] = null;
-                    Drop(i);
                 }
+                for (int i = 0; i < MaxActors; ++i) Drop(i);
+                Array.Clear(_shareErrors, 0, _shareErrors.Length);
             }
         }
 
@@ -502,6 +565,7 @@ namespace Nijirank.Features.Tracking
             Arrived = null;
             Motion = null;
             Departed = null;
+            ShareFailed = null;
             Closed = null;
         }
     }

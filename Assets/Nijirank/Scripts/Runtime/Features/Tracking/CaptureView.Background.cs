@@ -31,14 +31,6 @@ namespace Nijirank.Features.Tracking
 
         void AddOutputHint()
         {
-#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
-            var hint = L("Alpha 为 0 时只输出角色。OBS 游戏捕获需勾选「允许透明」，关闭预乘 Alpha。",
-                "At zero, only actors appear in OBS Game Capture. Allow transparency and disable premultiplied alpha.");
-#else
-            var hint = L("Alpha 小于 1 时，复制下方地址到本机 OBS 浏览器源。设为 0 时只输出角色。",
-                "Below 1, copy the URL into a local OBS Browser Source. At zero, only actors appear.");
-#endif
-            Label(_rows, hint, 2, Row(53), RowWidth-4, 53, 13, Muted, false, TextAnchor.UpperLeft);
 #if !UNITY_STANDALONE_WIN || UNITY_EDITOR
             _copyOutput = ActionButton(_rows, "Copy OBS URL", 0, Row(), RowWidth, 40, () =>
             {
@@ -52,16 +44,26 @@ namespace Nijirank.Features.Tracking
         void CustomSwatches()
         {
             Heading(L("自定义", "Custom"));
-            Choice((L("存颜色", "Save color"), () => AddSwatch(null), false),
-                (L("加图片", "Image"), () => BrowseMedia(Photos, AddSwatch), false),
-                (L("加视频", "Video"), () => BrowseMedia(Movies, AddSwatch), false));
             _swatchButtons.Clear();
-            foreach (var item in _layout.favorites)
+            float size = (RowWidth - 36) / 7, y = Row(36);
+            for (int i=0; i<=_layout.favorites.Count; i++)
             {
+                if (i > 0 && i%7 == 0) y = Row(36);
+                float x = (size+6) * (i%7);
+                if (i == _layout.favorites.Count)
+                {
+                    Button add = null;
+                    add = ActionButton(_rows, "Add favorite", x, y, size, 36, () =>
+                        Flyout((RectTransform)add.transform,
+                            (L("存储当前颜色", "Save current color"), "add", () => AddSwatch(null)),
+                            (L("导入媒体文件", "Import media"), "folderOpen", () =>
+                                BrowseMedia(new[] { ".png", ".jpg", ".jpeg", ".mp4", ".webm", ".mov", ".m4v", ".ogv" }, AddSwatch))),
+                        icon: "add");
+                    break;
+                }
+                var item = _layout.favorites[i];
                 bool color = string.IsNullOrEmpty(item.path);
-                var caption = color ? "#" + item.color + "    ·    " + item.alpha.ToString("0.00") : Path.GetFileName(item.path);
-                float y = Row();
-                var button = ActionButton(_rows, "Background favorite", 0, y, RowWidth-46, 40, () =>
+                var button = ActionButton(_rows, "Background favorite", x, y, size, 36, () =>
                 {
                     if (color)
                     {
@@ -70,22 +72,21 @@ namespace Nijirank.Features.Tracking
                     }
                     else ActivateMedia(item.path);
                     RedrawBackground();
-                });
-                _swatchButtons.Add(button.GetComponent<Image>());
-                if (color) Box(button.transform, "Color", 9, 9, 22, 22, item.color, "rounded");
-                else Box(button.transform, "Media", 10, 10, 20, 20, Cyan, IsPhoto(item.path) ? "photo" : "movie");
-                var text = Label(button.transform, caption, 42, 0, RowWidth-96, 40, 14);
-                text.resizeTextForBestFit = true;
-                text.resizeTextMinSize = 10;
-                text.resizeTextMaxSize = 14;
-                ActionButton(_rows, "Remove favorite", RowWidth-40, y, 40, 40, () =>
-                {
-                    if (!color && _layout.backdrop == item.path) SetBackgroundColor(_clear);
-                    _layout.favorites.Remove(item);
-                    if (!color) ForgetVideoAudio(item.path);
-                    SaveStage();
-                    RedrawBackground();
-                }, icon: "bin");
+                }, icon: color ? null : IsPhoto(item.path) ? "photo" : "movie", fill: color ? item.color : Tile);
+                var tick = Box(button.transform, "Selected", 4, 30, size-8, 3, Cyan);
+                tick.gameObject.AddComponent<Outline>().effectDistance = Vector2.one;
+                _swatchButtons.Add(tick);
+                var context = button.gameObject.AddComponent<FavoriteMenu>();
+                context.Open = () => Flyout((RectTransform)button.transform,
+                    (color ? "#" + item.color : Path.GetFileName(item.path), "check", () => button.onClick.Invoke()),
+                    (L("移除", "Remove"), "bin", () =>
+                    {
+                        if (!color && _layout.backdrop == item.path) SetBackgroundColor(_clear);
+                        _layout.favorites.Remove(item);
+                        if (!color) ForgetVideoAudio(item.path);
+                        SaveStage();
+                        RedrawBackground();
+                    }));
             }
             UpdateSwatches();
         }
@@ -107,7 +108,7 @@ namespace Nijirank.Features.Tracking
                 bool active = string.IsNullOrEmpty(item.path)
                     ? string.IsNullOrEmpty(_layout.backdrop) && item.color == _layout.color && Mathf.Approximately(item.alpha, OutputAlpha)
                     : _layout.backdrop == item.path;
-                _swatchButtons[i].color = C(active ? Accent : Tile);
+                _swatchButtons[i].enabled = active;
             }
         }
 
@@ -202,6 +203,15 @@ namespace Nijirank.Features.Tracking
             _video.Stop();
             Destroy(_video.gameObject);
             _video = null;
+        }
+    }
+
+    internal sealed class FavoriteMenu : MonoBehaviour, UnityEngine.EventSystems.IPointerClickHandler
+    {
+        public Action Open;
+        public void OnPointerClick(UnityEngine.EventSystems.PointerEventData e)
+        {
+            if (e.button == UnityEngine.EventSystems.PointerEventData.InputButton.Right) Open();
         }
     }
 }

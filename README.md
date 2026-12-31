@@ -2,77 +2,72 @@
   <img src="Docs/images/nijirank.svg" alt="Nijirank · VTuber Tracking &amp; Streaming" width="100%">
 </h1>
 
-Nijirank 是一款用于 VTuber 直播和录制的桌面应用。它能加载 Inochi2D 的 `.inp` 和 `.inx` 模型，使用本机摄像头或 iPad 驱动角色，并将独立的透明画面送入 OBS。多人联动时，每位成员都可以在自己的电脑上安排同一组角色的构图。
+Nijirank 是一款用于 VTuber 直播与录制的桌面应用。使用本机摄像头或装有 VTube Studio 的 iPad 驱动 Inochi2D 角色，将透明画面送入 OBS，或邀请局域网中的其他表演者同台。支持简体中文、繁體中文、英语、日本語和韩语。
 
-> [!IMPORTANT]
-> **Wwise 在 Audiokinetic 非商业授权（Non-Commercial License）范围内免费使用。**
-> 开发或分发含 Wwise 的版本时，请确认已取得适用于该项目和目标平台的有效授权。Nijirank 原创代码采用 [MIT 许可证](LICENSE)，该许可不涵盖 Wwise。涉及商业用途时，请先向 Audiokinetic 确认适用的授权。详见[许可与第三方组件](#许可与第三方组件)。
+## 第一次使用
 
-## 快速开始
+1. 点击「打开模型」或按 `Ctrl+O`，选择 `.inp` 或 `.inx` 文件。PNG 和 JPEG 也可以作为静态图层加入舞台。Windows 支持直接拖入文件。
+2. 打开「面部追踪」，选择输入源。看到追踪框响应后，正视镜头、放松表情，点击「校准」。换座位或调整镜头后可以再次校准。
+3. 左键拖动角色，滚轮缩放。按住 `Ctrl` 将一个图层拖到另一个上面，可以让它跟随移动和缩放。按 `Home` 让所选角色重新适应窗口。
+4. 在「舞台背景」选择颜色，或点「自定义」里的 `+` 保存颜色、导入图片或循环视频。右键点击自定义色块或媒体图标可移除引用。
+5. 在「显示设置」调整各角色的亮度与透明度，输入宽和高并点击「确定」可设置窗口大小。按 `F11` 切换全屏，按 `F10` 或双击舞台隐藏、显示菜单。
 
-1. **载入角色。** 启动客户端，按 `Ctrl+O` 选择自己的 `.inp` 或 `.inx` 文件。Windows 也可以直接把模型拖入窗口。PNG 和 JPEG 可作为静态图层使用。
-2. **连接面捕。** 打开「面部追踪」，选择下方任一输入源。正视镜头，保持自然表情，点击「校准」。
-3. **调整构图。** 左键拖动角色，滚轮以指针为中心缩放，按 `Home` 复位。右键打开图层列表，在「显示设置」中分别调整每个角色的亮度和透明度。
-4. **配置输出。** 在「舞台背景」选择颜色、图片或循环视频。将 Alpha 设为 `0`，再按下表配置 OBS，即可只捕获角色。本地窗口仍显示背景和操作面板。
+Windows 和 macOS 使用系统文件选择器，Linux 使用应用内文件导航。右键点击舞台打开「模型与图层」，展开单个图层右侧的箭头即可排序、翻转、解除跟随或移除。在「模型库」里可以重新打开用过的本地模型。模型库只保存路径，删除记录不会删除源文件。文件搬移后请重新打开。
 
-### 面捕输入
+## 面部追踪与参数
 
-| 输入源 | 连接方式 |
+| 输入源 | 设置 |
 | --- | --- |
-| 本机摄像头 | 选择设备，点击「启动摄像头」。Google MediaPipe 在本机处理画面，无需安装 Python。设备要求与统计信息说明见[摄像头文档](Docs/Camera.md)。 |
-| iPad 上的 VTube Studio | 两台设备连接同一局域网，在 iPad 开启 **3rd Party PC Clients** 并保持前台追踪。在 Nijirank 填写 iPad 的 IPv4 地址和端口，点击「连接」。需要吐舌追踪时请选择此方式。 |
+| 本机摄像头 | 选择设备，展开设备旁的箭头选择分辨率、帧率与编码格式，然后启动。可选组合取决于设备和平台驱动。 |
+| VTube Studio | 在 iPad 上开启 **3rd Party PC Clients** 并保持前台追踪。两台设备接入同一局域网，在 Nijirank 输入 App 的 IPv4 或 IPv6 地址及端口，点击连接。链路本地地址可写为 `fe80::1234%12`，其中 `12` 是电脑的网卡索引。App 和局域网均需支持 IPv6。 |
 
-### OBS 透明输出
+本机追踪使用 Google MediaPipe，画面在设备上处理。Google 会收集性能与使用统计信息。该方案不提供吐舌通道，需要吐舌追踪时请选择 VTube Studio。参见[摄像头设置](Docs/Camera.md)和[随附说明](Assets/StreamingAssets/MediaPipe/NOTICE.txt)。
 
-| 平台 | OBS 来源 | 配置 |
+打开「模型参数」，点击参数名选择面捕来源、设置输入与输出端点。假设将 `JawOpen` 的输入设为 `0.2 → 0.8`、输出设为 `0 → 1`，那么输入 `0.5` 时输出为 `0.5`，超出范围时保持在最近的端点。还可以设置反向与阻尼。
+
+拖动滑条或点击数值直接输入，可以手动控制参数。「恢复自动」将当前参数交还给追踪输入。「恢复默认映射」会重置整个模型的手动接管、输入源、方向、映射范围和阻尼。调整保存在本机，原始模型文件保持不变。
+
+## 录制和直播
+
+把「舞台背景」色板左侧的 Alpha 竖条拖到底部，或点击 HEX 旁的数值输入 `0`，输出只保留角色，本地仍能看见背景和菜单。介于 `0` 和 `1` 时会输出半透明背景。**调回 `1` 会停止独立输出，Windows 游戏捕获将重新显示完整窗口。** 开播前请检查 OBS 预览。
+
+| 平台 | OBS 来源 | 设置 |
 | --- | --- | --- |
 | Windows x64 | 游戏捕获 | 指定 `nijirank.exe`，勾选「允许透明」，关闭「预乘 Alpha」和「捕获光标」。 |
-| Linux x86-64 | 浏览器源 | 在「舞台背景」复制 OBS 浏览器源地址，粘贴到同一台电脑的 OBS。需要带浏览器源的 OBS 发行版。 |
-| macOS Apple Silicon | 浏览器源 | 使用与 Linux 相同的步骤。本机摄像头需要 macOS 15 或更高版本。 |
+| Linux x86-64、macOS Apple Silicon | 浏览器源 | 在「舞台背景」复制浏览器源地址，粘贴到同一台电脑上的 OBS。需要带浏览器源的 OBS 发行版。详见[浏览器源说明](Docs/BrowserOutput.md)。 |
 
-Alpha 介于 `0` 和 `1` 之间时，输出会保留半透明背景。**调回 `1` 会停止独立输出，Windows 游戏捕获将重新显示完整窗口和操作面板。** 直播时请先检查 OBS 预览。Linux 和 macOS 的[浏览器源](Docs/BrowserOutput.md)仅供本机访问。
+### 音频
 
-在「音频源」中添加 WAV、MP3 或 OGG Vorbis 文件，也可以选择视频背景的第一条音轨。每个音源都能单独设置音量、静音和 Music / SFX 总线。背景 Alpha 只影响画面，OBS 需另行采集应用音频或桌面音频。详见[音频设置](Docs/Audio.md)。
-
-## 调整角色动作
-
-在「模型参数」中点击参数名，选择面捕输入通道，填写输入和输出的两个端点。Nijirank 在端点之间做线性映射。输入超出范围时，输出保持在对应端点。
-
-例如，将 `JawOpen` 的输入设为 `0.2 → 0.8`，输出设为 `0 → 1`。嘴部开合值低于 `0.2` 时角色闭嘴，达到 `0.5` 时张开一半，达到 `0.8` 时完全张开。
-
-可按需设置反向和阻尼。直接拖动参数滑条会手动接管该参数，点击「恢复自动」交回面捕。选择「模型默认」可重新使用模型自带的绑定。设置保存在本机，不会改写模型文件。
+通过「添加音频」导入 WAV、MP3 或 OGG Vorbis。视频背景的第一条音轨也会出现在音频源列表。每个音源可单独调整音量、静音、选择 Music 或 SFX 分组。Unity Audio 将音源音量与分组音量相乘。背景 Alpha 只影响画面，录制时在 OBS 中单独采集应用或桌面音频。详见[音频设置](Docs/Audio.md)。
 
 ## 局域网并行演出
 
-一名成员选中本地角色，在「并行演出」中创建房间。其他成员选中各自的角色，填写主持人的 IPv4 地址、端口和六位房间码即可加入。默认使用 TCP `38507`，每个房间最多 8 人，单个模型最大 96 MiB。
+1. 主持人打开「并行演出」，选择「主持」并创建房间。将可用的 IPv4 地址、端口及房间码私下发给参与者。默认端口为 TCP `38507`。
+2. 其他成员选择「加入」，填写上述信息。每位成员都可以在「共享角色」逐个打开或关闭本地模型的共享开关。默认不共享。
+3. 模型传输完成后同步角色动作。各端分别设置背景、音频、角色位置、缩放、亮度和透明度。远端模型只缓存在内存，取消共享、离房或检测到断线后清除。
 
-> [!WARNING]
-> 加入房间会向所有成员发送所选角色的**完整模型文件**。传输未加密，请只在可信局域网中使用，并确认自己有权分享该模型。
+> [!IMPORTANT]
+> 请只在可信局域网中进行联动。共享会将完整模型发送给房间成员，请确认有权分享，并避免在直播中展示房间码。
 
-模型传输完成后只同步动作。各端独立控制背景、音频、角色位置、缩放、亮度和透明度。客户端仅在内存中缓存远端模型，成员离开或检测到断线时清除对应缓存。主持人离开后房间解散。详见[并行演出说明](Docs/Room.md)。
+新版本通过 [TLS 1.3](https://www.rfc-editor.org/rfc/rfc9846.html) 加密主持人与各成员之间的连接，使用随机生成的 128 位房间密钥和临时密钥交换，遵循 [RFC 9257](https://www.rfc-editor.org/rfc/rfc9257.html) 的建议。房间码是入房凭证，持码者可以加入。加密无法阻止接收方另行保存模型。旧版明文房间不兼容。每间房最多 8 个实例，每人最多共享 8 个角色，单个模型上限为 96 MiB，每人合计上限为 256 MiB。详见[并行演出说明](Docs/Room.md)。
 
 ## 从源码构建
 
-使用已构建的客户端可以跳过本节。
+1. 安装 Git LFS，在仓库根目录执行 `git lfs install` 和 `git lfs pull`，下载原生插件与资源。
+2. 用 [Unity 6000.7.0f1](ProjectSettings/ProjectVersion.txt) 打开项目，安装目标平台构建支持并等待依赖还原。
+3. 打开 [Bootstrap 场景](Assets/Nijirank/Scenes/Bootstrap.unity) 进入播放模式。确认 Project Settings 中的 **Disable Unity Audio** 未勾选。
+4. 在 Build Profiles 选择目标配置。首次构建 Windows 或 Linux 时，检查 HybridCLR Installer 的本地工具链并为目标执行 Generate All。macOS 构建会停用 HybridCLR 集成。详见[工程说明](Docs/Infrastructure.md)。
 
-1. 安装 Git LFS，在仓库根目录执行 `git lfs install` 和 `git lfs pull`，确保原生插件已下载。
-2. 使用 [Unity 6000.7.0f1](ProjectSettings/ProjectVersion.txt) 打开项目，安装目标平台的构建支持，等待 Package Manager 还原依赖。
-3. 使用 Wwise Authoring **2026.1.5 Build 9357** 打开 [Wwise 工程](nijirank_WwiseProject/nijirank_WwiseProject.wproj)，按[音频构建说明](Docs/Audio.md#重新生成-soundbank)生成目标平台的 `Init.bnk` 和 `NijirankAudio.bnk`。Git 已忽略生成的 SoundBank。
-4. 打开 [Bootstrap 场景](Assets/Nijirank/Scenes/Bootstrap.unity) 进入播放模式。需要生成客户端时，在 Build Profiles 中选择目标配置。
-
-| 构建配置 | 架构 | 脚本后端 |
+| 配置 | 架构 | 脚本后端 |
 | --- | --- | --- |
 | `WindowsMain` | x64 | IL2CPP |
 | `LinuxMain` | x86-64 | IL2CPP |
 | `macOSMain` | ARM64 | CoreCLR |
 
-首次构建 Windows 或 Linux 时，检查 HybridCLR Installer 中的本地工具链，并为对应目标执行 Generate All。macOS 构建会自动停用 HybridCLR 集成，无需执行 Generate All。更多工程结构和构建细节见[开发文档](Docs/Infrastructure.md)。
-
 ## 许可与第三方组件
 
-Nijirank 的原创代码采用 [MIT 许可证](LICENSE)。使用、修改或分发这些代码时，请保留版权声明和许可全文。第三方代码、二进制库、模型和素材分别遵循各自的授权。
+Nijirank 原创代码使用 [MIT 许可证](LICENSE)。模型、媒体素材及第三方组件按各自许可使用。
 
-- **Audiokinetic Wwise** 是专有音频中间件。符合条件的项目取得非商业授权后，可在授权范围内免费使用 Wwise。该授权不涵盖商业制作或商业外包，也不允许单独分发 Wwise 技术。请查看 [Wwise Unity 集成许可声明](Assets/Wwise/API/LICENSE.md) 和 Wwise 安装目录下的 `EULAs/Eula.txt` 第 2.2(e) 节。项目注册与授权申请请通过 [Audiokinetic](https://www.audiokinetic.com/register-project/) 办理。
-- **Google MediaPipe** 随附[许可证](Assets/StreamingAssets/MediaPipe/LICENSE.txt)和[第三方声明](Assets/StreamingAssets/MediaPipe/NOTICE.txt)。
-- **NLayer 和 NVorbis** 的版权及许可全文见[音频解码器许可](Assets/StreamingAssets/AudioLicenses.txt)。
-- **Unity** 的使用与分发受 [Unity 服务条款](https://unity.com/legal/terms-of-service)约束。
+- Google MediaPipe 的[许可证](Assets/StreamingAssets/MediaPipe/LICENSE.txt)和[第三方声明](Assets/StreamingAssets/MediaPipe/NOTICE.txt)随项目提供。
+- Bouncy Castle C# 用于房间连接，见[许可说明](Assets/Nijirank/Plugins/BouncyCastle/LICENSE.md)。
+- Unity 的使用和分发遵循 [Unity 服务条款](https://unity.com/legal/terms-of-service)。

@@ -64,6 +64,12 @@ namespace Nijirank.Features.Tracking
             label.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
             label.alignment = align;
             label.color = C(tint);
+            if (value.Length > 0 && h > 0 && h <= 54)
+            {
+                label.resizeTextForBestFit = true;
+                label.resizeTextMinSize = Mathf.Min(11, size);
+                label.resizeTextMaxSize = size;
+            }
             label.text = value;
             return label;
         }
@@ -102,8 +108,9 @@ namespace Nijirank.Features.Tracking
             f.customCaretColor = true;
             f.caretColor = Color.white;
             f.selectionColor = C("3F727D");
-            f.characterLimit = address ? 15 : 5;
-            f.onValidateInput = (_, _, c) => (c >= '0' && c <= '9') || (address && c == '.') ? c : '\0';
+            f.characterLimit = address ? 64 : 5;
+            f.onValidateInput = (_, _, c) => c >= '0' && c <= '9' || address &&
+                (c >= 'a' && c <= 'f' || c >= 'A' && c <= 'F' || c is '.' or ':' or '%' or '[' or ']') ? c : '\0';
             f.text = value;
             return f;
         }

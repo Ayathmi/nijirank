@@ -15,6 +15,7 @@ namespace Nijirank.Features.Tracking
             public ModelAxis Axis;
             public RectTransform Root;
             public Slider Bar;
+            public InputField Editor;
             public Text Value;
             public int Last = int.MinValue;
         }
@@ -98,14 +99,14 @@ namespace Nijirank.Features.Tracking
                 return;
             }
 
-            var search = AxisField(_axisPanel, L("搜索参数", "Find parameter"), 8, 103);
-            var reset = ActionButton(_axisPanel, "Release all", -95, 8, 85, 34, () =>
+            var search = AxisField(_axisPanel, L("搜索参数", "Find parameter"), 8, 144);
+            var reset = ActionButton(_axisPanel, "Reset mappings", -136, 8, 126, 34, () =>
             {
                 foreach (var row in _axisRows)
-                    if (!row.Axis.Physical) row.Axis.Override = false;
+                    if (!row.Axis.Physical) row.Axis.RestoreMapping();
                 SaveStage();
                 TickParameters();
-            }, L("全部自动", "Release all"), size: 13);
+            }, L("恢复默认映射", "Reset mappings"), size: 13);
             var edge = (RectTransform)reset.transform;
             edge.anchorMin = edge.anchorMax = Vector2.one;
             var list = AxisScroll(_axisPanel, 51);
@@ -183,7 +184,13 @@ namespace Nijirank.Features.Tracking
                 scroll.callback.AddListener(e => track.GetComponentInParent<ScrollRect>().OnScroll((PointerEventData)e));
                 trigger.triggers.Add(scroll);
             }
-            return new AxisRow { Axis = axis, Root = rect, Bar = slider, Value = value };
+            var editor = axis.Physical ? null : Numeric(value, slider, 3, () =>
+            {
+                axis.Manual = slider.value;
+                axis.Override = true;
+                SaveStage();
+            });
+            return new AxisRow { Axis = axis, Root = rect, Bar = slider, Value = value, Editor = editor };
         }
 
         void TickParameters()
@@ -205,9 +212,11 @@ namespace Nijirank.Features.Tracking
             float v = axis.Override ? axis.Manual : axis.Current;
             row.Bar.SetValueWithoutNotify(v);
             int rounded = Mathf.RoundToInt(v * 1000f);
-            if (rounded != row.Last)
+            if (rounded != row.Last && (!row.Editor || !row.Editor.isFocused))
             {
-                row.Value.text = v.ToString("0.000", System.Globalization.CultureInfo.InvariantCulture);
+                var text = v.ToString("0.000", System.Globalization.CultureInfo.InvariantCulture);
+                if (row.Editor) row.Editor.SetTextWithoutNotify(text);
+                else row.Value.text = text;
                 row.Last = rounded;
             }
             row.Value.color = axis.Override ? AxisManual : axis.Source < 0 && axis.Issue != null ? AxisInvalid : AxisAuto;
@@ -219,6 +228,7 @@ namespace Nijirank.Features.Tracking
             bg.raycastTarget = true;
             _axisEditor = bg.rectTransform;
             Stretch(_axisEditor);
+            Enter(_axisEditor);
             ActionButton(_axisEditor, "Parameters", 10, 8, 34, 32, () =>
             {
                 _editingAxis = null;
@@ -260,7 +270,7 @@ namespace Nijirank.Features.Tracking
                 RefreshLimits();
                 SaveStage();
             }
-            string Source() => axis.Source >= 0 ? AxisSources[axis.Source] : L("模型默认", "Model default");
+            string Source() => AxisTitle(axis.Source);
             Text source = null;
             source = AxisButton(content, Source(), 145, 0, 0, () => PickAxisSource(axis, () =>
             {
@@ -339,11 +349,11 @@ namespace Nijirank.Features.Tracking
             var edge = (RectTransform)close.transform;
             edge.anchorMin = edge.anchorMax = Vector2.one;
             var list = AxisScroll(root, 50);
-            var entries = new List<Text>();
+            var entries = new List<(int id, Text text)>();
             for (int i = -1; i < AxisSources.Length; i++)
             {
                 int id = i;
-                var title = id >= 0 ? AxisSources[id] : L("模型默认", "Model default");
+                var title = AxisTitle(id);
                 var button = AxisButton(list, title, 0, 0, 0, () =>
                 {
                     axis.Override = false;
@@ -353,14 +363,16 @@ namespace Nijirank.Features.Tracking
                 });
                 var text = button.GetComponentInChildren<Text>(true);
                 if (id == axis.Source) text.color = C(Cyan);
-                entries.Add(text);
+                entries.Add((id, text));
             }
             void Filter(string term)
             {
+                term = term.Trim();
                 float y = 0;
-                foreach (var text in entries)
+                foreach (var (id, text) in entries)
                 {
-                    bool match = text.text.IndexOf(term, StringComparison.OrdinalIgnoreCase) >= 0;
+                    bool match = text.text.IndexOf(term, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        (id >= 0 && SignalMatches(id, term));
                     text.transform.parent.gameObject.SetActive(match);
                     if (!match) continue;
                     AxisBand((RectTransform)text.transform.parent, y, 30);

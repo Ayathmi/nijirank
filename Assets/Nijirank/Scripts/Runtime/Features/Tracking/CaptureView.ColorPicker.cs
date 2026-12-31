@@ -7,16 +7,41 @@ namespace Nijirank.Features.Tracking
 {
     public sealed partial class CaptureView
     {
+        Slider AlphaStrip(float y, float height)
+        {
+            var hit = Box(_rows, "Alpha", 0, y, 36, height, Panel);
+            hit.raycastTarget = true;
+            var rail = Area(hit.transform, "Alpha gradient", 8, 8, 22, height-16);
+            rail.gameObject.AddComponent<AlphaGrid>().raycastTarget = false;
+            var marker = Box(rail, "Handle", 0, 0, 8, 6, "000000");
+            marker.rectTransform.pivot = Vector2.one*.5f;
+            var bar = Box(marker.transform, "Marker", 0, 0, 0, 0, White);
+            Stretch(bar.rectTransform, 1, 1, 1, 1);
+            var slider = hit.gameObject.AddComponent<Slider>();
+            slider.direction = Slider.Direction.BottomToTop;
+            slider.transition = Selectable.Transition.None;
+            slider.handleRect = marker.rectTransform;
+            slider.SetValueWithoutNotify(OutputAlpha);
+            slider.onValueChanged.AddListener(SetBackgroundAlpha);
+            return slider;
+        }
+
         void ShowColorPicker(RectTransform body)
         {
             StartRows(body);
             float width = RowWidth;
             float height = Mathf.Clamp(width - 50, 180, 272);
-            var palette = Area(_rows, "HSV", 0, Row(height), width, height).gameObject.AddComponent<StageColorField>();
+            float top = Row(height);
+            var alpha = AlphaStrip(top, height);
+            var palette = Area(_rows, "HSV", 36, top, width-36, height).gameObject.AddComponent<StageColorField>();
             float y = Row(42);
-            var preview = Box(_rows, "Preview", 0, y, width * .24f, 42, White, "rounded");
-            Label(_rows, "HEX", width * .24f, y, 56, 42, 13, Muted, false, Center);
-            var hex = Field(_rows, "Hex", "", "#RRGGBB", width * .24f + 56, y, width * .76f - 56, false);
+            float previewWidth = Mathf.Clamp(width*.16f, 38, 62);
+            var preview = Box(_rows, "Preview", 0, y, previewWidth, 42, White, "rounded");
+            Label(_rows, "HEX", previewWidth, y, 43, 42, 13, Muted, false, Center);
+            var hex = Field(_rows, "Hex", "", "#RRGGBB", previewWidth+43, y, width-previewWidth-143, false);
+            Label(_rows, "Alpha", width-98, y, 48, 42, 13, Muted, false, Center);
+            var readout = Label(_rows, "", width-50, y, 48, 42, 15, Cyan, false, Right);
+            Numeric(readout, alpha, 2);
             hex.characterLimit = 7;
             hex.onValidateInput = (_, index, c) => (c == '#' && index == 0) || Uri.IsHexDigit(c) ? c : '\0';
             string[] colors = { "2B303B", "000000", "808080", "FFFFFF", "00FF00", "0000FF", "FF00FF" };
@@ -46,7 +71,6 @@ namespace Nijirank.Features.Tracking
                 });
             }
 
-            Range("Alpha", OutputAlpha, 0, 1, SetBackgroundAlpha);
             AddOutputHint();
             Heading(L("常用颜色", "Swatches"));
             float swatch = (width - 6 * (colors.Length - 1)) / colors.Length;
@@ -193,6 +217,34 @@ namespace Nijirank.Features.Tracking
             }
             Bar(4, 3, Color.black);
             Bar(3, 2, Color.white);
+        }
+    }
+
+    [RequireComponent(typeof(CanvasRenderer))]
+    internal sealed class AlphaGrid : MaskableGraphic
+    {
+        protected override void OnPopulateMesh(VertexHelper mesh)
+        {
+            mesh.Clear();
+            var r = rectTransform.rect;
+            float side = r.width / 3;
+            if (side <= 0 || r.height <= 0) return;
+            for (int row=0; row*side < r.height; row++)
+            for (int column=0; column<3; column++)
+            {
+                float y = row*side, top = Mathf.Min(y+side,r.height);
+                float x = r.xMin + column*side;
+                Color gray = Color.white * (((row + column) & 1) == 0 ? .28f : .60f);
+                gray.a = 1;
+                Color a = Color.Lerp(gray,Color.white,y/r.height), b = Color.Lerp(gray,Color.white,top/r.height);
+                int i = mesh.currentVertCount;
+                mesh.AddVert(new Vector2(x,r.yMin+y),a,default);
+                mesh.AddVert(new Vector2(x,r.yMin+top),b,default);
+                mesh.AddVert(new Vector2(x+side,r.yMin+top),b,default);
+                mesh.AddVert(new Vector2(x+side,r.yMin+y),a,default);
+                mesh.AddTriangle(i,i+1,i+2);
+                mesh.AddTriangle(i,i+2,i+3);
+            }
         }
     }
 }

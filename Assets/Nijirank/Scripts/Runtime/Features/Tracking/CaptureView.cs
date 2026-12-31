@@ -11,7 +11,7 @@ namespace Nijirank.Features.Tracking
 {
     public sealed partial class CaptureView : UIView
     {
-        enum Page { None, Layers, Files, Parameters, Tracking, Display, Animation, Channels, Background, Language, Menu, Audio, Room, Media }
+        enum Page { None, Layers, Files, Parameters, Tracking, Display, Animation, Channels, Background, Language, Menu, Audio, Room, Media, Library }
         Page _page;
         CaptureSession _session;
         RectTransform _chrome, _popup, _tip;
@@ -23,7 +23,7 @@ namespace Nijirank.Features.Tracking
         float _resizeAt;
         bool _hidden, _compact, _expanded;
         float _edge, _navSize;
-        string L(string cn, string en) => _layout.english ? en : cn;
+        string L(string cn, string en) => Localize(_layout.language, cn, en);
 
         static void Stretch(RectTransform target, float left=0, float top=0, float right=0, float bottom=0)
         {
@@ -35,7 +35,7 @@ namespace Nijirank.Features.Tracking
 
         protected override UniTask OnPrepareAsync(CancellationToken token)
         {
-            _font = Font.CreateDynamicFontFromOSFont(new[] { "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", "Arial" }, 18);
+            _font = Font.CreateDynamicFontFromOSFont(new[] { "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", "Yu Gothic UI", "Meiryo", "Hiragino Sans", "Noto Sans CJK JP", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Microsoft JhengHei UI", "PingFang TC", "Noto Sans CJK TC", "Arial" }, 18);
             return UniTask.CompletedTask;
         }
 
@@ -80,6 +80,12 @@ namespace Nijirank.Features.Tracking
 
         void HideUI(bool hide)
         {
+            if (_bubble) Destroy(_bubble.gameObject);
+            if (hide && !_hideTipShown)
+            {
+                _hideTipShown = true;
+                Bubble(Rect, L("双击屏幕以显示菜单", "Double-click to show the menu"));
+            }
             _hidden = hide;
             _message.enabled = false;
             _expanded = false;
@@ -110,8 +116,8 @@ namespace Nijirank.Features.Tracking
             {
                 if (keys.escapeKey.wasPressedThisFrame) HideUI(false);
                 else if (keys.f10Key.wasPressedThisFrame) HideUI(!_hidden);
-                else if (keys.f11Key.wasPressedThisFrame && !Application.isEditor) Screen.fullScreen = !Screen.fullScreen;
-                else if (keys.ctrlKey.isPressed && keys.oKey.wasPressedThisFrame) Switch(Page.Files);
+                else if (keys.f11Key.wasPressedThisFrame) ToggleFullscreen();
+                else if (keys.ctrlKey.isPressed && keys.oKey.wasPressedThisFrame) BrowseModel();
                 else if (!_hidden && keys.deleteKey.wasPressedThisFrame && (_page == Page.None || _page == Page.Layers)) RemoveLayer();
                 else if (keys.homeKey.wasPressedThisFrame && Selection != null) FitSelection();
             }
@@ -146,11 +152,28 @@ namespace Nijirank.Features.Tracking
             _size = Rect.rect.size;
             _compact = Compact(_size);
             _edge = Margin(_size);
+            bool showing = _wasHidden || !_chrome;
+            bool changed = _drawnPage != _page || _wasExpanded != _expanded;
+            float scrollY = !changed && _chrome && _rows && _rows.IsChildOf(_chrome) ? _rows.anchoredPosition.y : 0;
             if (_chrome)
             {
-                _chrome.gameObject.SetActive(false);
-                Destroy(_chrome.gameObject);
+                if (_hidden && !_wasHidden)
+                    _chrome.gameObject.AddComponent<PanelMotion>().Begin(true);
+                else
+                {
+                    if (changed && _popup && _page == Page.None && !_hidden)
+                    {
+                        _popup.SetParent(Rect, false);
+                        _popup.gameObject.AddComponent<PanelMotion>().Begin(true);
+                    }
+                    _chrome.gameObject.SetActive(false);
+                    Destroy(_chrome.gameObject);
+                }
+                _chrome = null;
             }
+            _wasHidden = _hidden;
+            _wasExpanded = _expanded;
+            _drawnPage = _page;
             _popup = null;
             _led = null;
             _lastMotion = Time.unscaledTime;
@@ -160,6 +183,11 @@ namespace Nijirank.Features.Tracking
             if (_page == Page.None && Layers.Count == 0 && !_loading && !_restoring) Welcome();
             Navigation();
             if (_page != Page.None) PanelBody();
+            if (showing) Enter(_chrome);
+            else if (_popup && changed) Enter(_popup);
+            else if (changed && _page == Page.None && _expanded) Enter(_chrome);
+            if (scrollY > 0 && _rows && _rows.IsChildOf(_chrome))
+                _rows.anchoredPosition = Vector2.up * Mathf.Min(scrollY, Mathf.Max(0, _rows.rect.height-((RectTransform)_rows.parent).rect.height));
             _tip = Box(_chrome, "Tooltip", 0, 0, 155, 35, Bg, "rounded").rectTransform;
             _tipLabel = Label(_tip, "", 8, 0, 139, 35, 14, White, false, Center);
             _tip.gameObject.SetActive(false);
@@ -169,13 +197,27 @@ namespace Nijirank.Features.Tracking
 
         void Welcome()
         {
-            float width = Mathf.Min(420, _size.x - 32);
-            var welcome = Area(_chrome, "Welcome", (_size.x-width)*.5f, (_size.y-154)*.5f+12, width, 154);
-            Label(welcome, "Nijirank", 0, 0, width, 50, 32, White, true, Center);
-            Label(welcome, _window.Supported ? L("拖入模型或图片，或从本机打开", "Drop a model or image here") :
-                "INP    /    INX    /    PNG    /    JPG", 0, 50, width, 32, 15, Muted, false, Center);
-            ActionButton(welcome, "Open", width/2-88, 104, 176, 44, () => Switch(Page.Files),
-                L("打开模型", "Open model"), "folderOpen", Accent);
+            float left = _compact ? 0 : _edge + _navSize;
+            float top = _compact ? _edge + _navSize : 0;
+            float width = Mathf.Min(480, _size.x-left-24);
+            float available = _size.y-top;
+            bool stack = width < 435 && available > 310;
+            float icon = Mathf.Clamp(available*.25f, 38, 108);
+            float height = icon+(stack ? 198 : 96);
+            var welcome = Area(_chrome, "Welcome", left+(_size.x-left-width)*.5f,
+                top+Mathf.Max(4, (available-height)*.5f), width, height);
+            Box(welcome, "Nijirank", (width-icon)/2, 0, icon, icon, White, "nijirank-icon");
+            Label(welcome, L("还没有打开模型", "No model open"), 0, icon+3, width, 44, 20, White, true, Center);
+            float w = stack ? Mathf.Min(226,width) : (width-16)/3;
+            void Add(int i, string text, string glyph, Action action)
+            {
+                float x = stack ? (width-w)/2 : i*(w+8);
+                ActionButton(welcome, text, x, icon+54+(stack ? 49*i : 0), w, 42, action,
+                    text, w < 142 ? null : glyph, i == 0 ? Accent : Panel, w < 142 ? 13 : 15);
+            }
+            Add(0,L("打开模型", "Open model"), "folderOpen", BrowseModel);
+            Add(1,L("添加视频源", "Add video"), "movie", () => BrowseMedia(Movies, AddSwatch));
+            Add(2,L("添加音频源", "Add audio"), "add", BrowseAudio);
         }
 
         string Title(Page p) => p switch
@@ -187,6 +229,7 @@ namespace Nijirank.Features.Tracking
             Page.Animation => L("动画与物理", "Animation"),
             Page.Channels => L("表情通道", "Blend shapes"),
             Page.Language => L("语言", "Language"),
+            Page.Library => L("模型库", "Model library"),
             Page.Files => L("添加模型或图片", "Add model or image"),
             Page.Background => L("舞台背景", "Stage background"),
             Page.Media => L("选择媒体文件", "Choose media"),
@@ -276,7 +319,7 @@ namespace Nijirank.Features.Tracking
             _popup.offsetMax = new Vector2(left+w, -top);
             const float inset = 12;
             Label(_popup, Title(_page), inset, 0, w-2*inset-42, 54, 18, White, true);
-            ActionButton(_popup, "Close", w-inset-32, 11, 32, 32, () => Switch(_page == Page.Media ? _mediaReturn : Page.None), icon: "close");
+            ActionButton(_popup, "Close", w-inset-32, 11, 32, 32, () => Switch(_page == Page.Media ? _mediaReturn : _page == Page.Library ? Page.Layers : Page.None), icon: "close");
             var line = Box(_popup, "Rule", 0, 0, 0, 0, Line);
             FileBar(line.rectTransform, 0, 54, 0, 1);
             var body = Area(_popup, "Body", 0, 0, 0, 0);
@@ -286,6 +329,7 @@ namespace Nijirank.Features.Tracking
                 case Page.Room: ShowRoom(body); break;
                 case Page.Audio: ShowAudio(body); break;
                 case Page.Media: case Page.Files: ShowFiles(body); break;
+                case Page.Library: ShowLibrary(body); break;
                 case Page.Background: ShowColorPicker(body); break;
                 case Page.Parameters: ShowParameters(body); break;
                 case Page.Channels: ShowChannels(body); break;

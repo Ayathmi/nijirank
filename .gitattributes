@@ -169,3 +169,7 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+
+# Keep retired Unity asset trees out of the extension-based LFS rules.
+/Assets/Wwise/**         !lfs !filter !diff !merge !text
+/Assets/TutorialInfo/**  !lfs !filter !diff !merge !text

@@ -21,14 +21,14 @@ namespace Nijirank.Features.Tracking
         void ShowLibrary(RectTransform body)
         {
             StartRows(body);
-            ActionButton(_rows, "Browse", 0, Row(), RowWidth, 40, BrowseModel, L("打开模型", "Open model"), "folderOpen", Accent);
-            if (_layout.library.Count == 0) Heading(L("还没有打开模型", "No model open"));
+            ActionButton(_rows, "Browse", 0, Row(), RowWidth, 40, BrowseModel, L("menu.OpenModel"), "folderOpen", Accent);
+            if (_layout.library.Count == 0) Heading(L("menu.NoModelOpen"));
             foreach (string path in _layout.library)
             {
                 float y = Row(56);
                 var entry = ActionButton(_rows, "Reopen", 0, y, RowWidth-46, 56, () =>
                 {
-                    if (!File.Exists(path)) { Toast(L("找不到模型文件", "Model file not found")); return; }
+                    if (!File.Exists(path)) { Toast(L("library.ModelFileNotFound")); return; }
                     OpenFile(path);
                 });
                 Label(entry.transform, Path.GetFileName(path), 10, 2, RowWidth-66, 26, 15);

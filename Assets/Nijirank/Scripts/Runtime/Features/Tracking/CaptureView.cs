@@ -23,7 +23,6 @@ namespace Nijirank.Features.Tracking
         float _resizeAt;
         bool _hidden, _compact, _expanded;
         float _edge, _navSize;
-        string L(string cn, string en) => Localize(_layout.language, cn, en);
 
         static void Stretch(RectTransform target, float left=0, float top=0, float right=0, float bottom=0)
         {
@@ -33,16 +32,18 @@ namespace Nijirank.Features.Tracking
             target.offsetMax = new Vector2(-right, -top);
         }
 
-        protected override UniTask OnPrepareAsync(CancellationToken token)
+        protected override async UniTask OnPrepareAsync(CancellationToken token)
         {
+            await Unity.Localization.LocalizationSettings.InitializeAsync();
+            token.ThrowIfCancellationRequested();
             _font = Font.CreateDynamicFontFromOSFont(new[] { "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", "Yu Gothic UI", "Meiryo", "Hiragino Sans", "Noto Sans CJK JP", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Microsoft JhengHei UI", "PingFang TC", "Noto Sans CJK TC", "Arial" }, 18);
-            return UniTask.CompletedTask;
         }
 
         public void Initialize(CaptureSession model)
         {
             _session = model;
             StartStage();
+            StartLocalization();
             _message = Label(Rect, "", 0, 0, 0, 0, 15, White, false, Center);
             _message.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(1,-1);
             _message.rectTransform.anchorMin = Vector2.zero;
@@ -54,6 +55,7 @@ namespace Nijirank.Features.Tracking
             UpdateOutput();
             Redraw();
             RestoreStage().Forget();
+            _cli = CliServer.Start(CliCommand);
         }
 
         public void RefreshReadout(CaptureSession model)
@@ -84,7 +86,7 @@ namespace Nijirank.Features.Tracking
             if (hide && !_hideTipShown)
             {
                 _hideTipShown = true;
-                Bubble(Rect, L("双击屏幕以显示菜单", "Double-click to show the menu"));
+                Bubble(Rect, L("menu.RevealMenuTip"));
             }
             _hidden = hide;
             _message.enabled = false;
@@ -207,7 +209,7 @@ namespace Nijirank.Features.Tracking
             var welcome = Area(_chrome, "Welcome", left+(_size.x-left-width)*.5f,
                 top+Mathf.Max(4, (available-height)*.5f), width, height);
             Box(welcome, "Nijirank", (width-icon)/2, 0, icon, icon, White, "nijirank-icon");
-            Label(welcome, L("还没有打开模型", "No model open"), 0, icon+3, width, 44, 20, White, true, Center);
+            Label(welcome, L("menu.NoModelOpen"), 0, icon+3, width, 44, 20, White, true, Center);
             float w = stack ? Mathf.Min(226,width) : (width-16)/3;
             void Add(int i, string text, string glyph, Action action)
             {
@@ -215,27 +217,27 @@ namespace Nijirank.Features.Tracking
                 ActionButton(welcome, text, x, icon+54+(stack ? 49*i : 0), w, 42, action,
                     text, w < 142 ? null : glyph, i == 0 ? Accent : Panel, w < 142 ? 13 : 15);
             }
-            Add(0,L("打开模型", "Open model"), "folderOpen", BrowseModel);
-            Add(1,L("添加视频源", "Add video"), "movie", () => BrowseMedia(Movies, AddSwatch));
-            Add(2,L("添加音频源", "Add audio"), "add", BrowseAudio);
+            Add(0,L("menu.OpenModel"), "folderOpen", BrowseModel);
+            Add(1,L("menu.AddVideo"), "movie", () => BrowseMedia(Movies, AddSwatch));
+            Add(2,L("menu.AddAudio"), "add", BrowseAudio);
         }
 
         string Title(Page p) => p switch
         {
-            Page.Layers => L("模型与图层", "Models & layers"),
-            Page.Parameters => L("模型参数", "Parameters"),
-            Page.Tracking => L("面部追踪", "Tracking"),
-            Page.Display => L("显示设置", "Display"),
-            Page.Animation => L("动画与物理", "Animation"),
-            Page.Channels => L("表情通道", "Blend shapes"),
-            Page.Language => L("语言", "Language"),
-            Page.Library => L("模型库", "Model library"),
-            Page.Files => L("添加模型或图片", "Add model or image"),
-            Page.Background => L("舞台背景", "Stage background"),
-            Page.Media => L("选择媒体文件", "Choose media"),
-            Page.Audio => L("音频源", "Audio sources"),
-            Page.Room => L("并行演出", "Ensemble"),
-            _ => L("菜单", "Menu")
+            Page.Layers => L("menu.ModelsLayers"),
+            Page.Parameters => L("menu.Parameters"),
+            Page.Tracking => L("menu.Tracking"),
+            Page.Display => L("menu.Display"),
+            Page.Animation => L("menu.Animation"),
+            Page.Channels => L("menu.BlendShapes"),
+            Page.Language => L("menu.Language"),
+            Page.Library => L("menu.ModelLibrary"),
+            Page.Files => L("menu.AddModelOrImage"),
+            Page.Background => L("menu.StageBackground"),
+            Page.Media => L("menu.ChooseMedia"),
+            Page.Audio => L("menu.AudioSources"),
+            Page.Room => L("menu.Ensemble"),
+            _ => L("menu.Title")
         };
 
         void Navigation()
@@ -302,8 +304,8 @@ namespace Nijirank.Features.Tracking
             Tab(8, "ensemble", Page.Room);
             Tab(9, "audio", Page.Audio);
             Tab(10, "language", Page.Language);
-            Item(11, "fit", L("隐藏界面  F10", "Hide UI  F10"), () => HideUI(true));
-            Item(12, "bin", L("移除所选", "Remove item"), RemoveLayer);
+            Item(11, "fit", L("menu.HideUi"), () => HideUI(true));
+            Item(12, "bin", L("menu.RemoveItem"), RemoveLayer);
         }
 
         void PanelBody()

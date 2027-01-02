@@ -1,0 +1,1493 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19403, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Nijirank Shared Data
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.SharedTableData
+  m_TableCollectionName: Nijirank
+  m_TableCollectionNameGuid: f5be61a4e656f24459ce57503e75dce0
+  m_KeyGenerator:
+    rid: 4050772409191497966
+  m_Entries:
+  - m_Id: 70991990784
+    m_Key: menu.Title
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363834101760
+    m_Key: audio.AddAudio
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363834101761
+    m_Key: audio.BackgroundVideo
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363834101762
+    m_Key: audio.BackgroundVideoAudio
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296064
+    m_Key: audio.CannotLoadAudio
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296065
+    m_Key: audio.GroupVolume
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296066
+    m_Key: audio.Music
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296067
+    m_Key: audio.Mute
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296068
+    m_Key: audio.SFX
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296069
+    m_Key: audio.SelectASource
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296070
+    m_Key: audio.Volume
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296071
+    m_Key: background.BackgroundFileUnavailable
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296072
+    m_Key: background.BrowserURLCopied
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296073
+    m_Key: background.CannotOpenImage
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296074
+    m_Key: background.CannotPlayThisVideoFormat
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296075
+    m_Key: background.CopyOBSBrowserURL
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296076
+    m_Key: background.Custom
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296077
+    m_Key: background.ImportMedia
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296078
+    m_Key: background.SaveCurrentColor
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296079
+    m_Key: camera.CannotStart
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296080
+    m_Key: camera.Permissions
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296081
+    m_Key: camera.Stopped
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296082
+    m_Key: channel.BrowDownLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296083
+    m_Key: channel.BrowDownRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296084
+    m_Key: channel.BrowInnerUp
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296085
+    m_Key: channel.BrowOuterUpLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296086
+    m_Key: channel.BrowOuterUpRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296087
+    m_Key: channel.CheekPuff
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296088
+    m_Key: channel.CheekSquintLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296089
+    m_Key: channel.CheekSquintRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296090
+    m_Key: channel.EyeBlinkLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296091
+    m_Key: channel.EyeBlinkRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296092
+    m_Key: channel.EyeLookDownLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296093
+    m_Key: channel.EyeLookDownRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296094
+    m_Key: channel.EyeLookInLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296095
+    m_Key: channel.EyeLookInRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296096
+    m_Key: channel.EyeLookOutLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296097
+    m_Key: channel.EyeLookOutRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296098
+    m_Key: channel.EyeLookUpLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296099
+    m_Key: channel.EyeLookUpRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296100
+    m_Key: channel.EyeSquintLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296101
+    m_Key: channel.EyeSquintRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296102
+    m_Key: channel.EyeWideLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296103
+    m_Key: channel.EyeWideRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296104
+    m_Key: channel.HeadPitch
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296105
+    m_Key: channel.HeadRoll
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296106
+    m_Key: channel.HeadYaw
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296107
+    m_Key: channel.JawForward
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296108
+    m_Key: channel.JawLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296109
+    m_Key: channel.JawOpen
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296110
+    m_Key: channel.JawRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296111
+    m_Key: channel.LeftEyeX
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296112
+    m_Key: channel.LeftEyeY
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296113
+    m_Key: channel.MouthClose
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296114
+    m_Key: channel.MouthDimpleLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296115
+    m_Key: channel.MouthDimpleRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296116
+    m_Key: channel.MouthFrownLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296117
+    m_Key: channel.MouthFrownRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296118
+    m_Key: channel.MouthFunnel
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296119
+    m_Key: channel.MouthLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296120
+    m_Key: channel.MouthLowerDownLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296121
+    m_Key: channel.MouthLowerDownRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296122
+    m_Key: channel.MouthPressLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296123
+    m_Key: channel.MouthPressRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296124
+    m_Key: channel.MouthPucker
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296125
+    m_Key: channel.MouthRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296126
+    m_Key: channel.MouthRollLower
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296127
+    m_Key: channel.MouthRollUpper
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296128
+    m_Key: channel.MouthShrugLower
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296129
+    m_Key: channel.MouthShrugUpper
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296130
+    m_Key: channel.MouthSmileLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296131
+    m_Key: channel.MouthSmileRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296132
+    m_Key: channel.MouthStretchLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296133
+    m_Key: channel.MouthStretchRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296134
+    m_Key: channel.MouthUpperUpLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296135
+    m_Key: channel.MouthUpperUpRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296136
+    m_Key: channel.NoseSneerLeft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296137
+    m_Key: channel.NoseSneerRight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296138
+    m_Key: channel.PositionX
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296139
+    m_Key: channel.PositionY
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296140
+    m_Key: channel.PositionZ
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296141
+    m_Key: channel.RightEyeX
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296142
+    m_Key: channel.RightEyeY
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296143
+    m_Key: channel.TongueOut
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296144
+    m_Key: channels.HeadRot
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296145
+    m_Key: channels.Hotkey
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296146
+    m_Key: channels.LeftEye
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296147
+    m_Key: channels.ModelDefault
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296148
+    m_Key: channels.NoMatchingChannels
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296149
+    m_Key: channels.NoTracking
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296150
+    m_Key: channels.Position
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296151
+    m_Key: channels.RightEye
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296152
+    m_Key: channels.SearchChannels
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296153
+    m_Key: channels.Tracking
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296154
+    m_Key: colorpicker.InvalidHex
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296155
+    m_Key: colorpicker.Swatches
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296156
+    m_Key: common.Following
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296157
+    m_Key: common.FrameRate
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296158
+    m_Key: common.Loop
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296159
+    m_Key: common.Pause
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296160
+    m_Key: common.Play
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296161
+    m_Key: common.Remove
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296162
+    m_Key: common.Stop
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296163
+    m_Key: detail.InvalidAxisInAnimation
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296164
+    m_Key: detail.InvalidMeshDimensionsFor
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296165
+    m_Key: detail.InvalidTimingInAnimation
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296166
+    m_Key: detail.InvalidVertexIndexIn
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296167
+    m_Key: detail.TextureEncoding
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296168
+    m_Key: detail.UnsupportedINPBinding
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296169
+    m_Key: detail.UnsupportedINPDriver
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296170
+    m_Key: detail.UnsupportedINPInterpolation
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296171
+    m_Key: detail.UnsupportedINPMapping
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296172
+    m_Key: diagnostic.Allow camera access in system settings.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296173
+    m_Key: diagnostic.Avatar parameter count changed.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296174
+    m_Key: diagnostic.Camera already started.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296175
+    m_Key: diagnostic.Camera stopped. Check the device and permissions.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296176
+    m_Key: diagnostic.Cannot decode image.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296177
+    m_Key: diagnostic.Device disconnected. Select a camera again.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296178
+    m_Key: diagnostic.Enter the host's LAN IPv4 address.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296179
+    m_Key: diagnostic.INP / INX / PNG / JPG
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296180
+    m_Key: diagnostic.INP deformation size mismatch.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296181
+    m_Key: diagnostic.Invalid EXT_SECT.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296182
+    m_Key: diagnostic.Invalid INP section size.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296183
+    m_Key: diagnostic.Invalid INP texture.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296184
+    m_Key: diagnostic.Invalid INP/INX file name.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296185
+    m_Key: diagnostic.Invalid INP/INX header.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296186
+    m_Key: diagnostic.Invalid model name.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296187
+    m_Key: diagnostic.Invalid parameter.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296188
+    m_Key: diagnostic.Invalid pose layout.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296189
+    m_Key: diagnostic.Invalid pose size.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296190
+    m_Key: diagnostic.Invalid room code.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296191
+    m_Key: diagnostic.Invalid room packet.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296192
+    m_Key: diagnostic.Invalid room port.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296193
+    m_Key: diagnostic.Invalid room seat.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296194
+    m_Key: diagnostic.Invalid room sender.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296195
+    m_Key: diagnostic.Missing TEX_SECT.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296196
+    m_Key: diagnostic.Model has no renderable mesh.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296197
+    m_Key: diagnostic.No camera found. Check the device and permissions.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296198
+    m_Key: diagnostic.No camera modes available. Check the device and permissions.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296199
+    m_Key: diagnostic.Room already started.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296200
+    m_Key: diagnostic.Room authentication failed. Check the room code and app version.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296201
+    m_Key: diagnostic.Room connection closed.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296202
+    m_Key: diagnostic.Shared models exceed 256 MiB per member.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296203
+    m_Key: diagnostic.Spring length and frequency must be positive.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296204
+    m_Key: diagnostic.The selected camera mode is unavailable. Select another mode.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296205
+    m_Key: diagnostic.Too many textures.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296206
+    m_Key: diagnostic.Unknown animation interpolation.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296207
+    m_Key: diagnostic.Use an INP or INX file up to 96 MiB.
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296208
+    m_Key: files.AccessDenied
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296209
+    m_Key: files.CannotOpenThisPath
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296210
+    m_Key: files.Disks
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296211
+    m_Key: files.Items
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296212
+    m_Key: files.Loading
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296213
+    m_Key: files.NoMatchingFiles
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296214
+    m_Key: files.Open
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296215
+    m_Key: files.Path
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296216
+    m_Key: files.UnsupportedFileType
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296217
+    m_Key: library.ModelFileNotFound
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296218
+    m_Key: menu.AddAudio
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296219
+    m_Key: menu.AddModelOrImage
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296220
+    m_Key: menu.AddVideo
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296221
+    m_Key: menu.Animation
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296222
+    m_Key: menu.AudioSources
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296223
+    m_Key: menu.BlendShapes
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296224
+    m_Key: menu.ChooseMedia
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296225
+    m_Key: menu.Display
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296226
+    m_Key: menu.Ensemble
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296227
+    m_Key: menu.HideUi
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296228
+    m_Key: menu.Language
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296229
+    m_Key: menu.ModelLibrary
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296230
+    m_Key: menu.ModelsLayers
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296231
+    m_Key: menu.NoModelOpen
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296232
+    m_Key: menu.OpenModel
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296233
+    m_Key: menu.Parameters
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296234
+    m_Key: menu.RemoveItem
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296235
+    m_Key: menu.RevealMenuTip
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296236
+    m_Key: menu.StageBackground
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296237
+    m_Key: menu.Tracking
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296238
+    m_Key: network.Error
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296239
+    m_Key: network.PortInUse
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296240
+    m_Key: network.Refused
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296241
+    m_Key: network.Unreachable
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296242
+    m_Key: options.AddModelShortcut
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296243
+    m_Key: options.Appearance
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296244
+    m_Key: options.Apply
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296245
+    m_Key: options.AvailableInTheDesktopApp
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296246
+    m_Key: options.Back
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296247
+    m_Key: options.Brightness
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296248
+    m_Key: options.Detach
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296249
+    m_Key: options.EmbeddedClips
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296250
+    m_Key: options.Fit
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296251
+    m_Key: options.Forward
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296252
+    m_Key: options.FullScreen
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296253
+    m_Key: options.HideUiWide
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296254
+    m_Key: options.InvalidWindowSize
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296255
+    m_Key: options.LayerOrder
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296256
+    m_Key: options.Mirror
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296257
+    m_Key: options.NoClips
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296258
+    m_Key: options.Opacity
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296259
+    m_Key: options.Parts
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296260
+    m_Key: options.PauseClock
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296261
+    m_Key: options.Physics
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296262
+    m_Key: options.Restart
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296263
+    m_Key: options.Seconds
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296264
+    m_Key: options.SelectAnAnimatedModel
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296265
+    m_Key: options.Speed
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296266
+    m_Key: options.WindowSize
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296267
+    m_Key: options.Windowed
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296268
+    m_Key: parameters.Automatic
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296269
+    m_Key: parameters.Damping
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296270
+    m_Key: parameters.DrivenByPhysics
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296271
+    m_Key: parameters.FindChannel
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296272
+    m_Key: parameters.FindParameter
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296273
+    m_Key: parameters.HoldDefault
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296274
+    m_Key: parameters.InputRange
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296275
+    m_Key: parameters.InvalidInputLimits
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296276
+    m_Key: parameters.Inverted
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296277
+    m_Key: parameters.LinearMappingHelp
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296278
+    m_Key: parameters.NoMatchingParameters
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296279
+    m_Key: parameters.Normal
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296280
+    m_Key: parameters.OutputRange
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296281
+    m_Key: parameters.ParameterSettings
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296282
+    m_Key: parameters.ResetMappingRange
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296283
+    m_Key: parameters.ResetMappings
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296284
+    m_Key: parameters.SelectRig
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296285
+    m_Key: parameters.TrackingSource
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296286
+    m_Key: room.AvailableAddresses
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296287
+    m_Key: room.AvatarUnavailable
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296288
+    m_Key: room.CheckTheIPPortAndRoomCode
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296289
+    m_Key: room.Connecting
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296290
+    m_Key: room.Copied
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296291
+    m_Key: room.CreateRoom
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296292
+    m_Key: room.EndSession
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296293
+    m_Key: room.Host
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296294
+    m_Key: room.HostIPv4
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296295
+    m_Key: room.Join
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296296
+    m_Key: room.JoinRoom
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296297
+    m_Key: room.LeaveRoom
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296298
+    m_Key: room.LoadingAvatar
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296299
+    m_Key: room.OnStage
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296300
+    m_Key: room.OnlyConnectOnATrustedLAN
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296301
+    m_Key: room.PasteRoomCode
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296302
+    m_Key: room.Port
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296303
+    m_Key: room.RemoteActor
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296304
+    m_Key: room.RoomCode
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296305
+    m_Key: room.ShareUpTo8AvatarsPerMember
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296306
+    m_Key: room.SharedAvatars
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296307
+    m_Key: room.UnableToLoadGuestAvatar
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296308
+    m_Key: stage.CannotStartTransparentOutput
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296309
+    m_Key: stage.CaptureUnavailable
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296310
+    m_Key: stage.Detached
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296311
+    m_Key: stage.LoadingFile
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296312
+    m_Key: stage.RemoveSharedActor
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296313
+    m_Key: state.ConnectedNoFaceDetected
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296314
+    m_Key: state.EnterAnIPv4OrIPv6Address
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296315
+    m_Key: state.MediaPipeUnavailable
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296316
+    m_Key: state.NoData
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296317
+    m_Key: state.NoFrames
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296318
+    m_Key: state.Tracked
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296319
+    m_Key: state.Tracking
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296320
+    m_Key: state.UsePortsFrom1To65535
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296321
+    m_Key: state.Waiting
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296322
+    m_Key: state.WaitingForCameraFrames
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296323
+    m_Key: state.WaitingForDeviceData
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296324
+    m_Key: state.WaitingForSignal
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296325
+    m_Key: tracking.AppPort
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296326
+    m_Key: tracking.Calibrate
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296327
+    m_Key: tracking.Camera
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296328
+    m_Key: tracking.Channels
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296329
+    m_Key: tracking.Connect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296330
+    m_Key: tracking.DefaultCamera
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296331
+    m_Key: tracking.Disconnect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296332
+    m_Key: tracking.Disconnected
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296333
+    m_Key: tracking.Encoding
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296334
+    m_Key: tracking.Frames
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296335
+    m_Key: tracking.Invalid
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296336
+    m_Key: tracking.Local
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296337
+    m_Key: tracking.LocalPort
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296338
+    m_Key: tracking.MediaPipeNotice
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296339
+    m_Key: tracking.Pitch
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296340
+    m_Key: tracking.ReadingCamera
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296341
+    m_Key: tracking.Received
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296342
+    m_Key: tracking.Reset
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296343
+    m_Key: tracking.Resolution
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296344
+    m_Key: tracking.Roll
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296345
+    m_Key: tracking.StartCamera
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296346
+    m_Key: tracking.StopCamera
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296347
+    m_Key: tracking.Unavailable
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296348
+    m_Key: tracking.VTubeStudioAppAddress
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363838296349
+    m_Key: tracking.Yaw
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5980402221056
+    m_Key: launcher.title
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5980402221057
+    m_Key: launcher.register
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5980402221059
+    m_Key: launcher.remove
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 4050772409191497966
+      type: {class: DistributedUIDGenerator, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_CustomEpoch: 1798861235428

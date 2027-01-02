@@ -141,6 +141,14 @@ namespace Nijirank.Features.Tracking
             return _actors[index] = new Actor(++_nextId, name, (int)length);
         }
 
+        // Local readiness only. Each peer still needs to receive and decode this actor.
+        internal bool IsShareReady(int slot)
+        {
+            lock (_gate)
+                return _connected && (uint)slot < MaxActorsPerMember &&
+                    _actors[_local * MaxActorsPerMember + slot]?.Ready == true;
+        }
+
         // A null path revokes a share, including any upload still loading from disk.
         public void Share(int slot, string path)
         {

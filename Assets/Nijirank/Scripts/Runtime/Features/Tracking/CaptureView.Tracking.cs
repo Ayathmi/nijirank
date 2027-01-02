@@ -60,7 +60,7 @@ namespace Nijirank.Features.Tracking
             ActionButton(settings, "VTube Studio", 0, 0, half, 35, () => SelectSource(false),
                 "VTube Studio", fill: UseCamera ? Tile : Accent, size: 14);
             var camera = ActionButton(settings, "Camera", half + 8, 0, half, 35, () => SelectSource(true),
-                available ? L("本机摄像头", "Camera") : L("摄像头不可用", "Unavailable"),
+                available ? L("tracking.Camera") : L("tracking.Unavailable"),
                 fill: UseCamera ? Accent : Tile, size: 14);
             camera.interactable = available;
             Box(settings, "Active source", (UseCamera ? half + 8 : 0) + 10, 33, half - 20, 2, Cyan);
@@ -70,8 +70,7 @@ namespace Nijirank.Features.Tracking
             {
                 Address = DevicePort = LocalPort = null;
                 commandY = CameraSettings(settings, width);
-                string notice = L("Nijirank使用Google Mediapipe实现面部捕捉，Google将收集性能与使用统计信息。Mediapipe不支持舌头捕捉。",
-                    "Nijirank uses Google MediaPipe for face tracking. Google collects performance and usage statistics. MediaPipe does not support tongue tracking.");
+                string notice = L("tracking.MediaPipeNotice");
                 var privacy = Label(settings, notice, 0, commandY, width, 0, 13, Muted, false, TextAnchor.UpperLeft);
                 float height = Mathf.Ceil(privacy.preferredHeight);
                 privacy.rectTransform.sizeDelta = new Vector2(width, height);
@@ -81,17 +80,17 @@ namespace Nijirank.Features.Tracking
             {
                 float portWidth = Mathf.Clamp(width * .24f, 76, 94);
                 float addressWidth = width - portWidth - 8;
-                var app = Label(settings, L("Vtuber Studio App的地址", "VTube Studio App address"),
+                var app = Label(settings, L("tracking.VTubeStudioAppAddress"),
                     0, 42, addressWidth, 22, 13, Muted);
                 app.resizeTextForBestFit = true;
                 app.resizeTextMinSize = 9;
                 app.resizeTextMaxSize = 13;
-                Label(settings, L("App端口", "App port"), addressWidth+8, 42, portWidth, 22, 13, Muted);
+                Label(settings, L("tracking.AppPort"), addressWidth+8, 42, portWidth, 22, 13, Muted);
                 Address = Field(settings, "DeviceAddress", _draftAddress ?? _session.Address,
                     "IPv4 / IPv6", 0, 65, addressWidth, true);
                 DevicePort = Field(settings, "DevicePort", _draftDevicePort ?? _session.DevicePort.ToString(),
                     "", addressWidth + 8, 65, portWidth, false);
-                Label(settings, L("本机端口", "Local port"), 0, 115, addressWidth, 42, 13, Muted);
+                Label(settings, L("tracking.LocalPort"), 0, 115, addressWidth, 42, 13, Muted);
                 LocalPort = Field(settings, "LocalPort", _draftLocalPort ?? _session.LocalPort.ToString(),
                     "", addressWidth + 8, 115, portWidth, false);
                 commandY = 167;
@@ -164,7 +163,7 @@ namespace Nijirank.Features.Tracking
             Stretch(_trackingPose.rectTransform, 0, 20, 0, 2);
             _trackingPose.raycastTarget = false;
             _trackingFps = Label(mesh, "", width - 94, 3, 84, 22, 13, Muted, false, Right);
-            string[] axes = { L("偏航", "Yaw"), L("俯仰", "Pitch"), L("侧倾", "Roll") };
+            string[] axes = { L("tracking.Yaw"), L("tracking.Pitch"), L("tracking.Roll") };
             float cell = (width - 12) / 3;
             for (int i = 0; i < 3; i++)
             {
@@ -175,11 +174,11 @@ namespace Nijirank.Features.Tracking
             }
             float buttonY = meshHeight + 58;
             _trackingCalibrate = ActionButton(pose, "Calibrate", 0, buttonY, half, 36,
-                () => CalibrationRequested?.Invoke(), L("校准", "Calibrate"), fill: Accent, size: 13);
+                () => CalibrationRequested?.Invoke(), L("tracking.Calibrate"), fill: Accent, size: 13);
             _trackingReset = ActionButton(pose, "ResetCalibration", half + 8, buttonY, half, 36,
-                () => ResetCalibrationRequested?.Invoke(), L("重置校准", "Reset"), size: 13);
+                () => ResetCalibrationRequested?.Invoke(), L("tracking.Reset"), size: 13);
             ActionButton(pose, "OpenChannels", 0, buttonY + 44, width, 36, () => Switch(Page.Channels),
-                L("表情通道", "Channels"), "graph", size: 13);
+                L("tracking.Channels"), "graph", size: 13);
             _poseFrame = _readoutTotal = _readoutInvalid = _readoutRate = -1;
             _trackingLastMessage = null;
             _trackingReadAt = 0;
@@ -187,7 +186,7 @@ namespace Nijirank.Features.Tracking
         }
 
         string CameraLabel(string name) => string.IsNullOrEmpty(name)
-            ? L("系统默认摄像头", "Default camera") : name;
+            ? L("tracking.DefaultCamera") : name;
 
         float CameraSettings(RectTransform settings, float width)
         {
@@ -202,7 +201,7 @@ namespace Nijirank.Features.Tracking
             float y = 91;
             if (_probing)
             {
-                Label(settings, L("正在读取设备…", "Reading camera…"), 0, y, width, 26, 13, Muted);
+                Label(settings, L("tracking.ReadingCamera"), 0, y, width, 26, 13, Muted);
                 y += 32;
             }
             if (_cameraDevices != null)
@@ -226,7 +225,7 @@ namespace Nijirank.Features.Tracking
             {
                 int index = Array.FindIndex(_cameraModes, m => m.Key == _session.CameraModeKey);
                 var current = _cameraModes[Mathf.Max(0,index)];
-                string[] names = { L("分辨率", "Resolution"), L("帧率", "Frame rate"), L("编码格式", "Encoding") };
+                string[] names = { L("tracking.Resolution"), L("common.FrameRate"), L("tracking.Encoding") };
                 for (int i = 0; i < names.Length; i++)
                 {
                     int field = i;
@@ -309,7 +308,10 @@ namespace Nijirank.Features.Tracking
                 ex is DllNotFoundException || ex is EntryPointNotFoundException)
             {
                 if (probe == _probe && !Lifetime.IsCancellationRequested)
-                    Toast(L(ex.Message, "Check camera device and permissions."));
+                {
+                    string key = UiStrings.DiagnosticKey(ex.Message);
+                    Toast(UiStrings.Contains(key) ? L(key) : L("camera.Permissions") + "  ·  " + ex.Message);
+                }
             }
             finally
             {
@@ -353,8 +355,8 @@ namespace Nijirank.Features.Tracking
                 if (Address) Address.interactable = DevicePort.interactable = LocalPort.interactable = !active;
                 if (_cameraSelector) _cameraSelector.interactable = _cameraSettings.interactable = !active && !_probing;
                 _trackingCommand.text = UseCamera
-                    ? (active ? L("停止摄像头", "Stop camera") : L("启动摄像头", "Start camera"))
-                    : (active ? L("断开连接", "Disconnect") : L("连接", "Connect"));
+                    ? (active ? L("tracking.StopCamera") : L("tracking.StartCamera"))
+                    : (active ? L("tracking.Disconnect") : L("tracking.Connect"));
                 _trackingAction.sprite = Icon(active ? "end" : "play");
                 _trackingLight.color = C(_session.State switch
                 {
@@ -364,9 +366,9 @@ namespace Nijirank.Features.Tracking
                     _ => "F5B35B"
                 });
                 _trackingMessage.text = _session.State == CaptureState.Idle
-                    ? L("未连接", "Disconnected") : L(_session.Message, _session.EnglishMessage);
+                    ? L("tracking.Disconnected") : _trackingLastMessage;
                 if (_trackingEndpoint)
-                    _trackingEndpoint.text = L("本机    ", "Local    ") +
+                    _trackingEndpoint.text = L("tracking.Local") +
                         (active ? _session.LocalAddress + ":" + _session.LocalPort : "—");
             }
             double now = Time.realtimeSinceStartupAsDouble;
@@ -381,8 +383,8 @@ namespace Nijirank.Features.Tracking
             {
                 _readoutTotal = _session.Total;
                 _readoutInvalid = _session.Invalid;
-                _trackingCount.text = UseCamera ? L("已采集帧    ", "Frames    ") + _readoutTotal
-                    : L("已接收  ", "Received  ") + _readoutTotal + L("    无效  ", "    Invalid  ") + _readoutInvalid;
+                _trackingCount.text = UseCamera ? L("tracking.Frames") + _readoutTotal
+                    : L("tracking.Received") + _readoutTotal + L("tracking.Invalid") + _readoutInvalid;
             }
             for (int i = 0; i < 3; i++)
             {

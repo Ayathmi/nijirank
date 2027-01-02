@@ -16,29 +16,39 @@ namespace Nijirank.Features.Tracking
         public const string AddressKey = "Nijirank.VTS.IP";
         public const string DevicePortKey = "Nijirank.VTS.DevicePort";
         public const string LocalPortKey = "Nijirank.VTS.LocalPort";
-        public string Address { get; private set; } = PlayerPrefs.GetString(AddressKey, "");
-        public int DevicePort { get; private set; } = PlayerPrefs.GetInt(DevicePortKey, VtsFaceSource.DefaultDevicePort);
-        public int LocalPort { get; private set; } = PlayerPrefs.GetInt(LocalPortKey, VtsFaceSource.DefaultLocalPort);
+        public string Address { get; private set; } = CliPreferences.GetString(AddressKey, "");
+        public int DevicePort { get; private set; } = CliPreferences.GetInt(DevicePortKey, VtsFaceSource.DefaultDevicePort);
+        public int LocalPort { get; private set; } = CliPreferences.GetInt(LocalPortKey, VtsFaceSource.DefaultLocalPort);
         public FaceFrame Frame { get; } = new FaceFrame();
         public CaptureState State { get; private set; }
-        public string Message { get; private set; } = "";
-        public string EnglishMessage { get; private set; } = "";
+        // A status may outlive a language change. Resolve it in the requested
+        // locale when read, keeping CLI diagnostics in English.
+        string _messageKey, _detail;
+        public string Message => ReadMessage(null);
+        public string EnglishMessage => ReadMessage(UiStrings.English);
+        string ReadMessage(Unity.Localization.Locale locale)
+        {
+            if (string.IsNullOrEmpty(_messageKey)) return _detail ?? string.Empty;
+            string text = UiStrings.Get(_messageKey, locale);
+            return _detail == null ? text : text + _detail;
+        }
         public int Rate { get; private set; }
-        public int Total => Vts?.ReceivedPackets ?? _cameraFrames;
+        public int Total => Vts?.ReceivedPackets ?? _localFrames;
         public int Invalid => Vts?.InvalidPackets ?? 0;
-        public bool Listening => _source != null;
+        public bool Listening => _source != null || Injected;
+        internal bool Injected { get; private set; }
         public bool UsingCamera => _source is CameraFaceSource;
-        public string CameraDevice { get; set; } = PlayerPrefs.GetString("Nijirank.Camera.Device", "");
-        public string CameraName { get; set; } = PlayerPrefs.GetString("Nijirank.Camera.Name",
-            PlayerPrefs.GetString("Nijirank.Camera.Device", ""));
-        public string CameraModeKey { get; set; } = PlayerPrefs.GetString("Nijirank.Camera.Mode", "");
+        public string CameraDevice { get; set; } = CliPreferences.GetString("Nijirank.Camera.Device", "");
+        public string CameraName { get; set; } = CliPreferences.GetString("Nijirank.Camera.Name",
+            CliPreferences.GetString("Nijirank.Camera.Device", ""));
+        public string CameraModeKey { get; set; } = CliPreferences.GetString("Nijirank.Camera.Mode", "");
         public bool Calibrated { get; private set; }
         public string LocalAddress => Vts?.LocalAddress;
 
         IFaceSource _source;
         VtsFaceSource Vts => _source as VtsFaceSource;
         double _lastFrame, _sampleStart, _nextReadout;
-        int _samplePackets, _cameraFrames;
+        int _samplePackets, _localFrames;
         bool _received;
         Vector3 _rawPosition, _rawAngles, _neutralPosition, _neutralAngles;
 
@@ -49,7 +59,7 @@ namespace Nijirank.Features.Tracking
             if (!ushort.TryParse(remotePort, out var remote) || remote == 0 ||
                 !ushort.TryParse(localPort, out var local) || local == 0)
             {
-                SetState(CaptureState.Error, "端口范围为 1 至 65535", "Use ports from 1 to 65535");
+                SetState(CaptureState.Error, "state.UsePortsFrom1To65535");
                 return;
             }
             address = address?.Trim();
@@ -58,7 +68,7 @@ namespace Nijirank.Features.Tracking
                 _source = new VtsFaceSource(address, remote, local);
                 await _source.ConnectAsync(token);
             }
-            catch (ArgumentException) { Stop("请填写 IPv4 或 IPv6 地址", "Enter an IPv4 or IPv6 address"); return; }
+            catch (ArgumentException) { StopWithStatus("state.EnterAnIPv4OrIPv6Address"); return; }
             catch (SocketException ex) { NetworkError(ex); return; }
             catch (OperationCanceledException) { Stop(); throw; }
 
@@ -74,7 +84,7 @@ namespace Nijirank.Features.Tracking
             token.ThrowIfCancellationRequested();
             if (!CameraFaceSource.Available)
             {
-                Stop("MediaPipe 不可用", "MediaPipe unavailable");
+                StopWithStatus("state.MediaPipeUnavailable");
                 return;
             }
             if (Listening) Stop();
@@ -84,7 +94,7 @@ namespace Nijirank.Features.Tracking
             catch (OperationCanceledException) { if (_source == camera) Stop(); throw; }
             catch (Exception ex) when (ex is InvalidOperationException || ex is UnityException)
             {
-                if (_source == camera) Stop(ex.Message, "Cannot start camera. Check device access.");
+                if (_source == camera) CameraError(ex.Message, "camera.CannotStart");
                 return;
             }
             if (_source == camera) BeginSampling();
@@ -96,20 +106,20 @@ namespace Nijirank.Features.Tracking
             _nextReadout = _sampleStart;
             _received = false;
             _samplePackets = 0;
-            if (UsingCamera) SetState(CaptureState.Waiting, "等待摄像头画面", "Waiting for camera frames");
-            else SetState(CaptureState.Waiting, "等待设备回传", "Waiting for device data");
+            if (UsingCamera) SetState(CaptureState.Waiting, "state.WaitingForCameraFrames");
+            else SetState(CaptureState.Waiting, "state.WaitingForDeviceData");
         }
 
         // Network and preview both run on unscaled time. Keep requesting after a signal interruption.
         public void Tick()
         {
-            if (!Listening) return;
+            if (_source == null) return;
             bool fresh;
             try { fresh = _source.TryReadLatest(Frame); }
             catch (SocketException ex) { NetworkError(ex); return; }
             catch (Exception ex) when (UsingCamera && (ex is InvalidOperationException || ex is UnityException))
             {
-                Stop(ex.Message, "Camera stopped. Check device access and capture settings.");
+                CameraError(ex.Message, "camera.Stopped");
                 return;
             }
 
@@ -119,39 +129,33 @@ namespace Nijirank.Features.Tracking
                 _lastFrame = now;
                 if (UsingCamera)
                 {
-                    _cameraFrames++;
+                    _localFrames++;
                     if (!_received)
                     {
-                        PlayerPrefs.SetString("Nijirank.Camera.Device", CameraDevice);
-                        PlayerPrefs.SetString("Nijirank.Camera.Name", CameraName);
-                        PlayerPrefs.SetString("Nijirank.Camera.Mode", CameraModeKey);
-                        PlayerPrefs.Save();
+                        CliPreferences.SetString("Nijirank.Camera.Device", CameraDevice);
+                        CliPreferences.SetString("Nijirank.Camera.Name", CameraName);
+                        CliPreferences.SetString("Nijirank.Camera.Mode", CameraModeKey);
+                        CliPreferences.Save();
                     }
                 }
                 else if (!_received)
                 {
-                    PlayerPrefs.SetString(AddressKey, Address);
-                    PlayerPrefs.SetInt(DevicePortKey, DevicePort);
-                    PlayerPrefs.SetInt(LocalPortKey, LocalPort);
-                    PlayerPrefs.Save();
+                    CliPreferences.SetString(AddressKey, Address);
+                    CliPreferences.SetInt(DevicePortKey, DevicePort);
+                    CliPreferences.SetInt(LocalPortKey, LocalPort);
+                    CliPreferences.Save();
                 }
                 _received = true;
-                if (Frame.Tracked)
-                {
-                    _rawPosition = Frame.Position;
-                    _rawAngles = Frame.RotationDegrees;
-                    if (Calibrated) ApplyNeutralPose();
-                    SetState(CaptureState.Tracking, "追踪中", "Tracking", false);
-                }
-                else SetState(CaptureState.NoFace, "已连接，未检测到面部", "Connected, no face detected", false);
+                if (Frame.Tracked) AcceptPose();
+                else SetState(CaptureState.NoFace, "state.ConnectedNoFaceDetected", false);
             }
             else if (now - _lastFrame >= (_received ? 1.2 : 4) && State != CaptureState.Timeout)
             {
                 Frame.Clear();
                 Rate = 0;
-                if (UsingCamera) SetState(CaptureState.Timeout, "未收到画面，请检查摄像头权限", "No frames. Check camera access.", false);
-                else if (_received) SetState(CaptureState.Timeout, "信号中断，等待恢复", "Waiting for signal", false);
-                else SetState(CaptureState.Timeout, "未收到数据，请检查地址和端口", "No data. Check the address and ports.", false);
+                if (UsingCamera) SetState(CaptureState.Timeout, "state.NoFrames", false);
+                else if (_received) SetState(CaptureState.Timeout, "state.WaitingForSignal", false);
+                else SetState(CaptureState.Timeout, "state.NoData", false);
             }
 
             if (now - _sampleStart >= 1)
@@ -166,6 +170,34 @@ namespace Nijirank.Features.Tracking
                 _nextReadout = now + .08;
                 NotifyChanged();
             }
+        }
+
+        // A test pose is held until replaced or stopped. It never starts device I/O or
+        // enters the device sampling loop, so it cannot update connection preferences.
+        internal void Inject(Vector3 angles, Vector3 position, Vector3 leftEye, Vector3 rightEye, float[] weights)
+        {
+            if (_source != null) throw new InvalidOperationException("Stop live tracking before injecting a pose.");
+            Injected = true;
+            _localFrames++;
+            Frame.Clear();
+            Frame.Tracked = true;
+            Frame.TimestampMilliseconds = (long)(Time.realtimeSinceStartupAsDouble * 1000);
+            Frame.Position = position;
+            Frame.RotationDegrees = angles;
+            Frame.Rotation = Quaternion.Euler(-angles.y, -angles.x, angles.z);
+            Frame.EyeLeft = leftEye;
+            Frame.EyeRight = rightEye;
+            for (int i = 0; i < FaceFrame.ChannelCount; i++) Frame[(FaceChannel)i] = weights[i];
+            AcceptPose();
+            NotifyChanged();
+        }
+
+        void AcceptPose()
+        {
+            _rawPosition = Frame.Position;
+            _rawAngles = Frame.RotationDegrees;
+            if (Calibrated) ApplyNeutralPose();
+            SetState(CaptureState.Tracking, "state.Tracking", false);
         }
 
         // Keep the unmodified pose so repeated calibration and reset work even between frames.
@@ -202,41 +234,45 @@ namespace Nijirank.Features.Tracking
             Frame.Rotation = Quaternion.Euler(-r.y, -r.x, r.z);
         }
 
-        static string Describe(SocketException error) => error.SocketErrorCode switch
+        void NetworkError(SocketException error)
         {
-            SocketError.AddressAlreadyInUse or SocketError.AccessDenied => "本机端口不可用，请更换端口",
-            SocketError.ConnectionReset or SocketError.ConnectionRefused => "设备拒绝连接，请检查端口",
-            SocketError.NetworkUnreachable or SocketError.HostUnreachable => "设备不可达，请检查局域网",
-            _ => "网络错误 " + error.SocketErrorCode
-        };
+            string key = error.SocketErrorCode switch
+            {
+                SocketError.AddressAlreadyInUse or SocketError.AccessDenied => "network.PortInUse",
+                SocketError.ConnectionReset or SocketError.ConnectionRefused => "network.Refused",
+                SocketError.NetworkUnreachable or SocketError.HostUnreachable => "network.Unreachable",
+                _ => "network.Error"
+            };
+            StopWithStatus(key, key == "network.Error" ? error.SocketErrorCode.ToString() : null);
+        }
 
-        void NetworkError(SocketException error) => Stop(Describe(error), error.SocketErrorCode switch
+        void CameraError(string message, string genericKey)
         {
-            SocketError.AddressAlreadyInUse or SocketError.AccessDenied => "Local port unavailable. Choose another port.",
-            SocketError.ConnectionReset or SocketError.ConnectionRefused => "Device refused the connection. Check the port.",
-            SocketError.NetworkUnreachable or SocketError.HostUnreachable => "Device unreachable. Check the network.",
-            _ => "Network error " + error.SocketErrorCode
-        });
+            string key = UiStrings.DiagnosticKey(message);
+            if (UiStrings.Contains(key)) StopWithStatus(key);
+            else StopWithStatus(genericKey, "  ·  " + message);
+        }
 
-        void SetState(CaptureState state, string message, string english, bool notify = true)
+        void SetState(CaptureState state, string key, bool notify = true, string detail = null)
         {
             State = state;
-            Message = message;
-            EnglishMessage = english;
+            _messageKey = key;
+            _detail = detail;
             if (notify) NotifyChanged();
         }
 
-        public void Stop(string error = "") => Stop(error, error);
+        public void Stop(string error = "") => StopWithStatus(null, error);
 
-        void Stop(string error, string english)
+        void StopWithStatus(string key, string detail = null)
         {
             _source?.Dispose();
             _source = null;
-            Rate = _cameraFrames = 0;
+            Injected = false;
+            Rate = _localFrames = 0;
             Calibrated = false;
             _rawPosition = _rawAngles = _neutralPosition = _neutralAngles = Vector3.zero;
             Frame.Clear();
-            SetState(error.Length == 0 ? CaptureState.Idle : CaptureState.Error, error, english);
+            SetState(key == null && string.IsNullOrEmpty(detail) ? CaptureState.Idle : CaptureState.Error, key, detail: detail);
         }
 
         public void Dispose() => Stop();

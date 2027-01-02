@@ -23,12 +23,12 @@ namespace Nijirank.Features.Tracking
         {
             var page = Resources.Load<TextAsset>("NijirankBrowser.html");
             if (!page) throw new InvalidOperationException("Missing Nijirank browser source page");
-            string saved = PlayerPrefs.GetString(Preference, "");
+            string saved = CliPreferences.GetString(Preference, "");
             if (!Guid.TryParseExact(saved, "N", out Guid token))
             {
                 token = Guid.NewGuid();
-                PlayerPrefs.SetString(Preference, token.ToString("N"));
-                PlayerPrefs.Save();
+                CliPreferences.SetString(Preference, token.ToString("N"));
+                CliPreferences.Save();
             }
             _server = new BrowserOutput(token, page.bytes);
         }

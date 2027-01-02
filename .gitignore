@@ -134,3 +134,9 @@ Thumbs.db
 /Bundles/
 /Assets/StreamingAssets/yoo.meta
 /Assets/StreamingAssets/yoo/
+
+# Retired Wwise integration and Unity template tutorial assets
+/Assets/Wwise/
+/Assets/Wwise.meta
+/Assets/TutorialInfo/
+/Assets/TutorialInfo.meta

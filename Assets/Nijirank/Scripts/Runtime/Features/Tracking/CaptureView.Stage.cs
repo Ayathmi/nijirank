@@ -96,31 +96,48 @@ namespace Nijirank.Features.Tracking
         async UniTask LoadFile(string path, StageLayer existing = null)
         {
             Lifetime.ThrowIfCancellationRequested();
-            _loading = true;
-            Toast(L("正在加载  ", "Loading  ") + Path.GetFileName(path), 90);
-            PuppetModel model = null;
+            Toast(L("stage.LoadingFile") + Path.GetFileName(path), 90);
             try
             {
-                model = new PuppetModel();
-                await model.LoadAsync(path, Lifetime);
-                Lifetime.ThrowIfCancellationRequested();
-                var layer = existing ?? new StageLayer { path = model.FilePath, zoom = model.IsImage ? .35f : 1f };
-                layer.Restore(model);
-                if (!model.IsImage && !layer.Remote && existing == null) RememberModel(layer.path);
-                model = null;
-                if (existing == null)
-                {
-                    Layers.Add(layer);
-                    _layout.selected = Layers.Count-1;
-                    _lastDirectory = Path.GetDirectoryName(path);
-                    SaveStage();
-                }
+                await LoadLayer(path, existing);
                 _messageUntil = 0;
             }
             catch (OperationCanceledException) { throw; }
             catch (Exception e)
             {
                 Toast(Path.GetFileName(path) + "  ·  " + LocalizedError(e.Message), 6);
+            }
+        }
+
+        async UniTask<StageLayer> LoadLayer(string path, StageLayer existing = null)
+        {
+            Lifetime.ThrowIfCancellationRequested();
+            if (_loading) throw new InvalidOperationException("A model is already loading.");
+            _loading = true;
+            PuppetModel model = null;
+            try
+            {
+                model = new PuppetModel();
+                await model.LoadAsync(path, Lifetime);
+                Lifetime.ThrowIfCancellationRequested();
+                // The old layer stays live until the replacement has finished loading.
+                if (existing != null && (!Layers.Contains(existing) || existing.Remote || _shares.ContainsKey(existing)))
+                    throw new InvalidOperationException("Cannot replace a removed, remote or shared model.");
+                var layer = existing ?? new StageLayer { path = model.FilePath, zoom = model.IsImage ? .35f : 1f };
+                var previous = layer.Model;
+                if (previous != null) layer.Record();
+                layer.Restore(model);
+                if (!model.IsImage && !layer.Remote && existing == null) RememberModel(layer.path);
+                model = null;
+                previous?.Dispose();
+                if (existing == null)
+                {
+                    Layers.Add(layer);
+                    _layout.selected = Layers.Count-1;
+                    _lastDirectory = Path.GetDirectoryName(path);
+                }
+                if (!_restoring || existing == null) SaveStage();
+                return layer;
             }
             finally
             {
@@ -139,8 +156,8 @@ namespace Nijirank.Features.Tracking
         void WriteLayout()
         {
             _layout.directory = _lastDirectory;
-            PlayerPrefs.SetString(StageLayout.Key, _layout.Serialize());
-            PlayerPrefs.Save();
+            CliPreferences.SetString(StageLayout.Key, _layout.Serialize());
+            CliPreferences.Save();
             _pendingSave = false;
         }
 
@@ -156,14 +173,14 @@ namespace Nijirank.Features.Tracking
                 _stream = null;
                 return;
             }
-            if (!_window.CanStream) { Toast(L("当前设备不支持独立输出", "Independent capture unavailable"), 5); return; }
+            if (!_window.CanStream) { Toast(L("stage.CaptureUnavailable"), 5); return; }
             try
             {
                 _stream = new StreamOutput(_surface.canvas.rootCanvas, _window);
             }
             catch (Exception error) when (error is InvalidOperationException or System.Net.Sockets.SocketException)
             {
-                Toast(L("无法启动透明推流  ", "Cannot start transparent output  ") + LocalizedError(error.Message), 6);
+                Toast(L("stage.CannotStartTransparentOutput") + LocalizedError(error.Message), 6);
             }
         }
 
@@ -245,7 +262,7 @@ namespace Nijirank.Features.Tracking
                 _stream.Dispose();
                 _stream = null;
                 if (_copyOutput) _copyOutput.interactable = false;
-                Toast(L("无法启动透明推流  ", "Cannot start transparent output  ") + LocalizedError(error), 6);
+                Toast(L("stage.CannotStartTransparentOutput") + LocalizedError(error), 6);
             }
             if (_surface.texture != _renderer.Output) _surface.texture = _renderer.Output;
         }
@@ -311,7 +328,7 @@ namespace Nijirank.Features.Tracking
             if (Selection == null || _restoring) return;
             if (Selection.Remote)
             {
-                Toast(L("演出中的角色可隐藏，移除前请先离开房间", "Hide the actor or leave the room before removing"));
+                Toast(L("stage.RemoveSharedActor"));
                 return;
             }
             SetShare(Selection, false);
@@ -339,10 +356,15 @@ namespace Nijirank.Features.Tracking
         {
             int a = _layout.selected, b = a + direction;
             if (_restoring || Selection == null || b < 0 || b >= Layers.Count) return;
-            (Layers[a], Layers[b]) = (Layers[b], Layers[a]);
+            _moving = null;
+            _drag = -1;
+            var moved = Layers[a];
+            Layers.RemoveAt(a);
+            Layers.Insert(b, moved);
             foreach (var layer in Layers)
                 if (layer.parent == a) layer.parent = b;
-                else if (layer.parent == b) layer.parent = a;
+                else if (layer.parent > a && layer.parent <= b) layer.parent--;
+                else if (layer.parent >= b && layer.parent < a) layer.parent++;
             SelectLayer(b);
         }
 
@@ -406,7 +428,7 @@ namespace Nijirank.Features.Tracking
             {
                 int target = Hit(Pointer(e), _drag);
                 Layers[_drag].parent = target;
-                Toast(target < 0 ? L("已解除关联", "Detached") : L("跟随  ", "Following  ") + Layers[target].Model.Name);
+                Toast(target < 0 ? L("stage.Detached") : L("common.Following") + Layers[target].Model.Name);
                 SaveStage();
             }
             _drag = -1;

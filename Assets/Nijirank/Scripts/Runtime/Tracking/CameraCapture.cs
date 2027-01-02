@@ -56,7 +56,7 @@ namespace Nijirank.Tracking
             fixed (Device* data = devices)
             {
                 int count = nr_devices(data, devices.Length);
-                if (count <= 0) throw new InvalidOperationException("未找到摄像头，请检查设备与访问权限");
+                if (count <= 0) throw new InvalidOperationException("No camera found. Check the device and permissions.");
                 var result = new CameraDevice[count];
                 for (int i = 0; i < count; i++)
                     result[i] = new CameraDevice(Marshal.PtrToStringUTF8((IntPtr)data[i].Id),
@@ -71,7 +71,7 @@ namespace Nijirank.Tracking
             if (string.IsNullOrEmpty(id)) return devices[0];
             foreach (var device in devices)
                 if (device.Id == id || device.Name == id) return device;
-            throw new InvalidOperationException("设备已断开，请重新选择摄像头");
+            throw new InvalidOperationException("Device disconnected. Select a camera again.");
         }
 
         internal static CameraMode[] Modes(string id)
@@ -79,7 +79,7 @@ namespace Nijirank.Tracking
             var modes = new CameraMode[2048];
             int count;
             fixed (CameraMode* data = modes) count = nr_modes(id, data, modes.Length);
-            if (count <= 0) throw new InvalidOperationException("无可用的摄像头模式，请检查设备与访问权限");
+            if (count <= 0) throw new InvalidOperationException("No camera modes available. Check the device and permissions.");
             var unique = new HashSet<string>();
             var result = new List<CameraMode>();
             for (int i = 0; i < count; i++)
@@ -92,13 +92,13 @@ namespace Nijirank.Tracking
         public CameraCapture(string id, CameraMode mode)
         {
             _handle = nr_open(id, in mode);
-            if (_handle == IntPtr.Zero) throw new InvalidOperationException("摄像头无法使用所选模式，请重新选择");
+            if (_handle == IntPtr.Zero) throw new InvalidOperationException("The selected camera mode is unavailable. Select another mode.");
         }
 
         public bool Read(IntPtr rgba, int length)
         {
             int status = nr_read(_handle, rgba, length);
-            if (status < 0) throw new InvalidOperationException("摄像头已停止，请检查设备与访问权限");
+            if (status < 0) throw new InvalidOperationException("Camera stopped. Check the device and permissions.");
             return status > 0;
         }
 

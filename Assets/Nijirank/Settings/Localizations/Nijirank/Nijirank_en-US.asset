@@ -1,0 +1,2366 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19402, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Nijirank_en-US
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.ResourceTable
+  m_LocaleCode: en-US
+  m_SharedData: {fileID: 11400000, guid: caec210eefa628245a713c20276409e8, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_Entries:
+  - rid: 4050772409191497967
+  - rid: 4050772409191497968
+  - rid: 4050772409191497969
+  - rid: 4050772409191497970
+  - rid: 4050772409191497971
+  - rid: 4050772409191497972
+  - rid: 4050772409191497973
+  - rid: 4050772409191497974
+  - rid: 4050772409191497975
+  - rid: 4050772409191497976
+  - rid: 4050772409191497977
+  - rid: 4050772409191497978
+  - rid: 4050772409191497979
+  - rid: 4050772409191497980
+  - rid: 4050772409191497981
+  - rid: 4050772409191497982
+  - rid: 4050772409191497983
+  - rid: 4050772409191497984
+  - rid: 4050772409191497985
+  - rid: 4050772409191497986
+  - rid: 4050772409191497987
+  - rid: 4050772409191497988
+  - rid: 4050772409191497989
+  - rid: 4050772409191497990
+  - rid: 4050772409191497991
+  - rid: 4050772409191497992
+  - rid: 4050772409191497993
+  - rid: 4050772409191497994
+  - rid: 4050772409191497995
+  - rid: 4050772409191497996
+  - rid: 4050772409191497997
+  - rid: 4050772409191497998
+  - rid: 4050772409191497999
+  - rid: 4050772409191498000
+  - rid: 4050772409191498001
+  - rid: 4050772409191498002
+  - rid: 4050772409191498003
+  - rid: 4050772409191498004
+  - rid: 4050772409191498005
+  - rid: 4050772409191498006
+  - rid: 4050772409191498007
+  - rid: 4050772409191498008
+  - rid: 4050772409191498009
+  - rid: 4050772409191498010
+  - rid: 4050772409191498011
+  - rid: 4050772409191498012
+  - rid: 4050772409191498013
+  - rid: 4050772409191498014
+  - rid: 4050772409191498015
+  - rid: 4050772409191498016
+  - rid: 4050772409191498017
+  - rid: 4050772409191498018
+  - rid: 4050772409191498019
+  - rid: 4050772409191498020
+  - rid: 4050772409191498021
+  - rid: 4050772409191498022
+  - rid: 4050772409191498023
+  - rid: 4050772409191498024
+  - rid: 4050772409191498025
+  - rid: 4050772409191498026
+  - rid: 4050772409191498027
+  - rid: 4050772409191498028
+  - rid: 4050772409191498029
+  - rid: 4050772409191498030
+  - rid: 4050772409191498031
+  - rid: 4050772409191498032
+  - rid: 4050772409191498033
+  - rid: 4050772409191498034
+  - rid: 4050772409191498035
+  - rid: 4050772409191498036
+  - rid: 4050772409191498037
+  - rid: 4050772409191498038
+  - rid: 4050772409191498039
+  - rid: 4050772409191498040
+  - rid: 4050772409191498041
+  - rid: 4050772409191498042
+  - rid: 4050772409191498043
+  - rid: 4050772409191498044
+  - rid: 4050772409191498045
+  - rid: 4050772409191498046
+  - rid: 4050772409191498047
+  - rid: 4050772409191498048
+  - rid: 4050772409191498049
+  - rid: 4050772409191498050
+  - rid: 4050772409191498051
+  - rid: 4050772409191498052
+  - rid: 4050772409191498053
+  - rid: 4050772409191498054
+  - rid: 4050772409191498055
+  - rid: 4050772409191498056
+  - rid: 4050772409191498057
+  - rid: 4050772409191498058
+  - rid: 4050772409191498059
+  - rid: 4050772409191498060
+  - rid: 4050772409191498061
+  - rid: 4050772409191498062
+  - rid: 4050772409191498063
+  - rid: 4050772409191498064
+  - rid: 4050772409191498065
+  - rid: 4050772409191498066
+  - rid: 4050772409191498067
+  - rid: 4050772409191498068
+  - rid: 4050772409191498069
+  - rid: 4050772409191498070
+  - rid: 4050772409191498071
+  - rid: 4050772409191498072
+  - rid: 4050772409191498073
+  - rid: 4050772409191498074
+  - rid: 4050772409191498075
+  - rid: 4050772409191498076
+  - rid: 4050772409191498077
+  - rid: 4050772409191498078
+  - rid: 4050772409191498079
+  - rid: 4050772409191498080
+  - rid: 4050772409191498081
+  - rid: 4050772409191498082
+  - rid: 4050772409191498083
+  - rid: 4050772409191498084
+  - rid: 4050772409191498085
+  - rid: 4050772409191498086
+  - rid: 4050772409191498087
+  - rid: 4050772409191498088
+  - rid: 4050772409191498089
+  - rid: 4050772409191498090
+  - rid: 4050772409191498091
+  - rid: 4050772409191498092
+  - rid: 4050772409191498093
+  - rid: 4050772409191498094
+  - rid: 4050772409191498095
+  - rid: 4050772409191498096
+  - rid: 4050772409191498097
+  - rid: 4050772409191498098
+  - rid: 4050772409191498099
+  - rid: 4050772409191498100
+  - rid: 4050772409191498101
+  - rid: 4050772409191498102
+  - rid: 4050772409191498103
+  - rid: 4050772409191498104
+  - rid: 4050772409191498105
+  - rid: 4050772409191498106
+  - rid: 4050772409191498107
+  - rid: 4050772409191498108
+  - rid: 4050772409191498109
+  - rid: 4050772409191498110
+  - rid: 4050772409191498111
+  - rid: 4050772409191498112
+  - rid: 4050772409191498113
+  - rid: 4050772409191498114
+  - rid: 4050772409191498115
+  - rid: 4050772409191498116
+  - rid: 4050772409191498117
+  - rid: 4050772409191498118
+  - rid: 4050772409191498119
+  - rid: 4050772409191498120
+  - rid: 4050772409191498121
+  - rid: 4050772409191498122
+  - rid: 4050772409191498123
+  - rid: 4050772409191498124
+  - rid: 4050772409191498125
+  - rid: 4050772409191498126
+  - rid: 4050772409191498127
+  - rid: 4050772409191498128
+  - rid: 4050772409191498129
+  - rid: 4050772409191498130
+  - rid: 4050772409191498131
+  - rid: 4050772409191498132
+  - rid: 4050772409191498133
+  - rid: 4050772409191498134
+  - rid: 4050772409191498135
+  - rid: 4050772409191498136
+  - rid: 4050772409191498137
+  - rid: 4050772409191498138
+  - rid: 4050772409191498139
+  - rid: 4050772409191498140
+  - rid: 4050772409191498141
+  - rid: 4050772409191498142
+  - rid: 4050772409191498143
+  - rid: 4050772409191498144
+  - rid: 4050772409191498145
+  - rid: 4050772409191498146
+  - rid: 4050772409191498147
+  - rid: 4050772409191498148
+  - rid: 4050772409191498149
+  - rid: 4050772409191498150
+  - rid: 4050772409191498151
+  - rid: 4050772409191498152
+  - rid: 4050772409191498153
+  - rid: 4050772409191498154
+  - rid: 4050772409191498155
+  - rid: 4050772409191498156
+  - rid: 4050772409191498157
+  - rid: 4050772409191498158
+  - rid: 4050772409191498159
+  - rid: 4050772409191498160
+  - rid: 4050772409191498161
+  - rid: 4050772409191498162
+  - rid: 4050772409191498163
+  - rid: 4050772409191498164
+  - rid: 4050772409191498165
+  - rid: 4050772409191498166
+  - rid: 4050772409191498167
+  - rid: 4050772409191498168
+  - rid: 4050772409191498169
+  - rid: 4050772409191498170
+  - rid: 4050772409191498171
+  - rid: 4050772409191498172
+  - rid: 4050772409191498173
+  - rid: 4050772409191498174
+  - rid: 4050772409191498175
+  - rid: 4050772409191498176
+  - rid: 4050772409191498177
+  - rid: 4050772409191498178
+  - rid: 4050772409191498179
+  - rid: 4050772409191498180
+  - rid: 4050772409191498181
+  - rid: 4050772409191498182
+  - rid: 4050772409191498183
+  - rid: 4050772409191498184
+  - rid: 4050772409191498185
+  - rid: 4050772409191498186
+  - rid: 4050772409191498187
+  - rid: 4050772409191498188
+  - rid: 4050772409191498189
+  - rid: 4050772409191498190
+  - rid: 4050772409191498191
+  - rid: 4050772409191498192
+  - rid: 4050772409191498193
+  - rid: 4050772409191498194
+  - rid: 4050772409191498195
+  - rid: 4050772409191498196
+  - rid: 4050772409191498197
+  - rid: 4050772409191498198
+  - rid: 4050772409191498199
+  - rid: 4050772409191498200
+  - rid: 4050772409191498201
+  - rid: 4050772409191498202
+  - rid: 4050772409191498203
+  - rid: 4050772409191498204
+  - rid: 4050772409191498205
+  - rid: 4050772409191498206
+  - rid: 4050772409191498207
+  - rid: 4050772409191498208
+  - rid: 4050772409191498209
+  - rid: 4050772409191498210
+  - rid: 4050772409191498211
+  - rid: 4050772409191498212
+  - rid: 4050772409191498213
+  - rid: 4050772409191498214
+  - rid: 4050772409191498215
+  - rid: 4050772409191498216
+  - rid: 4050772409191498217
+  - rid: 4050772409191498218
+  - rid: 4050772409191498219
+  - rid: 4050772409191498220
+  - rid: 4050772409191498221
+  - rid: 4050772409191498222
+  - rid: 4050772409191498223
+  - rid: 4050772409191498224
+  - rid: 4050772409191498225
+  - rid: 4050772409191498226
+  - rid: 4050772409191498227
+  - rid: 4050772409191498228
+  - rid: 4050772409191498229
+  - rid: 4050772409191498230
+  - rid: 4050772409191498231
+  - rid: 4050772409191498232
+  - rid: 4050772409191498233
+  - rid: 4050772409191498234
+  - rid: 4050772409191498235
+  - rid: 4050772409191498236
+  - rid: 4050772409191498237
+  - rid: 4050772409191498238
+  - rid: 4050772409191498239
+  - rid: 4050772409191498240
+  - rid: 4050772409191498241
+  - rid: 4050772409191498242
+  - rid: 4050772409191498243
+  - rid: 4050772409191498244
+  - rid: 4050772409191498245
+  - rid: 4050772409191498246
+  - rid: 4050772409191498247
+  - rid: 4050772409191498248
+  - rid: 4050772409191498249
+  - rid: 4050772409191498250
+  - rid: 4050772409191498251
+  - rid: 4050772409191498252
+  - rid: 4050772409191498253
+  - rid: 4050772409191498254
+  - rid: 4050772409191498255
+  - rid: 4050772409191498256
+  - rid: 4050772409331483309
+  - rid: 4050772409331483310
+  - rid: 4050772409331483312
+  references:
+    version: 2
+    RefIds:
+    - rid: 4050772409191497967
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 70991990784
+        m_Metadata:
+          m_Items: []
+        m_Value: Menu
+    - rid: 4050772409191497968
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363834101760
+        m_Metadata:
+          m_Items: []
+        m_Value: Add audio
+    - rid: 4050772409191497969
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363834101761
+        m_Metadata:
+          m_Items: []
+        m_Value: Background video
+    - rid: 4050772409191497970
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363834101762
+        m_Metadata:
+          m_Items: []
+        m_Value: Background video audio
+    - rid: 4050772409191497971
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296064
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Cannot load audio  '
+    - rid: 4050772409191497972
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296065
+        m_Metadata:
+          m_Items: []
+        m_Value: Group volume
+    - rid: 4050772409191497973
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296066
+        m_Metadata:
+          m_Items: []
+        m_Value: Music
+    - rid: 4050772409191497974
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296067
+        m_Metadata:
+          m_Items: []
+        m_Value: Mute
+    - rid: 4050772409191497975
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296068
+        m_Metadata:
+          m_Items: []
+        m_Value: SFX
+    - rid: 4050772409191497976
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296069
+        m_Metadata:
+          m_Items: []
+        m_Value: Select a source
+    - rid: 4050772409191497977
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296070
+        m_Metadata:
+          m_Items: []
+        m_Value: Volume
+    - rid: 4050772409191497978
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296071
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Background file unavailable  '
+    - rid: 4050772409191497979
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296072
+        m_Metadata:
+          m_Items: []
+        m_Value: Browser URL copied
+    - rid: 4050772409191497980
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296073
+        m_Metadata:
+          m_Items: []
+        m_Value: Cannot open image
+    - rid: 4050772409191497981
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296074
+        m_Metadata:
+          m_Items: []
+        m_Value: Cannot play this video format
+    - rid: 4050772409191497982
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296075
+        m_Metadata:
+          m_Items: []
+        m_Value: Copy OBS browser URL
+    - rid: 4050772409191497983
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296076
+        m_Metadata:
+          m_Items: []
+        m_Value: Custom
+    - rid: 4050772409191497984
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296077
+        m_Metadata:
+          m_Items: []
+        m_Value: Import media
+    - rid: 4050772409191497985
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296078
+        m_Metadata:
+          m_Items: []
+        m_Value: Save current color
+    - rid: 4050772409191497986
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296079
+        m_Metadata:
+          m_Items: []
+        m_Value: Cannot start camera. Check device access.
+    - rid: 4050772409191497987
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296080
+        m_Metadata:
+          m_Items: []
+        m_Value: Check camera device and permissions.
+    - rid: 4050772409191497988
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296081
+        m_Metadata:
+          m_Items: []
+        m_Value: Camera stopped. Check device access and capture settings.
+    - rid: 4050772409191497989
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296082
+        m_Metadata:
+          m_Items: []
+        m_Value: BrowDownLeft
+    - rid: 4050772409191497990
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296083
+        m_Metadata:
+          m_Items: []
+        m_Value: BrowDownRight
+    - rid: 4050772409191497991
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296084
+        m_Metadata:
+          m_Items: []
+        m_Value: BrowInnerUp
+    - rid: 4050772409191497992
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296085
+        m_Metadata:
+          m_Items: []
+        m_Value: BrowOuterUpLeft
+    - rid: 4050772409191497993
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296086
+        m_Metadata:
+          m_Items: []
+        m_Value: BrowOuterUpRight
+    - rid: 4050772409191497994
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296087
+        m_Metadata:
+          m_Items: []
+        m_Value: CheekPuff
+    - rid: 4050772409191497995
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296088
+        m_Metadata:
+          m_Items: []
+        m_Value: CheekSquintLeft
+    - rid: 4050772409191497996
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296089
+        m_Metadata:
+          m_Items: []
+        m_Value: CheekSquintRight
+    - rid: 4050772409191497997
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296090
+        m_Metadata:
+          m_Items: []
+        m_Value: EyeBlinkLeft
+    - rid: 4050772409191497998
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296091
+        m_Metadata:
+          m_Items: []
+        m_Value: EyeBlinkRight
+    - rid: 4050772409191497999
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296092
+        m_Metadata:
+          m_Items: []
+        m_Value: EyeLookDownLeft
+    - rid: 4050772409191498000
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296093
+        m_Metadata:
+          m_Items: []
+        m_Value: EyeLookDownRight
+    - rid: 4050772409191498001
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296094
+        m_Metadata:
+          m_Items: []
+        m_Value: EyeLookInLeft
+    - rid: 4050772409191498002
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296095
+        m_Metadata:
+          m_Items: []
+        m_Value: EyeLookInRight
+    - rid: 4050772409191498003
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296096
+        m_Metadata:
+          m_Items: []
+        m_Value: EyeLookOutLeft
+    - rid: 4050772409191498004
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296097
+        m_Metadata:
+          m_Items: []
+        m_Value: EyeLookOutRight
+    - rid: 4050772409191498005
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296098
+        m_Metadata:
+          m_Items: []
+        m_Value: EyeLookUpLeft
+    - rid: 4050772409191498006
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296099
+        m_Metadata:
+          m_Items: []
+        m_Value: EyeLookUpRight
+    - rid: 4050772409191498007
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296100
+        m_Metadata:
+          m_Items: []
+        m_Value: EyeSquintLeft
+    - rid: 4050772409191498008
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296101
+        m_Metadata:
+          m_Items: []
+        m_Value: EyeSquintRight
+    - rid: 4050772409191498009
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296102
+        m_Metadata:
+          m_Items: []
+        m_Value: EyeWideLeft
+    - rid: 4050772409191498010
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296103
+        m_Metadata:
+          m_Items: []
+        m_Value: EyeWideRight
+    - rid: 4050772409191498011
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296104
+        m_Metadata:
+          m_Items: []
+        m_Value: HeadPitch
+    - rid: 4050772409191498012
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296105
+        m_Metadata:
+          m_Items: []
+        m_Value: HeadRoll
+    - rid: 4050772409191498013
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296106
+        m_Metadata:
+          m_Items: []
+        m_Value: HeadYaw
+    - rid: 4050772409191498014
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296107
+        m_Metadata:
+          m_Items: []
+        m_Value: JawForward
+    - rid: 4050772409191498015
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296108
+        m_Metadata:
+          m_Items: []
+        m_Value: JawLeft
+    - rid: 4050772409191498016
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296109
+        m_Metadata:
+          m_Items: []
+        m_Value: JawOpen
+    - rid: 4050772409191498017
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296110
+        m_Metadata:
+          m_Items: []
+        m_Value: JawRight
+    - rid: 4050772409191498018
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296111
+        m_Metadata:
+          m_Items: []
+        m_Value: LeftEyeX
+    - rid: 4050772409191498019
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296112
+        m_Metadata:
+          m_Items: []
+        m_Value: LeftEyeY
+    - rid: 4050772409191498020
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296113
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthClose
+    - rid: 4050772409191498021
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296114
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthDimpleLeft
+    - rid: 4050772409191498022
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296115
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthDimpleRight
+    - rid: 4050772409191498023
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296116
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthFrownLeft
+    - rid: 4050772409191498024
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296117
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthFrownRight
+    - rid: 4050772409191498025
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296118
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthFunnel
+    - rid: 4050772409191498026
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296119
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthLeft
+    - rid: 4050772409191498027
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296120
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthLowerDownLeft
+    - rid: 4050772409191498028
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296121
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthLowerDownRight
+    - rid: 4050772409191498029
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296122
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthPressLeft
+    - rid: 4050772409191498030
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296123
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthPressRight
+    - rid: 4050772409191498031
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296124
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthPucker
+    - rid: 4050772409191498032
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296125
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthRight
+    - rid: 4050772409191498033
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296126
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthRollLower
+    - rid: 4050772409191498034
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296127
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthRollUpper
+    - rid: 4050772409191498035
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296128
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthShrugLower
+    - rid: 4050772409191498036
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296129
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthShrugUpper
+    - rid: 4050772409191498037
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296130
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthSmileLeft
+    - rid: 4050772409191498038
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296131
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthSmileRight
+    - rid: 4050772409191498039
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296132
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthStretchLeft
+    - rid: 4050772409191498040
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296133
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthStretchRight
+    - rid: 4050772409191498041
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296134
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthUpperUpLeft
+    - rid: 4050772409191498042
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296135
+        m_Metadata:
+          m_Items: []
+        m_Value: MouthUpperUpRight
+    - rid: 4050772409191498043
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296136
+        m_Metadata:
+          m_Items: []
+        m_Value: NoseSneerLeft
+    - rid: 4050772409191498044
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296137
+        m_Metadata:
+          m_Items: []
+        m_Value: NoseSneerRight
+    - rid: 4050772409191498045
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296138
+        m_Metadata:
+          m_Items: []
+        m_Value: PositionX
+    - rid: 4050772409191498046
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296139
+        m_Metadata:
+          m_Items: []
+        m_Value: PositionY
+    - rid: 4050772409191498047
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296140
+        m_Metadata:
+          m_Items: []
+        m_Value: PositionZ
+    - rid: 4050772409191498048
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296141
+        m_Metadata:
+          m_Items: []
+        m_Value: RightEyeX
+    - rid: 4050772409191498049
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296142
+        m_Metadata:
+          m_Items: []
+        m_Value: RightEyeY
+    - rid: 4050772409191498050
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296143
+        m_Metadata:
+          m_Items: []
+        m_Value: TongueOut
+    - rid: 4050772409191498051
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296144
+        m_Metadata:
+          m_Items: []
+        m_Value: Head rot.
+    - rid: 4050772409191498052
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296145
+        m_Metadata:
+          m_Items: []
+        m_Value: Hotkey
+    - rid: 4050772409191498053
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296146
+        m_Metadata:
+          m_Items: []
+        m_Value: Left eye
+    - rid: 4050772409191498054
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296147
+        m_Metadata:
+          m_Items: []
+        m_Value: Model default
+    - rid: 4050772409191498055
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296148
+        m_Metadata:
+          m_Items: []
+        m_Value: No matching channels
+    - rid: 4050772409191498056
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296149
+        m_Metadata:
+          m_Items: []
+        m_Value: No tracking
+    - rid: 4050772409191498057
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296150
+        m_Metadata:
+          m_Items: []
+        m_Value: Position
+    - rid: 4050772409191498058
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296151
+        m_Metadata:
+          m_Items: []
+        m_Value: Right eye
+    - rid: 4050772409191498059
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296152
+        m_Metadata:
+          m_Items: []
+        m_Value: Search channels
+    - rid: 4050772409191498060
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296153
+        m_Metadata:
+          m_Items: []
+        m_Value: Tracking
+    - rid: 4050772409191498061
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296154
+        m_Metadata:
+          m_Items: []
+        m_Value: Enter six hex digits, e.g. #2B303B
+    - rid: 4050772409191498062
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296155
+        m_Metadata:
+          m_Items: []
+        m_Value: Swatches
+    - rid: 4050772409191498063
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296156
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Following  '
+    - rid: 4050772409191498064
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296157
+        m_Metadata:
+          m_Items: []
+        m_Value: Frame rate
+    - rid: 4050772409191498065
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296158
+        m_Metadata:
+          m_Items: []
+        m_Value: Loop
+    - rid: 4050772409191498066
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296159
+        m_Metadata:
+          m_Items: []
+        m_Value: Pause
+    - rid: 4050772409191498067
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296160
+        m_Metadata:
+          m_Items: []
+        m_Value: Play
+    - rid: 4050772409191498068
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296161
+        m_Metadata:
+          m_Items: []
+        m_Value: Remove
+    - rid: 4050772409191498069
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296162
+        m_Metadata:
+          m_Items: []
+        m_Value: Stop
+    - rid: 4050772409191498070
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296163
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Invalid axis in animation '
+    - rid: 4050772409191498071
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296164
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Invalid mesh dimensions for '
+    - rid: 4050772409191498072
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296165
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Invalid timing in animation '
+    - rid: 4050772409191498073
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296166
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Invalid vertex index in '
+    - rid: 4050772409191498074
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296167
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Texture encoding '
+    - rid: 4050772409191498075
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296168
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Unsupported INP binding '
+    - rid: 4050772409191498076
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296169
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Unsupported INP driver '
+    - rid: 4050772409191498077
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296170
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Unsupported INP interpolation '
+    - rid: 4050772409191498078
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296171
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Unsupported INP mapping '
+    - rid: 4050772409191498079
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296172
+        m_Metadata:
+          m_Items: []
+        m_Value: Allow camera access in system settings.
+    - rid: 4050772409191498080
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296173
+        m_Metadata:
+          m_Items: []
+        m_Value: Avatar parameter count changed.
+    - rid: 4050772409191498081
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296174
+        m_Metadata:
+          m_Items: []
+        m_Value: Camera already started.
+    - rid: 4050772409191498082
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296175
+        m_Metadata:
+          m_Items: []
+        m_Value: Camera stopped. Check the device and permissions.
+    - rid: 4050772409191498083
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296176
+        m_Metadata:
+          m_Items: []
+        m_Value: Cannot decode image.
+    - rid: 4050772409191498084
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296177
+        m_Metadata:
+          m_Items: []
+        m_Value: Device disconnected. Select a camera again.
+    - rid: 4050772409191498085
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296178
+        m_Metadata:
+          m_Items: []
+        m_Value: Enter the host's LAN IPv4 address.
+    - rid: 4050772409191498086
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296179
+        m_Metadata:
+          m_Items: []
+        m_Value: INP / INX / PNG / JPG
+    - rid: 4050772409191498087
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296180
+        m_Metadata:
+          m_Items: []
+        m_Value: INP deformation size mismatch.
+    - rid: 4050772409191498088
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296181
+        m_Metadata:
+          m_Items: []
+        m_Value: Invalid EXT_SECT.
+    - rid: 4050772409191498089
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296182
+        m_Metadata:
+          m_Items: []
+        m_Value: Invalid INP section size.
+    - rid: 4050772409191498090
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296183
+        m_Metadata:
+          m_Items: []
+        m_Value: Invalid INP texture.
+    - rid: 4050772409191498091
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296184
+        m_Metadata:
+          m_Items: []
+        m_Value: Invalid INP/INX file name.
+    - rid: 4050772409191498092
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296185
+        m_Metadata:
+          m_Items: []
+        m_Value: Invalid INP/INX header.
+    - rid: 4050772409191498093
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296186
+        m_Metadata:
+          m_Items: []
+        m_Value: Invalid model name.
+    - rid: 4050772409191498094
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296187
+        m_Metadata:
+          m_Items: []
+        m_Value: Invalid parameter.
+    - rid: 4050772409191498095
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296188
+        m_Metadata:
+          m_Items: []
+        m_Value: Invalid pose layout.
+    - rid: 4050772409191498096
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296189
+        m_Metadata:
+          m_Items: []
+        m_Value: Invalid pose size.
+    - rid: 4050772409191498097
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296190
+        m_Metadata:
+          m_Items: []
+        m_Value: Invalid room code.
+    - rid: 4050772409191498098
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296191
+        m_Metadata:
+          m_Items: []
+        m_Value: Invalid room packet.
+    - rid: 4050772409191498099
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296192
+        m_Metadata:
+          m_Items: []
+        m_Value: Invalid room port.
+    - rid: 4050772409191498100
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296193
+        m_Metadata:
+          m_Items: []
+        m_Value: Invalid room seat.
+    - rid: 4050772409191498101
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296194
+        m_Metadata:
+          m_Items: []
+        m_Value: Invalid room sender.
+    - rid: 4050772409191498102
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296195
+        m_Metadata:
+          m_Items: []
+        m_Value: Missing TEX_SECT.
+    - rid: 4050772409191498103
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296196
+        m_Metadata:
+          m_Items: []
+        m_Value: Model has no renderable mesh.
+    - rid: 4050772409191498104
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296197
+        m_Metadata:
+          m_Items: []
+        m_Value: No camera found. Check the device and permissions.
+    - rid: 4050772409191498105
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296198
+        m_Metadata:
+          m_Items: []
+        m_Value: No camera modes available. Check the device and permissions.
+    - rid: 4050772409191498106
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296199
+        m_Metadata:
+          m_Items: []
+        m_Value: Room already started.
+    - rid: 4050772409191498107
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296200
+        m_Metadata:
+          m_Items: []
+        m_Value: Room authentication failed. Check the room code and app version.
+    - rid: 4050772409191498108
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296201
+        m_Metadata:
+          m_Items: []
+        m_Value: Room connection closed.
+    - rid: 4050772409191498109
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296202
+        m_Metadata:
+          m_Items: []
+        m_Value: Shared models exceed 256 MiB per member.
+    - rid: 4050772409191498110
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296203
+        m_Metadata:
+          m_Items: []
+        m_Value: Spring length and frequency must be positive.
+    - rid: 4050772409191498111
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296204
+        m_Metadata:
+          m_Items: []
+        m_Value: The selected camera mode is unavailable. Select another mode.
+    - rid: 4050772409191498112
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296205
+        m_Metadata:
+          m_Items: []
+        m_Value: Too many textures.
+    - rid: 4050772409191498113
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296206
+        m_Metadata:
+          m_Items: []
+        m_Value: Unknown animation interpolation.
+    - rid: 4050772409191498114
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296207
+        m_Metadata:
+          m_Items: []
+        m_Value: Use an INP or INX file up to 96 MiB.
+    - rid: 4050772409191498115
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296208
+        m_Metadata:
+          m_Items: []
+        m_Value: Access denied
+    - rid: 4050772409191498116
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296209
+        m_Metadata:
+          m_Items: []
+        m_Value: Cannot open this path
+    - rid: 4050772409191498117
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296210
+        m_Metadata:
+          m_Items: []
+        m_Value: Disks
+    - rid: 4050772409191498118
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296211
+        m_Metadata:
+          m_Items: []
+        m_Value: ' items'
+    - rid: 4050772409191498119
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296212
+        m_Metadata:
+          m_Items: []
+        m_Value: "Loading\u2026"
+    - rid: 4050772409191498120
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296213
+        m_Metadata:
+          m_Items: []
+        m_Value: No matching files
+    - rid: 4050772409191498121
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296214
+        m_Metadata:
+          m_Items: []
+        m_Value: Open
+    - rid: 4050772409191498122
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296215
+        m_Metadata:
+          m_Items: []
+        m_Value: Path
+    - rid: 4050772409191498123
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296216
+        m_Metadata:
+          m_Items: []
+        m_Value: Unsupported file type
+    - rid: 4050772409191498124
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296217
+        m_Metadata:
+          m_Items: []
+        m_Value: Model file not found
+    - rid: 4050772409191498125
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296218
+        m_Metadata:
+          m_Items: []
+        m_Value: Add audio
+    - rid: 4050772409191498126
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296219
+        m_Metadata:
+          m_Items: []
+        m_Value: Add model or image
+    - rid: 4050772409191498127
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296220
+        m_Metadata:
+          m_Items: []
+        m_Value: Add video
+    - rid: 4050772409191498128
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296221
+        m_Metadata:
+          m_Items: []
+        m_Value: Animation
+    - rid: 4050772409191498129
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296222
+        m_Metadata:
+          m_Items: []
+        m_Value: Audio sources
+    - rid: 4050772409191498130
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296223
+        m_Metadata:
+          m_Items: []
+        m_Value: Blend shapes
+    - rid: 4050772409191498131
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296224
+        m_Metadata:
+          m_Items: []
+        m_Value: Choose media
+    - rid: 4050772409191498132
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296225
+        m_Metadata:
+          m_Items: []
+        m_Value: Display
+    - rid: 4050772409191498133
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296226
+        m_Metadata:
+          m_Items: []
+        m_Value: Ensemble
+    - rid: 4050772409191498134
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296227
+        m_Metadata:
+          m_Items: []
+        m_Value: Hide UI  F10
+    - rid: 4050772409191498135
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296228
+        m_Metadata:
+          m_Items: []
+        m_Value: Language
+    - rid: 4050772409191498136
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296229
+        m_Metadata:
+          m_Items: []
+        m_Value: Model library
+    - rid: 4050772409191498137
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296230
+        m_Metadata:
+          m_Items: []
+        m_Value: Models & layers
+    - rid: 4050772409191498138
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296231
+        m_Metadata:
+          m_Items: []
+        m_Value: No model open
+    - rid: 4050772409191498139
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296232
+        m_Metadata:
+          m_Items: []
+        m_Value: Open model
+    - rid: 4050772409191498140
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296233
+        m_Metadata:
+          m_Items: []
+        m_Value: Parameters
+    - rid: 4050772409191498141
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296234
+        m_Metadata:
+          m_Items: []
+        m_Value: Remove item
+    - rid: 4050772409191498142
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296235
+        m_Metadata:
+          m_Items: []
+        m_Value: Double-click to show the menu
+    - rid: 4050772409191498143
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296236
+        m_Metadata:
+          m_Items: []
+        m_Value: Stage background
+    - rid: 4050772409191498144
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296237
+        m_Metadata:
+          m_Items: []
+        m_Value: Tracking
+    - rid: 4050772409191498145
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296238
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Network error '
+    - rid: 4050772409191498146
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296239
+        m_Metadata:
+          m_Items: []
+        m_Value: Local port unavailable. Choose another port.
+    - rid: 4050772409191498147
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296240
+        m_Metadata:
+          m_Items: []
+        m_Value: Device refused the connection. Check the port.
+    - rid: 4050772409191498148
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296241
+        m_Metadata:
+          m_Items: []
+        m_Value: Device unreachable. Check the network.
+    - rid: 4050772409191498149
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296242
+        m_Metadata:
+          m_Items: []
+        m_Value: Add model or image    Ctrl + O
+    - rid: 4050772409191498150
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296243
+        m_Metadata:
+          m_Items: []
+        m_Value: Appearance
+    - rid: 4050772409191498151
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296244
+        m_Metadata:
+          m_Items: []
+        m_Value: Apply
+    - rid: 4050772409191498152
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296245
+        m_Metadata:
+          m_Items: []
+        m_Value: Available in the desktop app
+    - rid: 4050772409191498153
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296246
+        m_Metadata:
+          m_Items: []
+        m_Value: Back
+    - rid: 4050772409191498154
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296247
+        m_Metadata:
+          m_Items: []
+        m_Value: Brightness
+    - rid: 4050772409191498155
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296248
+        m_Metadata:
+          m_Items: []
+        m_Value: Detach
+    - rid: 4050772409191498156
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296249
+        m_Metadata:
+          m_Items: []
+        m_Value: Embedded clips
+    - rid: 4050772409191498157
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296250
+        m_Metadata:
+          m_Items: []
+        m_Value: Fit
+    - rid: 4050772409191498158
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296251
+        m_Metadata:
+          m_Items: []
+        m_Value: Forward
+    - rid: 4050772409191498159
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296252
+        m_Metadata:
+          m_Items: []
+        m_Value: Full screen
+    - rid: 4050772409191498160
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296253
+        m_Metadata:
+          m_Items: []
+        m_Value: Hide UI    F10
+    - rid: 4050772409191498161
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296254
+        m_Metadata:
+          m_Items: []
+        m_Value: Invalid window size
+    - rid: 4050772409191498162
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296255
+        m_Metadata:
+          m_Items: []
+        m_Value: Layer order
+    - rid: 4050772409191498163
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296256
+        m_Metadata:
+          m_Items: []
+        m_Value: Mirror
+    - rid: 4050772409191498164
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296257
+        m_Metadata:
+          m_Items: []
+        m_Value: No clips
+    - rid: 4050772409191498165
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296258
+        m_Metadata:
+          m_Items: []
+        m_Value: Opacity
+    - rid: 4050772409191498166
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296259
+        m_Metadata:
+          m_Items: []
+        m_Value: ' parts'
+    - rid: 4050772409191498167
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296260
+        m_Metadata:
+          m_Items: []
+        m_Value: Pause clock
+    - rid: 4050772409191498168
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296261
+        m_Metadata:
+          m_Items: []
+        m_Value: Physics
+    - rid: 4050772409191498169
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296262
+        m_Metadata:
+          m_Items: []
+        m_Value: Restart
+    - rid: 4050772409191498170
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296263
+        m_Metadata:
+          m_Items: []
+        m_Value: Seconds
+    - rid: 4050772409191498171
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296264
+        m_Metadata:
+          m_Items: []
+        m_Value: Select an animated model
+    - rid: 4050772409191498172
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296265
+        m_Metadata:
+          m_Items: []
+        m_Value: Speed
+    - rid: 4050772409191498173
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296266
+        m_Metadata:
+          m_Items: []
+        m_Value: Window size
+    - rid: 4050772409191498174
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296267
+        m_Metadata:
+          m_Items: []
+        m_Value: Windowed
+    - rid: 4050772409191498175
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296268
+        m_Metadata:
+          m_Items: []
+        m_Value: Automatic
+    - rid: 4050772409191498176
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296269
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Damping '
+    - rid: 4050772409191498177
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296270
+        m_Metadata:
+          m_Items: []
+        m_Value: " \xB7 Physics"
+    - rid: 4050772409191498178
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296271
+        m_Metadata:
+          m_Items: []
+        m_Value: Find channel
+    - rid: 4050772409191498179
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296272
+        m_Metadata:
+          m_Items: []
+        m_Value: Find parameter
+    - rid: 4050772409191498180
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296273
+        m_Metadata:
+          m_Items: []
+        m_Value: Hold default
+    - rid: 4050772409191498181
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296274
+        m_Metadata:
+          m_Items: []
+        m_Value: Input range
+    - rid: 4050772409191498182
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296275
+        m_Metadata:
+          m_Items: []
+        m_Value: Use distinct, numeric input limits
+    - rid: 4050772409191498183
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296276
+        m_Metadata:
+          m_Items: []
+        m_Value: Inverted
+    - rid: 4050772409191498184
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296277
+        m_Metadata:
+          m_Items: []
+        m_Value: Input endpoints map linearly to the outputs below. Values outside the input range stop at the nearest endpoint.
+    - rid: 4050772409191498185
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296278
+        m_Metadata:
+          m_Items: []
+        m_Value: No matching parameters
+    - rid: 4050772409191498186
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296279
+        m_Metadata:
+          m_Items: []
+        m_Value: Normal
+    - rid: 4050772409191498187
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296280
+        m_Metadata:
+          m_Items: []
+        m_Value: Output range
+    - rid: 4050772409191498188
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296281
+        m_Metadata:
+          m_Items: []
+        m_Value: Parameter settings
+    - rid: 4050772409191498189
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296282
+        m_Metadata:
+          m_Items: []
+        m_Value: Reset mapping range
+    - rid: 4050772409191498190
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296283
+        m_Metadata:
+          m_Items: []
+        m_Value: Reset mappings
+    - rid: 4050772409191498191
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296284
+        m_Metadata:
+          m_Items: []
+        m_Value: Select a rigged model
+    - rid: 4050772409191498192
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296285
+        m_Metadata:
+          m_Items: []
+        m_Value: Tracking source
+    - rid: 4050772409191498193
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296286
+        m_Metadata:
+          m_Items: []
+        m_Value: Available addresses
+    - rid: 4050772409191498194
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296287
+        m_Metadata:
+          m_Items: []
+        m_Value: '   Unavailable'
+    - rid: 4050772409191498195
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296288
+        m_Metadata:
+          m_Items: []
+        m_Value: Check the IP, port and room code
+    - rid: 4050772409191498196
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296289
+        m_Metadata:
+          m_Items: []
+        m_Value: "Connecting\u2026"
+    - rid: 4050772409191498197
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296290
+        m_Metadata:
+          m_Items: []
+        m_Value: Copied
+    - rid: 4050772409191498198
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296291
+        m_Metadata:
+          m_Items: []
+        m_Value: Create room
+    - rid: 4050772409191498199
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296292
+        m_Metadata:
+          m_Items: []
+        m_Value: End session
+    - rid: 4050772409191498200
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296293
+        m_Metadata:
+          m_Items: []
+        m_Value: Host
+    - rid: 4050772409191498201
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296294
+        m_Metadata:
+          m_Items: []
+        m_Value: Host IPv4
+    - rid: 4050772409191498202
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296295
+        m_Metadata:
+          m_Items: []
+        m_Value: Join
+    - rid: 4050772409191498203
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296296
+        m_Metadata:
+          m_Items: []
+        m_Value: Join room
+    - rid: 4050772409191498204
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296297
+        m_Metadata:
+          m_Items: []
+        m_Value: Leave room
+    - rid: 4050772409191498205
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296298
+        m_Metadata:
+          m_Items: []
+        m_Value: '   Loading'
+    - rid: 4050772409191498206
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296299
+        m_Metadata:
+          m_Items: []
+        m_Value: On stage
+    - rid: 4050772409191498207
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296300
+        m_Metadata:
+          m_Items: []
+        m_Value: Only connect on a trusted LAN.
+    - rid: 4050772409191498208
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296301
+        m_Metadata:
+          m_Items: []
+        m_Value: Paste room code
+    - rid: 4050772409191498209
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296302
+        m_Metadata:
+          m_Items: []
+        m_Value: Port
+    - rid: 4050772409191498210
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296303
+        m_Metadata:
+          m_Items: []
+        m_Value: This actor is controlled by a room member
+    - rid: 4050772409191498211
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296304
+        m_Metadata:
+          m_Items: []
+        m_Value: Room code
+    - rid: 4050772409191498212
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296305
+        m_Metadata:
+          m_Items: []
+        m_Value: Share up to 8 avatars per member
+    - rid: 4050772409191498213
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296306
+        m_Metadata:
+          m_Items: []
+        m_Value: Shared avatars
+    - rid: 4050772409191498214
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296307
+        m_Metadata:
+          m_Items: []
+        m_Value: Unable to load guest avatar
+    - rid: 4050772409191498215
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296308
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Cannot start transparent output  '
+    - rid: 4050772409191498216
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296309
+        m_Metadata:
+          m_Items: []
+        m_Value: Independent capture unavailable
+    - rid: 4050772409191498217
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296310
+        m_Metadata:
+          m_Items: []
+        m_Value: Detached
+    - rid: 4050772409191498218
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296311
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Loading  '
+    - rid: 4050772409191498219
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296312
+        m_Metadata:
+          m_Items: []
+        m_Value: Hide the actor or leave the room before removing
+    - rid: 4050772409191498220
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296313
+        m_Metadata:
+          m_Items: []
+        m_Value: Connected, no face detected
+    - rid: 4050772409191498221
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296314
+        m_Metadata:
+          m_Items: []
+        m_Value: Enter an IPv4 or IPv6 address
+    - rid: 4050772409191498222
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296315
+        m_Metadata:
+          m_Items: []
+        m_Value: MediaPipe unavailable
+    - rid: 4050772409191498223
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296316
+        m_Metadata:
+          m_Items: []
+        m_Value: No data. Check the address and ports.
+    - rid: 4050772409191498224
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296317
+        m_Metadata:
+          m_Items: []
+        m_Value: No frames. Check camera access.
+    - rid: 4050772409191498225
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296318
+        m_Metadata:
+          m_Items: []
+        m_Value: Tracked
+    - rid: 4050772409191498226
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296319
+        m_Metadata:
+          m_Items: []
+        m_Value: Tracking
+    - rid: 4050772409191498227
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296320
+        m_Metadata:
+          m_Items: []
+        m_Value: Use ports from 1 to 65535
+    - rid: 4050772409191498228
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296321
+        m_Metadata:
+          m_Items: []
+        m_Value: Waiting for face tracking
+    - rid: 4050772409191498229
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296322
+        m_Metadata:
+          m_Items: []
+        m_Value: Waiting for camera frames
+    - rid: 4050772409191498230
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296323
+        m_Metadata:
+          m_Items: []
+        m_Value: Waiting for device data
+    - rid: 4050772409191498231
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296324
+        m_Metadata:
+          m_Items: []
+        m_Value: Waiting for signal
+    - rid: 4050772409191498232
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296325
+        m_Metadata:
+          m_Items: []
+        m_Value: App port
+    - rid: 4050772409191498233
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296326
+        m_Metadata:
+          m_Items: []
+        m_Value: Calibrate
+    - rid: 4050772409191498234
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296327
+        m_Metadata:
+          m_Items: []
+        m_Value: Camera
+    - rid: 4050772409191498235
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296328
+        m_Metadata:
+          m_Items: []
+        m_Value: Channels
+    - rid: 4050772409191498236
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296329
+        m_Metadata:
+          m_Items: []
+        m_Value: Connect
+    - rid: 4050772409191498237
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296330
+        m_Metadata:
+          m_Items: []
+        m_Value: Default camera
+    - rid: 4050772409191498238
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296331
+        m_Metadata:
+          m_Items: []
+        m_Value: Disconnect
+    - rid: 4050772409191498239
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296332
+        m_Metadata:
+          m_Items: []
+        m_Value: Disconnected
+    - rid: 4050772409191498240
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296333
+        m_Metadata:
+          m_Items: []
+        m_Value: Encoding
+    - rid: 4050772409191498241
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296334
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Frames    '
+    - rid: 4050772409191498242
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296335
+        m_Metadata:
+          m_Items: []
+        m_Value: '    Invalid  '
+    - rid: 4050772409191498243
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296336
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Local    '
+    - rid: 4050772409191498244
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296337
+        m_Metadata:
+          m_Items: []
+        m_Value: Local port
+    - rid: 4050772409191498245
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296338
+        m_Metadata:
+          m_Items: []
+        m_Value: Nijirank uses Google MediaPipe for face tracking. Google collects performance and usage statistics. MediaPipe does not support tongue tracking.
+    - rid: 4050772409191498246
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296339
+        m_Metadata:
+          m_Items: []
+        m_Value: Pitch
+    - rid: 4050772409191498247
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296340
+        m_Metadata:
+          m_Items: []
+        m_Value: "Reading camera\u2026"
+    - rid: 4050772409191498248
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296341
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Received  '
+    - rid: 4050772409191498249
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296342
+        m_Metadata:
+          m_Items: []
+        m_Value: Reset
+    - rid: 4050772409191498250
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296343
+        m_Metadata:
+          m_Items: []
+        m_Value: Resolution
+    - rid: 4050772409191498251
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296344
+        m_Metadata:
+          m_Items: []
+        m_Value: Roll
+    - rid: 4050772409191498252
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296345
+        m_Metadata:
+          m_Items: []
+        m_Value: Start camera
+    - rid: 4050772409191498253
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296346
+        m_Metadata:
+          m_Items: []
+        m_Value: Stop camera
+    - rid: 4050772409191498254
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296347
+        m_Metadata:
+          m_Items: []
+        m_Value: Unavailable
+    - rid: 4050772409191498255
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296348
+        m_Metadata:
+          m_Items: []
+        m_Value: VTube Studio App address
+    - rid: 4050772409191498256
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 363838296349
+        m_Metadata:
+          m_Items: []
+        m_Value: Yaw
+    - rid: 4050772409331483309
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5980402221056
+        m_Metadata:
+          m_Items: []
+        m_Value: System search
+    - rid: 4050772409331483310
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5980402221057
+        m_Metadata:
+          m_Items: []
+        m_Value: Register
+    - rid: 4050772409331483312
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5980402221059
+        m_Metadata:
+          m_Items: []
+        m_Value: Unregister

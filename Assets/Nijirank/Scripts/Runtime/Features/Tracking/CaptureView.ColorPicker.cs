@@ -72,7 +72,7 @@ namespace Nijirank.Features.Tracking
             }
 
             AddOutputHint();
-            Heading(L("常用颜色", "Swatches"));
+            Heading(L("colorpicker.Swatches"));
             float swatch = (width - 6 * (colors.Length - 1)) / colors.Length;
             y = Row(36);
             for (int i = 0; i < colors.Length; i++)
@@ -116,7 +116,7 @@ namespace Nijirank.Features.Tracking
                 else
                 {
                     hex.SetTextWithoutNotify("#" + ColorUtility.ToHtmlStringRGB(preview.color));
-                    Toast(L("请输入六位颜色值，例如 #2B303B", "Enter six hex digits, e.g. #2B303B"));
+                    Toast(L("colorpicker.InvalidHex"));
                 }
             });
             palette.Changed = ApplyColor;

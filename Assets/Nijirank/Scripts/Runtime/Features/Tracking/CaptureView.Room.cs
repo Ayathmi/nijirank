@@ -32,7 +32,7 @@ namespace Nijirank.Features.Tracking
 
         void RemoteNotice(RectTransform parent)
         {
-            var note = Label(parent, L("该角色的动作由房间成员控制", "This actor is controlled by a room member"),
+            var note = Label(parent, L("room.RemoteActor"),
                 0, 0, 0, 0, 14, Muted, false, Center);
             Stretch(note.rectTransform, 12, 0, 12);
         }
@@ -42,11 +42,11 @@ namespace Nijirank.Features.Tracking
             StartRows(body);
             if (_room != null)
             {
-                Heading(_connected ? L("正在演出", "On stage") + "    " + _headcount + " / " + PerformanceRoom.MaxMembers
-                    : L("连接中…", "Connecting…"));
+                Heading(_connected ? L("room.OnStage") + "    " + _headcount + " / " + PerformanceRoom.MaxMembers
+                    : L("room.Connecting"));
                 if (_hosting)
                 {
-                    Heading(L("房间码", "Room code"));
+                    Heading(L("room.RoomCode"));
                     RoomText(_hostCode);
                     var shown = new HashSet<string>();
                     foreach (var adapter in NetworkInterface.GetAllNetworkInterfaces())
@@ -57,37 +57,37 @@ namespace Nijirank.Features.Tracking
                             if (!PerformanceRoom.Local(unicast.Address)) continue;
                             string ip = unicast.Address.ToString();
                             if (!shown.Add(ip)) continue;
-                            if (shown.Count == 1) Heading(L("可用地址", "Available addresses"));
+                            if (shown.Count == 1) Heading(L("room.AvailableAddresses"));
                             RoomText(ip);
                         }
                     }
                 }
                 else RoomText(_hostAddress);
-                Heading(L("端口", "Port") + "    " + _roomPort);
+                Heading(L("room.Port") + "    " + _roomPort);
                 ShareRows();
                 foreach (var guest in _guests.Values)
                 {
                     if (guest.Layer == null)
-                        Heading(guest.Name + (guest.Failed ? L("   加载失败", "   Unavailable") : L("   加载中", "   Loading")));
+                        Heading(guest.Name + (guest.Failed ? L("room.AvatarUnavailable") : L("room.LoadingAvatar")));
                     else Choice((guest.Layer.Model.Name, () => SelectLayer(Layers.IndexOf(guest.Layer)), guest.Layer == Selection));
                 }
                 Choice((Title(Page.Display), () => Switch(Page.Display), false));
-                Choice((_hosting ? L("结束演出", "End session") : L("离开房间", "Leave room"), () => LeaveRoom(true), false));
+                Choice((_hosting ? L("room.EndSession") : L("room.LeaveRoom"), () => LeaveRoom(true), false));
                 return;
             }
 
-            Choice((L("主持", "Host"), () => { _hosting = true; Redraw(); }, _hosting),
-                   (L("加入", "Join"), () => { _hosting = false; Redraw(); }, !_hosting));
+            Choice((L("room.Host"), () => { _hosting = true; Redraw(); }, _hosting),
+                   (L("room.Join"), () => { _hosting = false; Redraw(); }, !_hosting));
             if (!_hosting)
             {
-                Heading(L("主持人 IPv4 地址", "Host IPv4"));
+                Heading(L("room.HostIPv4"));
                 var address = Field(_rows, "Host IP", _hostAddress, "192.168.1.10", 0, Row(42), RowWidth, true);
                 address.onValueChanged.AddListener(s => _hostAddress = s);
             }
-            Heading(L("端口", "Port"));
+            Heading(L("room.Port"));
             var port = Field(_rows, "Room port", _roomPort, "38507", 0, Row(42), RowWidth, false);
             port.onValueChanged.AddListener(s => _roomPort = s);
-            Heading(L("房间码", "Room code"));
+            Heading(L("room.RoomCode"));
             if (_hosting)
             {
                 _hostCode ??= PerformanceRoom.NewCode();
@@ -95,16 +95,16 @@ namespace Nijirank.Features.Tracking
             }
             else
             {
-                var code = Field(_rows, "Room code", "", L("粘贴房间码", "Paste room code"), 0, Row(42), RowWidth, false);
+                var code = Field(_rows, "Room code", "", L("room.PasteRoomCode"), 0, Row(42), RowWidth, false);
                 code.characterLimit = RoomTls.CodeLength;
                 code.onValidateInput = (_, _, c) => c is >= '0' and <= '9' or >= 'a' and <= 'z' or >= 'A' and <= 'Z' or '-' or '_' ? c : (char)0;
                 code.text = _roomCode;
                 code.onValueChanged.AddListener(s => _roomCode = s);
             }
             ShareRows();
-            Label(_rows, L("请只在可信局域网中进行联动", "Only connect on a trusted LAN."),
+            Label(_rows, L("room.OnlyConnectOnATrustedLAN"),
                 2, Row(36), RowWidth-4, 36, 13, Muted);
-            Choice((_hosting ? L("创建房间", "Create room") : L("加入房间", "Join room"), EnterRoom, true));
+            Choice((_hosting ? L("room.CreateRoom") : L("room.JoinRoom"), EnterRoom, true));
         }
 
         void RoomText(string value, bool refresh = false)
@@ -118,7 +118,7 @@ namespace Nijirank.Features.Tracking
             copy = (RectTransform)ActionButton(_rows, "Copy", x, y, 36, 36, () =>
             {
                 GUIUtility.systemCopyBuffer = value;
-                Bubble(copy, L("已复制", "Copied"));
+                Bubble(copy, L("room.Copied"));
             }, icon: "roomCopy").transform;
             if (refresh)
                 ActionButton(_rows, "New code", RowWidth-36, y, 36, 36,
@@ -127,7 +127,7 @@ namespace Nijirank.Features.Tracking
 
         void ShareRows()
         {
-            Heading(L("共享角色", "Shared avatars"));
+            Heading(L("room.SharedAvatars"));
             bool any = false;
             foreach (var layer in Layers)
             {
@@ -152,7 +152,7 @@ namespace Nijirank.Features.Tracking
                 while (_shares.ContainsValue(slot)) slot++;
                 if (slot >= PerformanceRoom.MaxActorsPerMember)
                 {
-                    Toast(L("每人最多共享 8 个角色", "Share up to 8 avatars per member"));
+                    Toast(L("room.ShareUpTo8AvatarsPerMember"));
                     Redraw();
                     return;
                 }
@@ -172,7 +172,7 @@ namespace Nijirank.Features.Tracking
             if (!int.TryParse(_roomPort, out int port) || port < 1 || port > 65535 ||
                 (!_hosting && (string.IsNullOrEmpty(_hostAddress) || !RoomTls.Valid(_roomCode))))
             {
-                Toast(L("请核对地址、端口和房间码", "Check the IP, port and room code"));
+                Toast(L("room.CheckTheIPPortAndRoomCode"));
                 return;
             }
             _room = new PerformanceRoom();
@@ -242,7 +242,7 @@ namespace Nijirank.Features.Tracking
             catch (Exception)
             {
                 guest.Failed = true;
-                Toast(L("无法载入远端角色", "Unable to load guest avatar"));
+                Toast(L("room.UnableToLoadGuestAvatar"));
             }
             finally
             {

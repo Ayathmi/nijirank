@@ -83,7 +83,7 @@ namespace Nijirank.Features.Tracking
             var field = pathBox.gameObject.AddComponent<InputField>();
             field.targetGraphic = pathBox;
             field.textComponent = Label(pathBox.transform, "", 0, 0, 0, 0, 14);
-            field.placeholder = Label(pathBox.transform, L("路径", "Path"), 0, 0, 0, 0, 14, Muted);
+            field.placeholder = Label(pathBox.transform, L("files.Path"), 0, 0, 0, 0, 14, Muted);
             Stretch(field.textComponent.rectTransform, 8, 0, 8);
             Stretch(field.placeholder.rectTransform, 8, 0, 8);
             field.customCaretColor = true;
@@ -151,9 +151,9 @@ namespace Nijirank.Features.Tracking
                 () => Browse(Directory.GetParent(current)?.FullName).Forget(), icon: "back");
             up.interactable = false;
             ActionButton(body, "Home", 37, 0, 32, 34, () => Browse(home).Forget(), icon: "home");
-            ActionButton(body, "Drives", 74, 0, 50, 34, () => Browse(null).Forget(), L("磁盘", "Disks"), size: 13);
+            ActionButton(body, "Drives", 74, 0, 50, 34, () => Browse(null).Forget(), L("files.Disks"), size: 13);
             var open = ActionButton(body, "Open path", -52, 0, 52, 34, () => Submit(field.text),
-                L("打开", "Open"), fill: Accent, size: 14);
+                L("files.Open"), fill: Accent, size: 14);
             var buttonRect = (RectTransform)open.transform;
             buttonRect.anchorMin = buttonRect.anchorMax = Vector2.one;
             field.onSubmit.AddListener(value => { if (_window.Focused) Submit(value); });
@@ -198,7 +198,7 @@ namespace Nijirank.Features.Tracking
             async UniTask Browse(string path, bool typed = false)
             {
                 int request = ++generation;
-                status.text = L("读取中…", "Loading…");
+                status.text = L("files.Loading");
                 status.color = C(Muted);
                 try
                 {
@@ -209,7 +209,7 @@ namespace Nijirank.Features.Tracking
                     if (result == null)
                     {
                         if (FileAllowed(path, extensions)) SelectPath(path);
-                        else Error(L("不支持此文件类型", "Unsupported file type"));
+                        else Error(L("files.UnsupportedFileType"));
                         return;
                     }
                     current = path;
@@ -221,14 +221,14 @@ namespace Nijirank.Features.Tracking
                     content.anchoredPosition = Vector2.zero;
                     first = -1;
                     DrawRows();
-                    status.text = entries.Count == 0 ? L("无匹配文件", "No matching files")
-                        : entries.Count + L(" 项", " items");
+                    status.text = entries.Count == 0 ? L("files.NoMatchingFiles")
+                        : entries.Count + L("files.Items");
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
                 {
                     if (body && request == generation)
-                        Error(ex is UnauthorizedAccessException ? L("无权读取该目录", "Access denied")
-                            : L("无法打开路径，请检查后重试", "Cannot open this path"));
+                        Error(ex is UnauthorizedAccessException ? L("files.AccessDenied")
+                            : L("files.CannotOpenThisPath"));
                 }
             }
 

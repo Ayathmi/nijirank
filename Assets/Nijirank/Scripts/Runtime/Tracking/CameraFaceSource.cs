@@ -47,7 +47,7 @@ namespace Nijirank.Tracking
             if (!Application.HasUserAuthorization(UserAuthorization.WebCam))
                 await Application.RequestUserAuthorization(UserAuthorization.WebCam).WithCancellation(token);
             if (!Application.HasUserAuthorization(UserAuthorization.WebCam))
-                throw new InvalidOperationException("请在系统设置中允许访问摄像头");
+                throw new InvalidOperationException("Allow camera access in system settings.");
 #else
             await UniTask.CompletedTask;
 #endif
@@ -56,7 +56,7 @@ namespace Nijirank.Tracking
 
         public async UniTask ConnectAsync(CancellationToken cancellationToken)
         {
-            if (_worker != null) throw new InvalidOperationException("摄像头已启动");
+            if (_worker != null) throw new InvalidOperationException("Camera already started.");
             await Authorize(cancellationToken);
             if (_disposed) return;
             string path = ModelPath;
@@ -71,7 +71,7 @@ namespace Nijirank.Tracking
                 SelectedDevice = SelectDevice(_device);
                 var modes = Modes(SelectedDevice.Id);
                 int index = string.IsNullOrEmpty(_mode) ? 0 : Array.FindIndex(modes, m => m.Key == _mode);
-                if (index < 0) throw new InvalidOperationException("摄像头无法使用所选模式，请重新选择");
+                if (index < 0) throw new InvalidOperationException("The selected camera mode is unavailable. Select another mode.");
                 SelectedMode = modes[index];
                 if (_disposed) return;
                 using var camera = new CameraCapture(SelectedDevice.Id, SelectedMode);

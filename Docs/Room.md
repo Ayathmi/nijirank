@@ -25,4 +25,4 @@
 
 传输加密保护各成员到主持人之间的链路。主持人和其他获准成员可以读取已共享的模型。Nijirank 的内存缓存策略无法限制对方另行保存已收到的数据。
 
-仓库提供 Bouncy Castle 的 .NET Standard 2.0 程序集及其 [MIT 许可](../Assets/Nijirank/Plugins/BouncyCastle/LICENSE.md)。其中修改版 Bzip2 库适用 [Apache 2.0 许可](../Assets/Nijirank/Plugins/BouncyCastle/Apache-2.0.txt)。
+仓库提供 Bouncy Castle 的 .NET Standard 2.0 程序集及其 [MIT 许可](../Assets/Plugins/BouncyCastle/LICENSE.md)。其中修改版 Bzip2 库适用 [Apache 2.0 许可](../Assets/Plugins/BouncyCastle/Apache-2.0.txt)。

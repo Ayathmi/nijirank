@@ -125,6 +125,8 @@ namespace Nijirank.Features.Tracking
 
         protected override void OnClosed()
         {
+            Unity.Localization.LocalizationSettings.SelectedLocaleChanged -= OnLanguageChanged;
+            _cli?.Dispose();
             DisposeStage();
             foreach (var sprite in _sprites.Values) Destroy(sprite);
             Destroy(_font);

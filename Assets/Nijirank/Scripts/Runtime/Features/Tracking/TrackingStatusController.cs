@@ -38,7 +38,7 @@ namespace Nijirank.Features.Tracking
             return UniTask.CompletedTask;
         }
 
-        protected override void Render() => View.Present(Model.Tracked ? "已追踪" : "等待面捕");
+        protected override void Render() => View.Present(UiStrings.Get(Model.Tracked ? "state.Tracked" : "state.Waiting"));
         protected override void OnUnbind() => View.CloseRequested -= Close;
 
         void Close()

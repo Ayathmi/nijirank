@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19401, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Nijirank
+  m_EditorClassIdentifier: UnityEditor.LocalizationRuntimeModule.dll::Unity.Localization.Editor.ResourceTableCollection
+  m_SharedData: {fileID: 11400000, guid: caec210eefa628245a713c20276409e8, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: 7043feebb7af84c408a409da896529b4, type: 2}
+  - {fileID: 11400000, guid: ed668ed1dafe3114988e037d5725efa7, type: 2}
+  - {fileID: 11400000, guid: 6038f63f47e9a7145adde0f7f190f0e1, type: 2}
+  - {fileID: 11400000, guid: 62dc40b32ce95ff429662d24ccebe779, type: 2}
+  - {fileID: 11400000, guid: 36f305e1737a2084f862ae77415ab7ea, type: 2}
+  m_ProviderId: Unity.Localization.Providers.ReferencedAssetProvider
+  m_Extensions: []
+  references:
+    version: 2
+    RefIds: []

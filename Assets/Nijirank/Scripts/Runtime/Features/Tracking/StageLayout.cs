@@ -35,8 +35,8 @@ namespace Nijirank.Features.Tracking
         public static StageLayout Read()
         {
             var layout = new StageLayout();
-            if (!PlayerPrefs.HasKey(Key)) return layout;
-            string json = PlayerPrefs.GetString(Key);
+            if (!CliPreferences.HasKey(Key)) return layout;
+            string json = CliPreferences.GetString(Key);
             JsonUtility.FromJsonOverwrite(json, layout);
             if (!json.Contains("\"language\"") && layout.english) layout.language = 1;
             if (!json.Contains("\"library\""))
@@ -136,10 +136,22 @@ namespace Nijirank.Features.Tracking
             model.Playing = playing;
             model.Loop = loop;
             model.ClipIndex = clip >= 0 && clip < model.Clips.Count ? clip : -1;
+            if (Model != null)
+            {
+                model.PhysicsPaused = Model.PhysicsPaused;
+                model.TimeSeconds = Model.TimeSeconds;
+                if (Model.ClipIndex >= 0)
+                {
+                    string name = Model.Clips[Model.ClipIndex].Name;
+                    model.ClipIndex = model.Clips.FindIndex(c => c.Name == name);
+                    if (model.ClipIndex >= 0)
+                        model.ClipTime = Mathf.Min(Model.ClipTime, model.Clips[model.ClipIndex].Duration);
+                }
+            }
             model.ClipPlaying = model.ClipIndex >= 0 && playClip;
             foreach (var m in mappings)
             {
-                var axis = model.Axes.Find(a => a.Slot == m.slot && a.Name == m.name);
+                var axis = ResolveMapping(model, m);
                 if (axis == null || axis.Physical) continue;
                 axis.Manual = Mathf.Clamp(m.value, axis.Min, axis.Max);
                 axis.Override = m.manual;
@@ -155,6 +167,21 @@ namespace Nijirank.Features.Tracking
                 axis.Damping = m.damping;
             }
             Model = model;
+        }
+
+        ModelAxis ResolveMapping(PuppetModel model, Mapping mapping)
+        {
+            if (Model == null)
+                return model.Axes.Find(a => a.Slot == mapping.slot && a.Name == mapping.name);
+            // Re-exporting can reorder slots. Prefer a stable parameter UUID and X/Y component.
+            var old = Model.Axes.Find(a => a.Slot == mapping.slot);
+            if (old == null) return null;
+            var axis = model.Axes.Find(a => a.ParameterId == old.ParameterId && (a.Slot & 1) == (old.Slot & 1));
+            if (axis != null) return axis;
+            // If a new export regenerated IDs, only transfer unambiguous names.
+            if (Model.Axes.Exists(a => a != old && a.Name == old.Name)) return null;
+            axis = model.Axes.Find(a => a.Name == old.Name);
+            return model.Axes.Exists(a => a != axis && a.Name == old.Name) ? null : axis;
         }
     }
 }

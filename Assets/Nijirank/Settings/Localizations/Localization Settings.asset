@@ -17,6 +17,7 @@ MonoBehaviour:
   - rid: 4156184305141547301
   - rid: 4156184305141547302
   - rid: 4156184305141547303
+  - rid: 4050772409191497965
   m_ProjectLocaleCode: zh-CN
   m_ResourceDatabase:
     rid: 4156184305141547297
@@ -25,12 +26,19 @@ MonoBehaviour:
   - rid: 4156184305141547299
   m_PreferredLoading: 0
   m_SmartStringsSettings: {fileID: 0}
-  m_PreloadBehavior: 1
+  m_PreloadBehavior: 3
   m_PreloadTables: []
   m_DeferInitialization: 0
   references:
     version: 2
     RefIds:
+    - rid: 4050772409191497965
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: ko-KR
+        m_LocaleName: "\uD55C\uAD6D\uC5B4"
+        m_FallbackCode:
+        m_Enabled: 1
     - rid: 4156184305141547297
       type: {class: ResourceDatabase, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
@@ -50,32 +58,62 @@ MonoBehaviour:
       type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_Code: en-US
-        m_LocaleName: English (United States)
-        m_FallbackCode: 
+        m_LocaleName: English
+        m_FallbackCode:
         m_Enabled: 1
     - rid: 4156184305141547301
       type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_Code: ja-JP
-        m_LocaleName: Japanese (Japan)
-        m_FallbackCode: 
+        m_LocaleName: "\u65E5\u672C\u8A9E"
+        m_FallbackCode:
         m_Enabled: 1
     - rid: 4156184305141547302
       type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_Code: zh-CN
-        m_LocaleName: Chinese (Simplified)
-        m_FallbackCode: 
+        m_LocaleName: "\u7B80\u4F53\u4E2D\u6587"
+        m_FallbackCode:
         m_Enabled: 1
     - rid: 4156184305141547303
       type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_Code: zh-TW
-        m_LocaleName: Chinese (Traditional)
-        m_FallbackCode: 
+        m_LocaleName: "\u7E41\u9AD4\u4E2D\u6587"
+        m_FallbackCode:
         m_Enabled: 1
     - rid: 4156184305141547304
       type: {class: ReferencedAssetProvider, ns: Unity.Localization.Providers, asm: UnityEngine.LocalizationRuntimeModule}
       data:
-        m_ByAddress: []
-        m_OwnedAddresses: []
+        m_ByAddress:
+        - key: Nijirank_en-US
+          value: {fileID: 11400000, guid: 7043feebb7af84c408a409da896529b4, type: 2}
+        - key: Nijirank_ja-JP
+          value: {fileID: 11400000, guid: ed668ed1dafe3114988e037d5725efa7, type: 2}
+        - key: Nijirank_ko-KR
+          value: {fileID: 11400000, guid: 36f305e1737a2084f862ae77415ab7ea, type: 2}
+        - key: Nijirank_zh-CN
+          value: {fileID: 11400000, guid: 6038f63f47e9a7145adde0f7f190f0e1, type: 2}
+        - key: Nijirank_zh-TW
+          value: {fileID: 11400000, guid: 62dc40b32ce95ff429662d24ccebe779, type: 2}
+        - key: f5be61a4e656f24459ce57503e75dce0_en-US
+          value: {fileID: 11400000, guid: 7043feebb7af84c408a409da896529b4, type: 2}
+        - key: f5be61a4e656f24459ce57503e75dce0_ja-JP
+          value: {fileID: 11400000, guid: ed668ed1dafe3114988e037d5725efa7, type: 2}
+        - key: f5be61a4e656f24459ce57503e75dce0_ko-KR
+          value: {fileID: 11400000, guid: 36f305e1737a2084f862ae77415ab7ea, type: 2}
+        - key: f5be61a4e656f24459ce57503e75dce0_zh-CN
+          value: {fileID: 11400000, guid: 6038f63f47e9a7145adde0f7f190f0e1, type: 2}
+        - key: f5be61a4e656f24459ce57503e75dce0_zh-TW
+          value: {fileID: 11400000, guid: 62dc40b32ce95ff429662d24ccebe779, type: 2}
+        m_OwnedAddresses:
+        - Nijirank_en-US
+        - Nijirank_ja-JP
+        - Nijirank_ko-KR
+        - Nijirank_zh-CN
+        - Nijirank_zh-TW
+        - f5be61a4e656f24459ce57503e75dce0_en-US
+        - f5be61a4e656f24459ce57503e75dce0_ja-JP
+        - f5be61a4e656f24459ce57503e75dce0_ko-KR
+        - f5be61a4e656f24459ce57503e75dce0_zh-CN
+        - f5be61a4e656f24459ce57503e75dce0_zh-TW

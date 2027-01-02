@@ -40,7 +40,7 @@ namespace Nijirank.Tracking
                 (address.AddressFamily == AddressFamily.InterNetwork
                     ? address.ToString() != deviceAddress || address.GetAddressBytes()[0] is 0 or >= 224
                     : address.Equals(IPAddress.IPv6Any) || address.IsIPv6Multicast || address.IsIPv4MappedToIPv6))
-                throw new ArgumentException("请输入设备的 IPv4 或 IPv6 地址。", nameof(deviceAddress));
+                throw new ArgumentException("Enter an IPv4 or IPv6 address.", nameof(deviceAddress));
             if (devicePort < 1 || devicePort > 65535) throw new ArgumentOutOfRangeException(nameof(devicePort));
             if (localPort < 1 || localPort > 65535) throw new ArgumentOutOfRangeException(nameof(localPort));
             _device = new IPEndPoint(address, devicePort);

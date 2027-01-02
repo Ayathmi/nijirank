@@ -62,7 +62,7 @@ namespace Nijirank.Features.Tracking
         void StartAudio()
         {
             _audio = new AudioMix();
-            if (PlayerPrefs.HasKey(AudioKey)) JsonUtility.FromJsonOverwrite(PlayerPrefs.GetString(AudioKey), _audio);
+            if (CliPreferences.HasKey(AudioKey)) JsonUtility.FromJsonOverwrite(CliPreferences.GetString(AudioKey), _audio);
             if (_audio.files.Count > 0) _selectedTrack = _audio.files[0];
         }
 
@@ -88,8 +88,8 @@ namespace Nijirank.Features.Tracking
 
         void SaveAudio()
         {
-            PlayerPrefs.SetString(AudioKey, JsonUtility.ToJson(_audio));
-            PlayerPrefs.Save();
+            CliPreferences.SetString(AudioKey, JsonUtility.ToJson(_audio));
+            CliPreferences.Save();
             _saveAudio = false;
         }
 
@@ -186,7 +186,7 @@ namespace Nijirank.Features.Tracking
         void AudioFileError(AudioEntry track)
         {
             track.StopFile();
-            Toast(L("无法读取音频  ", "Cannot load audio  ") + Path.GetFileName(track.path), 5);
+            Toast(L("audio.CannotLoadAudio") + Path.GetFileName(track.path), 5);
         }
 
         void TickAudio()
@@ -235,16 +235,16 @@ namespace Nijirank.Features.Tracking
         void ShowAudio(RectTransform body)
         {
             StartRows(body);
-            Heading(L("分组音量", "Group volume"));
-            Range("Music", _audio.music, 0, 1, value => { _audio.music = value; ApplyBusVolumes(); });
-            Range("SFX", _audio.sfx, 0, 1, value => { _audio.sfx = value; ApplyBusVolumes(); });
-            Choice((L("添加音频", "Add audio"), BrowseAudio, false));
+            Heading(L("audio.GroupVolume"));
+            Range(L("audio.Music"), _audio.music, 0, 1, value => { _audio.music = value; ApplyBusVolumes(); });
+            Range(L("audio.SFX"), _audio.sfx, 0, 1, value => { _audio.sfx = value; ApplyBusVolumes(); });
+            Choice((L("audio.AddAudio"), BrowseAudio, false));
 
             var track = _selectedTrack;
             if (track != null)
             {
                 bool video = track == _videoTrack;
-                var name = video ? L("视频背景音轨", "Background video audio") : Path.GetFileName(track.path);
+                var name = video ? L("audio.BackgroundVideoAudio") : Path.GetFileName(track.path);
                 Heading(name.Length > 35 ? name.Substring(0, 32) + "…" : name);
                 void Gain()
                 {
@@ -258,9 +258,9 @@ namespace Nijirank.Features.Tracking
                     Gain();
                     Redraw();
                 }
-                Choice(("Music", () => Route(false), !track.sfx), ("SFX", () => Route(true), track.sfx),
-                    (L("静音", "Mute"), () => { track.muted = !track.muted; Gain(); Redraw(); }, track.muted));
-                Range(L("音量", "Volume"), track.gain, 0, 1, value => { track.gain = value; Gain(); });
+                Choice((L("audio.Music"), () => Route(false), !track.sfx), (L("audio.SFX"), () => Route(true), track.sfx),
+                    (L("audio.Mute"), () => { track.muted = !track.muted; Gain(); Redraw(); }, track.muted));
+                Range(L("audio.Volume"), track.gain, 0, 1, value => { track.gain = value; Gain(); });
                 if (!video)
                 {
                     bool playing = track.Active && !track.paused;
@@ -286,27 +286,27 @@ namespace Nijirank.Features.Tracking
                         AudioChanged();
                         Redraw();
                     }
-                    Choice((playing ? L("暂停", "Pause") : L("播放", "Play"), PlayPause, playing),
-                        (L("停止", "Stop"), () => { track.StopFile(); Redraw(); }, false),
-                        (L("循环", "Loop"), () => {
+                    Choice((playing ? L("common.Pause") : L("common.Play"), PlayPause, playing),
+                        (L("common.Stop"), () => { track.StopFile(); Redraw(); }, false),
+                        (L("common.Loop"), () => {
                             track.loop = !track.loop;
                             if (track.source) track.source.loop = track.loop;
                             AudioChanged();
                             Redraw();
                         }, track.loop),
-                        (L("移除", "Remove"), Remove, false));
+                        (L("common.Remove"), Remove, false));
                 }
             }
 
             if (_audio.files.Count == 0 && _videoTrack == null) return;
-            Heading(L("选择音频源", "Select a source"));
+            Heading(L("audio.SelectASource"));
             void Select(AudioEntry t) { _selectedTrack = t; Redraw(); }
             if (_videoTrack != null)
-                Choice((L("视频背景", "Background video"), () => Select(_videoTrack), track == _videoTrack));
+                Choice((L("audio.BackgroundVideo"), () => Select(_videoTrack), track == _videoTrack));
             foreach (var entry in _audio.files)
             {
                 var name = Path.GetFileName(entry.path);
-                var label = (entry.sfx ? "SFX   " : "Music   ") + (name.Length > 28 ? name.Substring(0,25) + "…" : name);
+                var label = L(entry.sfx ? "audio.SFX" : "audio.Music") + "   " + (name.Length > 28 ? name.Substring(0,25) + "…" : name);
                 Choice((label, () => Select(entry), track == entry));
             }
         }

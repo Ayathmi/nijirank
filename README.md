@@ -14,6 +14,18 @@ Nijirank 是一款用于 VTuber 直播与录制的桌面应用。使用本机摄
 
 Windows 和 macOS 使用系统文件选择器，Linux 使用应用内文件导航。右键点击舞台打开「模型与图层」，展开单个图层右侧的箭头即可排序、翻转、解除跟随或移除。在「模型库」里可以重新打开用过的本地模型。模型库只保存路径，删除记录不会删除源文件。文件搬移后请重新打开。
 
+## 系统搜索
+
+在「显示设置 → 系统搜索」查看当前入口的目标路径。点击「注册」将目标切换到当前安装位置。任何版本都能点击「撤销」移除该用户共享的入口。移动或更换安装目录后请重新注册。
+
+| 平台 | 注册内容 |
+| --- | --- |
+| Windows | 当前用户的 [App Paths](https://learn.microsoft.com/en-us/windows/win32/shell/app-registration) 和开始菜单 `Nijirank.lnk`，均指向当前 Player。 |
+| macOS | 用户应用程序目录中的 Finder 别名 `~/Applications/Nijirank`，指向原位置的应用包。 |
+| Linux | 用户应用菜单中的 `com.ayathmi.nijirank.desktop` 和 `~/.local/bin/nijirank`。用 `nijirank launch` 启动普通窗口。 |
+
+搜索工具的结果取决于其索引范围和刷新时间。[Everything](https://www.voidtools.com/support/everything/) 也可能列出磁盘上其他版本的可执行文件。
+
 ## 面部追踪与参数
 
 | 输入源 | 设置 |
@@ -51,6 +63,10 @@ Windows 和 macOS 使用系统文件选择器，Linux 使用应用内文件导�
 
 新版本通过 [TLS 1.3](https://www.rfc-editor.org/rfc/rfc9846.html) 加密主持人与各成员之间的连接，使用随机生成的 128 位房间密钥和临时密钥交换，遵循 [RFC 9257](https://www.rfc-editor.org/rfc/rfc9257.html) 的建议。房间码是入房凭证，持码者可以加入。加密无法阻止接收方另行保存模型。旧版明文房间不兼容。每间房最多 8 个实例，每人最多共享 8 个角色，单个模型上限为 96 MiB，每人合计上限为 256 MiB。详见[并行演出说明](Docs/Room.md)。
 
+## 用 CLI 测试模型
+
+使用 [Nijirank CLI](Docs/Cli.md) 启动独立的测试实例，可以从 Nijigenerate 反复导出、重载模型，批量调整参数、单步推进物理并保存透明 PNG。也可以在本机启动两个实例，验证房间共享与动作同步。普通启动不启用 CLI。详见[模型与动画测试](Docs/CliModels.md)及[面捕与联动测试](Docs/CliTracking.md)。
+
 ## 从源码构建
 
 1. 安装 Git LFS，在仓库根目录执行 `git lfs install` 和 `git lfs pull`，下载原生插件与资源。
@@ -64,11 +80,17 @@ Windows 和 macOS 使用系统文件选择器，Linux 使用应用内文件导�
 | `LinuxMain` | x86-64 | IL2CPP |
 | `macOSMain` | ARM64 | CoreCLR |
 
+构建后，Player 旁的 `cli` 目录包含命令行脚本和使用说明。脚本使用 Python 3.9 及以上版本的标准库。
+
+界面文本使用 Unity 6.7 内置的 Unity Localization。在 Unity 中编辑 [Nijirank 资源表](Assets/Nijirank/Settings/Localizations/Nijirank/Nijirank.asset)，为同一键维护五种语言的译文。[Localization Settings](Assets/Nijirank/Settings/Localizations/Localization%20Settings.asset) 管理可用语言及预加载。模型参数名、文件名和 CLI 字段名不随显示语言改变。
+
+第三方程序集和原生插件统一放在 [Assets/Plugins](Assets/Plugins) 下。
+
 ## 许可与第三方组件
 
 Nijirank 原创代码使用 [MIT 许可证](LICENSE)。模型、媒体素材及第三方组件按各自许可使用。
 
 - Google MediaPipe 的[许可证](Assets/StreamingAssets/MediaPipe/LICENSE.txt)和[第三方声明](Assets/StreamingAssets/MediaPipe/NOTICE.txt)随项目提供。
-- Bouncy Castle C# 用于房间连接，见[许可说明](Assets/Nijirank/Plugins/BouncyCastle/LICENSE.md)。
+- Bouncy Castle C# 用于房间连接，见[许可说明](Assets/Plugins/BouncyCastle/LICENSE.md)。
 - libvpx 用于浏览器源的 VP9 编码，见[构建说明](Native/BrowserCodec/README.md)和[许可文件](Assets/StreamingAssets/LibVPX)。
 - Unity 的使用和分发遵循 [Unity 服务条款](https://unity.com/legal/terms-of-service)。

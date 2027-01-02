@@ -94,24 +94,24 @@ namespace Nijirank.Features.Tracking
             if (Selection?.Remote == true) { RemoteNotice(_axisPanel); return; }
             if (_axisModel == null || _axisModel.Axes.Count == 0)
             {
-                var empty = Label(_axisPanel, L("请选择带参数的模型", "Select a rigged model"), 0, 0, 0, 0, 14, Muted, false, Center);
+                var empty = Label(_axisPanel, L("parameters.SelectRig"), 0, 0, 0, 0, 14, Muted, false, Center);
                 Stretch(empty.rectTransform, 12, 0, 12);
                 return;
             }
 
-            var search = AxisField(_axisPanel, L("搜索参数", "Find parameter"), 8, 144);
+            var search = AxisField(_axisPanel, L("parameters.FindParameter"), 8, 144);
             var reset = ActionButton(_axisPanel, "Reset mappings", -136, 8, 126, 34, () =>
             {
                 foreach (var row in _axisRows)
                     if (!row.Axis.Physical) row.Axis.RestoreMapping();
                 SaveStage();
                 TickParameters();
-            }, L("恢复默认映射", "Reset mappings"), size: 13);
+            }, L("parameters.ResetMappings"), size: 13);
             var edge = (RectTransform)reset.transform;
             edge.anchorMin = edge.anchorMax = Vector2.one;
             var list = AxisScroll(_axisPanel, 51);
             foreach (var axis in _axisModel.Axes) _axisRows.Add(AxisMeter(list, axis, true));
-            var noMatch = Label(list, L("没有匹配的参数", "No matching parameters"), 0, 0, 0, 0, 13, Muted, false, Center);
+            var noMatch = Label(list, L("parameters.NoMatchingParameters"), 0, 0, 0, 0, 13, Muted, false, Center);
             AxisBand(noMatch.rectTransform, 0, 44);
             void Filter(string term)
             {
@@ -147,7 +147,7 @@ namespace Nijirank.Features.Tracking
                 var arrow = Box(rect, "Edit", -23, 7, 14, 14, Muted, "next");
                 arrow.rectTransform.anchorMin = arrow.rectTransform.anchorMax = Vector2.one;
             }
-            var name = Label(rect, axis.Physical ? axis.Name + L(" · 物理", " · Physics") : axis.Name,
+            var name = Label(rect, axis.Physical ? axis.Name + L("parameters.DrivenByPhysics") : axis.Name,
                 0, 0, 0, 0, 13, axis.Physical ? Muted : White);
             AxisBand(name.rectTransform, 1, 26, 10, edit ? 86 : 71);
             name.resizeTextForBestFit = true;
@@ -235,7 +235,7 @@ namespace Nijirank.Features.Tracking
                 Destroy(bg.gameObject);
                 TickParameters();
             }, icon: "back");
-            var title = Label(_axisEditor, L("参数设置", "Parameter settings"), 0, 0, 0, 0, 14, White, true);
+            var title = Label(_axisEditor, L("parameters.ParameterSettings"), 0, 0, 0, 0, 14, White, true);
             AxisBand(title.rectTransform, 8, 32, 56, 8);
             var content = AxisScroll(_axisEditor, 48);
             _editingAxis = AxisMeter(content, axis, false);
@@ -248,15 +248,15 @@ namespace Nijirank.Features.Tracking
                 axis.Override = false;
                 SaveStage();
                 TickParameters();
-            }, L("恢复自动", "Automatic"), size: 13);
-            AxisButton(content, L("固定为默认值", "Hold default"), 77, 107, 0, () =>
+            }, L("parameters.Automatic"), size: 13);
+            AxisButton(content, L("parameters.HoldDefault"), 77, 107, 0, () =>
             {
                 axis.Manual = axis.Default;
                 axis.Override = true;
                 SaveStage();
                 TickParameters();
             });
-            Label(content, L("面捕来源", "Tracking source"), 0, 118, 160, 24, 13, Muted);
+            Label(content, L("parameters.TrackingSource"), 0, 118, 160, 24, 13, Muted);
             var limits = new InputField[4];
             void RefreshLimits()
             {
@@ -277,7 +277,7 @@ namespace Nijirank.Features.Tracking
                 source.text = Source();
                 ResetLimits();
             })).GetComponentInChildren<Text>(true);
-            string Inversion() => axis.Invert ? L("已反向", "Inverted") : L("正向", "Normal");
+            string Inversion() => axis.Invert ? L("parameters.Inverted") : L("parameters.Normal");
             Text direction = null;
             direction = AxisButton(content, Inversion(), 183, 0, 143, () =>
             {
@@ -288,7 +288,7 @@ namespace Nijirank.Features.Tracking
             var damping = Area(content, "Damping", -136, 183, 136, 30);
             damping.anchorMin = damping.anchorMax = Vector2.one;
             var damp = Label(damping, "", 26, 0, 84, 30, 12, Muted, false, Center);
-            string Damping() => L("阻尼 ", "Damping ") + axis.Damping;
+            string Damping() => L("parameters.Damping") + axis.Damping;
             damp.text = Damping();
             void ChangeDamping(int delta)
             {
@@ -298,10 +298,10 @@ namespace Nijirank.Features.Tracking
             }
             ActionButton(damping, "Less", 0, 0, 26, 30, () => ChangeDamping(-1), "−");
             ActionButton(damping, "More", 110, 0, 26, 30, () => ChangeDamping(1), "+");
-            Label(content, L("输入范围", "Input range"), 0, 220, 152, 26, 13, Muted);
+            Label(content, L("parameters.InputRange"), 0, 220, 152, 26, 13, Muted);
             _liveInput = Label(content, "", -92, 220, 92, 26, 13, Cyan, false, Right);
             _liveInput.rectTransform.anchorMin = _liveInput.rectTransform.anchorMax = Vector2.one;
-            Label(content, L("输出范围", "Output range"), 0, 288, 150, 26, 13, Muted);
+            Label(content, L("parameters.OutputRange"), 0, 288, 150, 26, 13, Muted);
             for (int i = 0; i < limits.Length; i++)
             {
                 int index = i;
@@ -327,13 +327,13 @@ namespace Nijirank.Features.Tracking
                         if (index == 3) axis.OutputHigh = Mathf.Clamp(value, axis.Min, axis.Max);
                         SaveStage();
                     }
-                    else Toast(L("请输入有效数值，输入两端不能相同", "Use distinct, numeric input limits"));
+                    else Toast(L("parameters.InvalidInputLimits"));
                     RefreshLimits();
                 });
             }
             RefreshLimits();
-            AxisButton(content, L("重置映射范围", "Reset mapping range"), 358, 0, 0, ResetLimits);
-            var tip = Label(content, L("输入两端分别对应下方输出值。超出输入范围时，输出停在相应端点。", "Input endpoints map linearly to the outputs below. Values outside the input range stop at the nearest endpoint."), 0, 0, 0, 0, 12, Muted, false, TextAnchor.UpperLeft);
+            AxisButton(content, L("parameters.ResetMappingRange"), 358, 0, 0, ResetLimits);
+            var tip = Label(content, L("parameters.LinearMappingHelp"), 0, 0, 0, 0, 12, Muted, false, TextAnchor.UpperLeft);
             AxisBand(tip.rectTransform, 400, 66);
             content.sizeDelta = new Vector2(0, 466);
         }
@@ -344,7 +344,7 @@ namespace Nijirank.Features.Tracking
             overlay.raycastTarget = true;
             var root = overlay.rectTransform;
             Stretch(root);
-            var search = AxisField(root, L("搜索通道", "Find channel"), 8, 52);
+            var search = AxisField(root, L("parameters.FindChannel"), 8, 52);
             var close = ActionButton(root, "Back", -44, 8, 34, 34, () => Destroy(root.gameObject), icon: "back");
             var edge = (RectTransform)close.transform;
             edge.anchorMin = edge.anchorMax = Vector2.one;

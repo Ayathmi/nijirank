@@ -13,6 +13,7 @@ namespace Nijirank.Rendering
     public sealed class ModelAxis
     {
         public readonly int Slot;
+        public readonly uint ParameterId;
         public readonly string Name;
         public readonly float Min, Max, Default;
         public readonly bool Physical;
@@ -72,6 +73,7 @@ namespace Nijirank.Rendering
         internal ModelAxis(JToken p, int slot, bool physics)
         {
             Slot = slot;
+            ParameterId = (uint)p["uuid"];
             Physical = physics;
             int axis = slot % 2;
             Name = (string)p["name"] + ((bool?)p["is_vec2"] == true ? (axis == 0 ? " X" : " Y") : "");
@@ -117,6 +119,7 @@ namespace Nijirank.Rendering
         public string Name { get; private set; }
         public Rect Bounds { get; private set; }
         public bool Playing = true, Loop = true, Physics = true;
+        public bool PhysicsPaused;
         public float TimeSeconds, Speed = 1;
         public int ClipIndex = -1;
         public float ClipTime;
@@ -227,8 +230,28 @@ namespace Nijirank.Rendering
 
         public void Apply(FaceFrame frame, float deltaTime)
         {
+            float dt = Mathf.Min(.08f, deltaTime);
+            SamplePose(frame, dt, PhysicsPaused ? 0 : dt);
+        }
+
+        // Sample the current inputs without advancing the clip or expression clocks.
+        public void StepPhysics(FaceFrame frame, float seconds)
+        {
+            if (!Physics || !PhysicsPaused)
+                throw new InvalidOperationException("Enable and pause physics before stepping.");
+            if (!(seconds > 0 && seconds <= .25f)) throw new ArgumentOutOfRangeException(nameof(seconds));
+            SamplePose(frame, 0, seconds);
+        }
+
+        public void ResetPhysics(FaceFrame frame)
+        {
+            _geometry?.Evaluate(_values, 0, false);
+            Apply(frame, 0);
+        }
+
+        void SamplePose(FaceFrame frame, float dt, float physicsTime)
+        {
             if (_geometry == null) return;
-            float dt = Mathf.Min(.08f,deltaTime);
             if (Playing) TimeSeconds += dt * Speed;
             foreach (var axis in Axes) _values[axis.Slot] = axis.Sample(frame, TimeSeconds, dt);
             if (ClipIndex >= 0)
@@ -245,7 +268,7 @@ namespace Nijirank.Rendering
                 }
                 clip.Apply(_values, ClipTime);
             }
-            _geometry.Evaluate(_values, dt, Physics);
+            _geometry.Evaluate(_values, physicsTime, Physics);
             UpdateDraws();
         }
 

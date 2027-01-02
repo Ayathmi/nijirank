@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using HybridCLR.Settings;
 using UnityEditor;
 using UnityEditor.Build;
@@ -173,6 +174,20 @@ namespace Nijirank.Editor.Build
         public void OnPostprocessBuild(BuildReport report)
         {
             if (report.summary.platform == BuildTarget.StandaloneOSX) DesktopPrebuild.Restore();
+            if (report.summary.platformGroup != BuildTargetGroup.Standalone) return;
+
+            // Keep the tools next to the Player (outside the signed .app on macOS).
+            var project = Path.GetDirectoryName(Application.dataPath);
+            var folder = Path.Combine(Path.GetDirectoryName(report.summary.outputPath), "cli");
+            var docs = Path.Combine(folder, "Docs");
+            Directory.CreateDirectory(docs);
+            string[] launchers = report.summary.platform == BuildTarget.StandaloneWindows64
+                ? new[] { "nijirank.py", "nijirank.ps1", "nijirank.cmd" }
+                : new[] { "nijirank.py", "nijirank" };
+            foreach (string file in launchers)
+                File.Copy(Path.Combine(project, "Tools", "Cli", file), Path.Combine(folder, file), true);
+            foreach (string file in new[] { "Cli.md", "CliModels.md", "CliTracking.md", "Room.md" })
+                File.Copy(Path.Combine(project, "Docs", file), Path.Combine(docs, file), true);
         }
     }
 }

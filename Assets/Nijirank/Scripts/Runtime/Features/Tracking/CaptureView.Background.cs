@@ -35,15 +35,15 @@ namespace Nijirank.Features.Tracking
             _copyOutput = ActionButton(_rows, "Copy OBS URL", 0, Row(), RowWidth, 40, () =>
             {
                 GUIUtility.systemCopyBuffer = _stream.Url;
-                Toast(L("已复制浏览器源地址", "Browser URL copied"));
-            }, L("复制 OBS 浏览器源地址", "Copy OBS browser URL"));
+                Toast(L("background.BrowserURLCopied"));
+            }, L("background.CopyOBSBrowserURL"));
             _copyOutput.interactable = _stream?.Url != null;
 #endif
         }
 
         void CustomSwatches()
         {
-            Heading(L("自定义", "Custom"));
+            Heading(L("background.Custom"));
             _swatchButtons.Clear();
             float size = (RowWidth - 36) / 7, y = Row(36);
             for (int i=0; i<=_layout.favorites.Count; i++)
@@ -55,8 +55,8 @@ namespace Nijirank.Features.Tracking
                     Button add = null;
                     add = ActionButton(_rows, "Add favorite", x, y, size, 36, () =>
                         Flyout((RectTransform)add.transform,
-                            (L("存储当前颜色", "Save current color"), "add", () => AddSwatch(null)),
-                            (L("导入媒体文件", "Import media"), "folderOpen", () =>
+                            (L("background.SaveCurrentColor"), "add", () => AddSwatch(null)),
+                            (L("background.ImportMedia"), "folderOpen", () =>
                                 BrowseMedia(new[] { ".png", ".jpg", ".jpeg", ".mp4", ".webm", ".mov", ".m4v", ".ogv" }, AddSwatch))),
                         icon: "add");
                     break;
@@ -79,7 +79,7 @@ namespace Nijirank.Features.Tracking
                 var context = button.gameObject.AddComponent<FavoriteMenu>();
                 context.Open = () => Flyout((RectTransform)button.transform,
                     (color ? "#" + item.color : Path.GetFileName(item.path), "check", () => button.onClick.Invoke()),
-                    (L("移除", "Remove"), "bin", () =>
+                    (L("common.Remove"), "bin", () =>
                     {
                         if (!color && _layout.backdrop == item.path) SetBackgroundColor(_clear);
                         _layout.favorites.Remove(item);
@@ -137,7 +137,7 @@ namespace Nijirank.Features.Tracking
         {
             if (!File.Exists(path))
             {
-                Toast(L("找不到背景文件  ", "Background file unavailable  ") + Path.GetFileName(path), 5);
+                Toast(L("background.BackgroundFileUnavailable") + Path.GetFileName(path), 5);
                 return;
             }
             ReleaseBackground();
@@ -175,7 +175,7 @@ namespace Nijirank.Features.Tracking
             {
                 if (revision != _mediaRevision) return;
                 SetBackgroundColor(_clear);
-                Toast(L("无法读取背景图片", "Cannot open image"), 5);
+                Toast(L("background.CannotOpenImage"), 5);
             }
         }
 
@@ -188,7 +188,7 @@ namespace Nijirank.Features.Tracking
         {
             if (source != _video) return;
             SetBackgroundColor(_clear);
-            Toast(L("无法播放该视频，请检查媒体格式", "Cannot play this video format"), 5);
+            Toast(L("background.CannotPlayThisVideoFormat"), 5);
         }
 
         void ReleaseBackground()
